@@ -20,6 +20,7 @@
     "test-launch-gates": "node scripts/verify_15_launch_gates.mjs",
     "audit:all": "node scripts/master_audit.mjs",
     "build": "tsc && vite build",
+    "deploy:ds": "node scripts/deploy_ds.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
