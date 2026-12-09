@@ -19,7 +19,8 @@ import {
   Sliders,
   Download,
   ExternalLink,
-  QrCode
+  QrCode,
+  Lock
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -34,7 +35,10 @@ export const CyberCafePage: React.FC = () => {
     qrPrintJobs,
     recordJournalEntry,
     showToast,
-    language 
+    language,
+    isAuthenticated,
+    setRequestedAuthPanel,
+    setIsAuthModalOpen
   } = useApp();
 
   // Booking Modal / Form State
@@ -242,7 +246,7 @@ export const CyberCafePage: React.FC = () => {
 
           <div style={{ textAlign: 'center' }}>
             <ScannableQRImage
-              value={`${typeof window !== 'undefined' ? window.location.origin : 'https://ad-digital.in'}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`}
+              value={`${typeof window !== 'undefined' ? window.location.origin : 'https://ds.akuldravin.com'}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`}
               size={148}
               caption={`${qrShopConfig.shopCode} • Scan to Print`}
             />
@@ -276,6 +280,45 @@ export const CyberCafePage: React.FC = () => {
         ))}
       </div>
 
+      {/* LIVE WORKSTATION MATRIX & PRINT POS SECTION (LOGIN-PROTECTED) */}
+      {!isAuthenticated ? (
+        <div className="glass-3d-shell" style={{ padding: '2.25rem', color: '#FFFFFF', marginBottom: '2.5rem', textAlign: 'center' }}>
+          <div style={{ width: '58px', height: '58px', borderRadius: '16px', background: 'rgba(243, 212, 119, 0.18)', border: '1.5px solid #F3D477', color: '#F3D477', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
+            <Lock size={28} />
+          </div>
+          <span className="badge-gold" style={{ marginBottom: '0.6rem' }}>
+            🔐 AUTHENTICATED ACCESS ONLY • CYBER CAFÉ SECURITY SHIELD
+          </span>
+          <h2 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+            {language === 'hi'
+              ? 'लाइव PC वर्कस्टेशन व काउंटर प्रिंट POS केवल लॉगिन के बाद दिखेंगे'
+              : 'Live PC Workstations & Counter Print POS Locked Until Login'}
+          </h2>
+          <p style={{ fontSize: '0.9rem', color: '#CBD5E1', maxWidth: '640px', margin: '0 auto 1.35rem', lineHeight: 1.6 }}>
+            {language === 'hi'
+              ? 'ग्राहक सुरक्षा व सिस्टम आइसोलेशन के लिए PC टर्मिनल स्टेटस, LAN IP, सेशन टाइमर व काउंटर बिलिंग केवल वेरिफाइड लॉगिन के बाद ही अनलॉक होते हैं।'
+              : 'For customer privacy and terminal isolation, live PC workstation occupancy, LAN IPs, active customer sessions, and POS billing controls are strictly hidden until you sign in.'}
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setRequestedAuthPanel('cafe_operator');
+                setIsAuthModalOpen(true);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <Lock size={16} />
+              <span>{language === 'hi' ? 'साइबर कैफ़े / कस्टमर लॉगिन करें' : 'Sign In to Unlock PC Terminals & POS'}</span>
+            </button>
+            <Link to="/qr-print?mode=customer" className="glass-3d-btn-primary">
+              <QrCode size={16} />
+              <span>{language === 'hi' ? 'QR से सेल्फ-प्रिंट करें (पेमेंट के बाद)' : 'Self-Service QR Print (Pay & Print)'}</span>
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
       {/* LIVE WORKSTATION MATRIX SECTION */}
       <div style={{
         background: '#FFFFFF',
@@ -584,6 +627,8 @@ export const CyberCafePage: React.FC = () => {
           </div>
         </div>
       </div>
+        </>
+      )}
 
       {/* Authorized Exam & Competitive Recruitment Official Portals */}
       <div style={{

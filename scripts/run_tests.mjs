@@ -194,7 +194,9 @@ try {
       uploadedDocumentRecords: [{ id: 'doc-1', fileName: 'Aadhaar_DigiLocker.xml' }],
       requiredDocsCount: 1,
       amount: 117,
-      paymentMethod: 'upi'
+      paymentMethod: 'upi',
+      utrNumber: '431988776655',
+      transactionId: 'TXN-IRCTC-9988'
     })
   }).then(r => r.json());
 
@@ -327,6 +329,35 @@ try {
     body: JSON.stringify({ status: 'SHREDDED', filesShredded: true })
   }).then(r => r.json());
   assert(qrJobShredRes.success === true && qrJobShredRes.job.filesShredded === true, 'QR Print job zero-retention file shred verified');
+
+  // Test Suite 6a-SEC & SEO/AEO: Pay-First HTTP 402 Guard + Daily Auto-SEO & AEO Endpoints
+  const unpaidDispatchHttp = await fetch('http://localhost:5000/api/applications/auto-dispatch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      serviceId: 'srv-gst-reg',
+      serviceName: 'GST Registration',
+      amount: 1499,
+      paymentMethod: 'upi',
+      utrNumber: ''
+    })
+  });
+  const unpaidDispatchBody = await unpaidDispatchHttp.json();
+  assert(unpaidDispatchHttp.status === 402 && unpaidDispatchBody.code === 'PAYMENT_REQUIRED_BEFORE_PROCESSING', 'Pay-First HTTP 402 guard blocks unpaid auto-dispatch');
+
+  const seoSitemapRes = await fetch('http://localhost:5000/sitemap.xml');
+  const seoSitemapXml = await seoSitemapRes.text();
+  assert(seoSitemapRes.status === 200 && seoSitemapXml.includes('https://ds.akuldravin.com/qr-print'), 'Dynamic /sitemap.xml includes ds.akuldravin.com/qr-print');
+
+  const seoLlmsRes = await fetch('http://localhost:5000/llms.txt');
+  const seoLlmsTxt = await seoLlmsRes.text();
+  assert(seoLlmsRes.status === 200 && seoLlmsTxt.includes('QR se PRINT'), 'Dynamic /llms.txt AEO index responds with QR se PRINT summary');
+
+  const aeoFeedRes = await fetch('http://localhost:5000/api/seo/aeo-feed.json').then(r => r.json());
+  assert(aeoFeedRes['@type'] === 'Dataset' && aeoFeedRes.securityControls?.payFirstEnforced === true, 'Structured /api/seo/aeo-feed.json verified');
+
+  const seoStatusRes = await fetch('http://localhost:5000/api/seo/status').then(r => r.json());
+  assert(seoStatusRes.success === true && seoStatusRes.seoAeoState?.autoCronHours === 24, 'Daily 24h Auto-SEO/AEO scheduler status active');
 
   // Test Suite 6b: Enterprise Double-Entry Ledger Verification
   const ledgerRes = await fetch('http://localhost:5000/api/finance/ledger', {

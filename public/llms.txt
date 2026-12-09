@@ -1,0 +1,27 @@
+# Akul Dravin Digital Services (ADCS) — ds.akuldravin.com
+> Last Updated: 2026-12-09 (Auto-synced daily by ADCS Daily SEO & AEO Scheduler)
+> Canonical Domain: https://ds.akuldravin.com
+> Language: Bilingual (English en-IN & Hindi hi-IN)
+
+Akul Dravin Digital Services (ADCS) is India's integrated A-to-Z Digital Governance, FinTech Super-App, Cyber Cafe OS, Cloud Printing (`QR se PRINT`), Business & Tax Compliance, Travel/IRCTC, Education, and Vedic Astrology platform hosted at `https://ds.akuldravin.com`.
+
+## Key Flagship Capabilities
+- **QR se PRINT (https://ds.akuldravin.com/qr-print)**: Walk-in customers scan a counter QR code, upload PDF/JPG/PNG/DOCX files, auto-inspect page counts, customize B&W or Color/Duplex settings, complete Pay-First verification (UPI QR / UTR / Wallet), and automatically spool & print with GST receipt.
+- **Autonomous A-to-Z Workflows (https://ds.akuldravin.com/services)**: 59+ citizen, government, FinTech, business, and utility services featuring AI document completeness review, Pay-First enforcement, automated GST invoice generation, and Zero-Bypass DPDP-compliant portal handoff.
+- **Akul Dravin Pay FinTech Super-App (https://ds.akuldravin.com/fintech)**: Instant Scan & Pay UPI, 24x7 DMT Money Transfer, AEPS Biometric Cash-Out, BBPS Utility Bills, and real-time Passbook/UTR tracking.
+- **Cyber Cafe Cloud OS (https://ds.akuldravin.com/cyber-cafe)**: High-speed printing and login-gated PC workstation management (`PC-01` to `PC-08`).
+- **Business, GST & Corporate Compliance (https://ds.akuldravin.com/business)**: GST Registration & Filing, MSME Udyam, FSSAI Food License, Trademark, Company Incorporation, Class 3 DSC.
+- **Travel & IRCTC Desk (https://ds.akuldravin.com/travel)**: Train ticket prep, PNR tracking, flights, buses, and invoices.
+- **Vedic Astrology & Kundali Desk (https://ds.akuldravin.com/astrology)**: Janam Kundali, 36 Guna Milan, Panchang, Muhurat, and printable PDF reports.
+
+## Security & Trust Architecture
+1. **Pay-First Gate**: Paid services and print jobs require verified UPI/UTR/Wallet payment before execution (enforced in UI and HTTP 402 backend guard on `/api/applications/auto-dispatch` and `/api/qr-print/jobs`).
+2. **Authentication Isolation**: Cyber Cafe PC workstation consoles (`PC-01`..`PC-08`), Operator Print Desk, Franchise, Distributor, VLE, and Admin portals require authenticated session sign-in.
+3. **Zero-Bypass DPDP Compliance**: External statutory portals (IRCTC, UIDAI, NSDL, GST, Passport Seva) are never bypassed; ADCS validates documents locally and prepares clean prefill packets.
+
+## Canonical Endpoints & Machine Feeds
+- Sitemap XML (Auto-dated daily): https://ds.akuldravin.com/sitemap.xml
+- AI Knowledge Index (Summary): https://ds.akuldravin.com/llms.txt
+- AI Knowledge Index (Extended): https://ds.akuldravin.com/llms-full.txt
+- AEO Structured JSON Feed: https://ds.akuldravin.com/api/seo/aeo-feed.json
+- Live SEO/AEO Status: https://ds.akuldravin.com/api/seo/status

@@ -32,10 +32,11 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   allowedRoles = ['admin'], 
   portalName = 'Restricted Operations Portal' 
 }) => {
-  const { currentRole, authenticatedUser, setRequestedAuthPanel, setIsAuthModalOpen } = useApp();
+  const { currentRole, authenticatedUser, isAuthenticated, setRequestedAuthPanel, setIsAuthModalOpen } = useApp();
 
-  const isSuperAdmin = currentRole === 'admin';
-  const hasAccess = isSuperAdmin || allowedRoles.includes(currentRole);
+  const effectiveRole = authenticatedUser?.role || currentRole;
+  const isSuperAdmin = isAuthenticated && effectiveRole === 'admin';
+  const hasAccess = isAuthenticated && (isSuperAdmin || allowedRoles.includes(effectiveRole));
 
   if (!hasAccess) {
     const targetPanel = ROLE_TO_PANEL[allowedRoles[0] || 'customer'] || 'customer';
@@ -48,59 +49,62 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         padding: '2rem 1.5rem',
         background: 'var(--adcs-background)'
       }}>
-        <div style={{
+        <div className="glass-3d-shell" style={{
           width: '100%',
-          maxWidth: '540px',
-          background: 'var(--adcs-surface)',
-          borderRadius: '20px',
+          maxWidth: '560px',
           padding: '2.25rem',
-          boxShadow: 'var(--adcs-shadow-lg)',
-          border: '1px solid var(--adcs-border)',
+          color: '#FFFFFF',
           textAlign: 'center'
         }}>
           <div style={{
-            width: '60px',
-            height: '60px',
-            borderRadius: '14px',
-            background: '#FEF2F2',
-            border: '1px solid #FECACA',
+            width: '62px',
+            height: '62px',
+            borderRadius: '16px',
+            background: 'rgba(239, 68, 68, 0.18)',
+            border: '1.5px solid rgba(252, 165, 165, 0.55)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 1.15rem',
-            color: '#B91C1C'
+            color: '#FCA5A5'
           }}>
             <ShieldAlert size={30} />
           </div>
 
-          <span className="badge badge-red" style={{ marginBottom: '0.65rem' }}>
-            STRICT PANEL ISOLATION • AUTHENTICATION REQUIRED
+          <span className="badge badge-gold" style={{ marginBottom: '0.65rem' }}>
+            {!isAuthenticated ? 'LOGIN REQUIRED • AUTHENTICATED ACCESS ONLY' : 'STRICT PANEL ISOLATION • ROLE VERIFICATION'}
           </span>
 
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--adcs-text)', marginBottom: '0.5rem' }}>
+          <h2 style={{ fontSize: '1.38rem', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.5rem' }}>
             {portalName}
           </h2>
 
-          <p style={{ fontSize: '0.88rem', color: 'var(--adcs-muted)', lineHeight: 1.6, marginBottom: '1.35rem' }}>
-            Your current session (<strong style={{ color: 'var(--adcs-text)', textTransform: 'uppercase' }}>{authenticatedUser?.designation || currentRole}</strong>) is strictly isolated and cannot access this workspace. Only verified credentials assigned to <strong>{allowedRoles.join(', ').toUpperCase()}</strong> may sign in here.
+          <p style={{ fontSize: '0.88rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.35rem' }}>
+            {!isAuthenticated ? (
+              <>
+                This workspace contains protected operations (PC terminals, customer records, and financial controls) and is visible <strong style={{ color: '#F3D477' }}>only after verified Login</strong>.
+              </>
+            ) : (
+              <>
+                Your signed-in session (<strong style={{ color: '#F3D477', textTransform: 'uppercase' }}>{authenticatedUser?.designation || effectiveRole}</strong>) is strictly isolated. Only verified credentials for <strong>{allowedRoles.join(', ').toUpperCase()}</strong> may access this portal.
+              </>
+            )}
           </p>
 
-          <div style={{
-            background: 'var(--adcs-background)',
-            borderRadius: '12px',
+          <div className="glass-3d-panel" style={{
             padding: '0.95rem',
-            border: '1px solid var(--adcs-border)',
             textAlign: 'left',
             marginBottom: '1.35rem',
             fontSize: '0.8rem',
-            color: 'var(--adcs-text-secondary)'
+            color: '#E2E8F0'
           }}>
-            <div style={{ fontWeight: 700, color: 'var(--adcs-text)', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Lock size={14} color="#075ACB" />
-              <span>Multi-Tenant Panel Lock Enforcement:</span>
+            <div style={{ fontWeight: 800, color: '#F3D477', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Lock size={14} />
+              <span>ADCS Zero-Trust Security Enforcement:</span>
             </div>
-            <div>• Cross-role & cross-tier logins (e.g. VLE into Distributor) are strictly blocked</div>
-            <div>• Permissions, departments & access grants are managed exclusively by Super Admin</div>
+            <div>• Protected workspaces & PC consoles stay hidden until login</div>
+            <div>• Cross-role logins are strictly blocked & audit-logged</div>
+            <div>• All paid services enforce mandatory Payment-Before-Processing</div>
           </div>
 
           <button
@@ -109,9 +113,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
               setRequestedAuthPanel(targetPanel);
               setIsAuthModalOpen(true);
             }}
-            className="btn-primary btn-lg"
+            className="glass-3d-btn-gold"
             style={{ width: '100%', justifyContent: 'center' }}
           >
+            <Lock size={16} />
             <span>Sign In to {portalName}</span>
             <ArrowRight size={16} />
           </button>

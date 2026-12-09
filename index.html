@@ -46,6 +46,8 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="/llms.txt" />
+    <link rel="alternate" type="application/json" title="AEO Structured Feed" href="/api/seo/aeo-feed.json" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,11 +61,11 @@
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://ad-digital.in/#organization",
+          "@id": "https://ds.akuldravin.com/#organization",
           "name": "AKUL DRAVIN DIGITAL SERVICES",
-          "url": "https://ad-digital.in",
-          "logo": "https://ad-digital.in/logo.png",
-          "description": "India's Integrated Digital Services, Cyber Cafe & Vedic Astrology Super Platform",
+          "url": "https://ds.akuldravin.com",
+          "logo": "https://ds.akuldravin.com/branding/adcs-icon-512.png",
+          "description": "India's Pay-First Secured A-to-Z Digital Services, QR se PRINT Cloud Auto-Print, FinTech Super-App & Vedic Astrology Platform",
           "telephone": "+91-9876543210",
           "address": {
             "@type": "PostalAddress",
@@ -76,24 +78,59 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://ad-digital.in/#website",
-          "url": "https://ad-digital.in",
-          "name": "AKUL DRAVIN DIGITAL SERVICES",
+          "@id": "https://ds.akuldravin.com/#website",
+          "url": "https://ds.akuldravin.com",
+          "name": "AKUL DRAVIN DIGITAL SERVICES (ADCS)",
           "publisher": {
-            "@id": "https://ad-digital.in/#organization"
+            "@id": "https://ds.akuldravin.com/#organization"
           },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://ad-digital.in/track?q={search_term_string}",
+            "target": "https://ds.akuldravin.com/search?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
         {
+          "@type": "SoftwareApplication",
+          "@id": "https://ds.akuldravin.com/qr-print#app",
+          "name": "QR se PRINT — Cloud Cyber Cafe Auto Printing",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Windows, Android, iOS",
+          "url": "https://ds.akuldravin.com/qr-print",
+          "offers": {
+            "@type": "Offer",
+            "price": "2",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://ds.akuldravin.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is QR se PRINT on ds.akuldravin.com?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "QR se PRINT allows customers to scan a counter QR, upload PDF/Image/DOCX documents, verify page count and pricing, complete Pay-First UPI/Wallet settlement, and print automatically without WhatsApp or USB drives."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does ADCS A-to-Z automated workflow guarantee security?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every paid workflow enforces Pay-First verification (UI + HTTP 402 backend guard), while Cyber Cafe PC workstations and Operator consoles require verified authentication."
+              }
+            }
+          ]
+        },
+        {
           "@type": "Service",
-          "name": "Vedic Astrology & Janam Kundli Services",
-          "serviceType": "Astrological Consulting, Kundli Generation, Gemstone Certification",
+          "name": "A-to-Z Digital Citizen, FinTech & Vedic Astrology Services",
+          "serviceType": "e-Governance, QR se PRINT, FinTech AEPS/BBPS, GST/MSME, IRCTC & Kundali",
           "provider": {
-            "@id": "https://ad-digital.in/#organization"
+            "@id": "https://ds.akuldravin.com/#organization"
           },
           "areaServed": "India",
           "hasOfferCatalog": {
@@ -142,7 +179,7 @@
       if (typeof window !== 'undefined' && 'caches' in window) {
         caches.keys().then(function(names) {
           for (let name of names) {
-            if (name !== 'adcs-cache-v2026-12-09-qrprint-v3') {
+            if (name !== 'adcs-cache-v2026-12-09-security-aeo-v4') {
               caches.delete(name);
             }
           }

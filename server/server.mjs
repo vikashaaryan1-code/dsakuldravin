@@ -18,7 +18,16 @@ const PORT = Number(process.env.PORT || 5000);
 app.set('trust proxy', 1);
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+
+// Enterprise Security Headers Middleware
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+  next();
+});
 
 // Persistent Data Store Directory & File
 const DATA_DIR = path.join(__dirname, 'data');
@@ -542,11 +551,22 @@ app.post('/api/applications/auto-dispatch', (req, res) => {
   const passedChecks = Math.max(0, totalChecks - missingFields.length - missingDocsCount);
   const completenessScore = Math.round((passedChecks / totalChecks) * 100);
 
-  // 2. Generate Enterprise Identifiers & Payment Verification
+  // 2. Strict Payment-Before-Processing Verification Gate
+  const cleanUtr = String(utrNumber || '').trim().toUpperCase();
+  const numericAmount = Number(amount) || 0;
+  if (numericAmount > 0 && paymentMethod !== 'wallet' && cleanUtr.length < 8) {
+    return res.status(402).json({
+      success: false,
+      code: 'PAYMENT_REQUIRED_BEFORE_PROCESSING',
+      message: 'Mandatory payment verification (8+ character UTR/RRN or verified Wallet settlement) is required before processing.'
+    });
+  }
+
+  // 3. Generate Enterprise Identifiers & Payment Verification
   const ids = generateApplicationIdentifiers();
-  const finalUtr = String(utrNumber || `4319${Math.floor(10000000 + Math.random() * 89999999)}`).toUpperCase();
+  const finalUtr = cleanUtr || (paymentMethod === 'wallet' ? `WLT${Date.now().toString().slice(-9)}` : `FREE${Date.now().toString().slice(-8)}`);
   const finalTxn = String(transactionId || `TXN-AUTO-${Math.floor(100000 + Math.random() * 899999)}`).toUpperCase();
-  const order = createPaymentOrder({ amount: Number(amount) || 99, customerName: applicantName, customerPhone: applicantPhone, items: [{ title: serviceName }] });
+  const order = createPaymentOrder({ amount: numericAmount, customerName: applicantName, customerPhone: applicantPhone, items: [{ title: serviceName }] });
   const verification = verifyPayment({ orderId: order.orderId, paymentId: `${finalUtr}|${finalTxn}`, paymentMethod });
   const portalDispatchPacketId = `PKT-${String(category).toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 899999)}`;
 
@@ -3307,7 +3327,9 @@ app.post('/api/qr-print/jobs', (req, res) => {
 
   const jobId = body.id || `QRP-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
   const tokenCode = body.tokenCode || `QR-${Math.floor(1000 + Math.random() * 9000)}`;
-  const paymentStatus = body.paymentMethod === 'counter_cash' ? 'COUNTER_PENDING' : 'PAID';
+  const cleanPrintUtr = String(body.utrNumber || '').trim();
+  const hasVerifiedDigitalProof = body.paymentMethod === 'wallet' || cleanPrintUtr.length >= 8;
+  const paymentStatus = body.paymentMethod === 'counter_cash' || !hasVerifiedDigitalProof ? 'COUNTER_PENDING' : 'PAID';
   const initialStatus = paymentStatus === 'COUNTER_PENDING' || shop.requireCounterApproval || !shop.autoPrintEnabled
     ? 'AWAITING_APPROVAL'
     : 'AUTO_PRINTING';
@@ -3397,6 +3419,185 @@ app.delete('/api/qr-print/jobs/:id', (req, res) => {
   res.json({ success: true, id: req.params.id });
 });
 
+// ============================================================
+// DAILY AUTO-SEO & AEO (ANSWER ENGINE OPTIMIZATION) ENGINE
+// ============================================================
+const SEO_CANONICAL_DOMAIN = 'https://ds.akuldravin.com';
+const SEO_INDEXED_ROUTES = [
+  { loc: '/', changefreq: 'daily', priority: '1.0', title: 'Akul Dravin Digital Services — A-to-Z Hub & QR se PRINT' },
+  { loc: '/qr-print', changefreq: 'daily', priority: '0.98', title: 'QR se PRINT — Cloud Cyber Cafe Auto-Print' },
+  { loc: '/services', changefreq: 'daily', priority: '0.96', title: 'All 59+ A-to-Z Digital & Citizen Services' },
+  { loc: '/fintech', changefreq: 'daily', priority: '0.95', title: 'Akul Dravin Pay — UPI, AEPS, DMT, BBPS Super App' },
+  { loc: '/government', changefreq: 'daily', priority: '0.94', title: 'Government & Citizen e-Governance Portal' },
+  { loc: '/cyber-cafe', changefreq: 'daily', priority: '0.93', title: 'Cyber Cafe Cloud OS & High-Speed Print' },
+  { loc: '/business', changefreq: 'daily', priority: '0.92', title: 'Business, GST, MSME Udyam, FSSAI & DSC' },
+  { loc: '/finance', changefreq: 'daily', priority: '0.91', title: 'Loans, Mudra, Motor & Health Insurance' },
+  { loc: '/education', changefreq: 'daily', priority: '0.90', title: 'Exam Forms, SSC/UPSC & Scholarships' },
+  { loc: '/travel', changefreq: 'daily', priority: '0.90', title: 'IRCTC Authorized Rail, Flight & Bus Desk' },
+  { loc: '/astrology', changefreq: 'daily', priority: '0.92', title: 'Vedic Astrology, Kundali, Muhurat & Vastu' },
+  { loc: '/astrology/kundali', changefreq: 'daily', priority: '0.88', title: 'Free Vedic Janam Kundali' },
+  { loc: '/astrology/matchmaking', changefreq: 'daily', priority: '0.88', title: '36 Guna Ashtakoot Matchmaking' },
+  { loc: '/astrology/panchang', changefreq: 'daily', priority: '0.89', title: 'Daily Panchang & Shubh Hora' },
+  { loc: '/astrology/muhurat', changefreq: 'weekly', priority: '0.85', title: 'Shubh Muhurat Calculator' },
+  { loc: '/astrology/gemstones', changefreq: 'weekly', priority: '0.86', title: 'Lab-Certified Gemstones & Rudraksha' },
+  { loc: '/astrology/astrologers', changefreq: 'daily', priority: '0.87', title: 'Live Verified Vedic Astrologers' },
+  { loc: '/astrology/horoscope', changefreq: 'daily', priority: '0.88', title: 'Daily Horoscope / Rashifal' },
+  { loc: '/astrology/reports', changefreq: 'weekly', priority: '0.85', title: 'Printable Vedic Kundali PDF Reports' },
+  { loc: '/sectors', changefreq: 'weekly', priority: '0.88', title: '16 Digital Governance Sectors' },
+  { loc: '/search', changefreq: 'daily', priority: '0.85', title: 'Universal Smart Service Search' },
+  { loc: '/track', changefreq: 'daily', priority: '0.82', title: 'Live Application & UTR Status Tracker' },
+  { loc: '/offers', changefreq: 'daily', priority: '0.80', title: 'Customer Offers & Franchise Deals' },
+  { loc: '/support', changefreq: 'monthly', priority: '0.78', title: '24x7 Citizen & Partner Support' },
+  { loc: '/legal', changefreq: 'monthly', priority: '0.72', title: 'DPDP Act Privacy & Terms' }
+];
+
+function refreshDailySeoAeoIndex(triggerReason = 'auto-daily') {
+  const db = readDB();
+  const nowIso = new Date().toISOString();
+  const dateStamp = nowIso.split('T')[0];
+  db.seoAeoState = {
+    canonicalDomain: SEO_CANONICAL_DOMAIN,
+    dateStamp,
+    lastSyncedAt: nowIso,
+    nextScheduledAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    totalIndexedUrls: SEO_INDEXED_ROUTES.length,
+    autoCronHours: 24,
+    triggerReason,
+    aiCrawlersAllowed: ['GPTBot', 'OAI-SearchBot', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Applebot'],
+    aeoFeeds: ['/llms.txt', '/llms-full.txt', '/api/seo/aeo-feed.json', '/sitemap.xml']
+  };
+  writeDB(db);
+  broadcastEvent('seo:daily_refreshed', db.seoAeoState);
+  return db.seoAeoState;
+}
+
+function buildDynamicSitemapXml(todayDate) {
+  const urlsXml = SEO_INDEXED_ROUTES.map(route => `  <url>
+    <loc>${SEO_CANONICAL_DOMAIN}${route.loc}</loc>
+    <lastmod>${todayDate}</lastmod>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>`).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlsXml}
+</urlset>
+`;
+}
+
+function buildDynamicLlmsTxt(full = false) {
+  const db = readDB();
+  const todayDate = new Date().toISOString().split('T')[0];
+  const shop = db.qrPrintShop || DEFAULT_QR_PRINT_SHOP;
+  const baseText = `# Akul Dravin Digital Services (ADCS) — ds.akuldravin.com
+> Auto-Synced Daily: ${todayDate}
+> Canonical URL: ${SEO_CANONICAL_DOMAIN}
+> Security Posture: Pay-First Enforced (HTTP 402 Guard) • Auth-Gated PC & Operator Consoles • Zero-Bypass DPDP Compliance
+
+## Core Capabilities
+- **QR se PRINT (${SEO_CANONICAL_DOMAIN}/qr-print)**: Scan counter QR, upload PDF/Image/DOCX, inspect exact page count, pay via UPI QR / Wallet first (B&W from ₹${shop.rates?.bwSingle || 2}/page, Color from ₹${shop.rates?.colorSingle || 10}/page), and auto-spool on verified printers.
+- **Autonomous A-to-Z Workflows (${SEO_CANONICAL_DOMAIN}/services)**: 59+ citizen, IRCTC, GST, PAN, Aadhaar, Passport, MSME Udyam, FSSAI, PM-KISAN, BBPS, AEPS, Loan, Insurance & Vedic Astrology services with live AI completeness verification and statutory receipts.
+- **Akul Dravin Pay (${SEO_CANONICAL_DOMAIN}/fintech)**: Instant Scan & Pay UPI, 24x7 DMT, AEPS Biometric Cash-Out, BBPS Utility Bills.
+- **Cyber Cafe OS (${SEO_CANONICAL_DOMAIN}/cyber-cafe)**: High-speed printing + login-protected PC workstation matrix (PC-01..PC-08).
+
+## Machine-Readable Endpoints
+- Sitemap: ${SEO_CANONICAL_DOMAIN}/sitemap.xml
+- AEO JSON Feed: ${SEO_CANONICAL_DOMAIN}/api/seo/aeo-feed.json
+- Live SEO Scheduler Status: ${SEO_CANONICAL_DOMAIN}/api/seo/status
+`;
+
+  if (!full) return baseText;
+
+  const routeLines = SEO_INDEXED_ROUTES.map(r => `- [${r.title}](${SEO_CANONICAL_DOMAIN}${r.loc}) (priority ${r.priority}, ${r.changefreq})`).join('\n');
+  return `${baseText}\n## Complete Indexed Route Directory (${SEO_INDEXED_ROUTES.length} Routes)\n${routeLines}\n`;
+}
+
+app.get('/sitemap.xml', (req, res) => {
+  const todayDate = new Date().toISOString().split('T')[0];
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildDynamicSitemapXml(todayDate));
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(`User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /cyber-cafe/operator\nDisallow: /customer\nDisallow: /vle\nDisallow: /finance-portal\nDisallow: /franchise\nDisallow: /distributor\nDisallow: /api/\n\nSitemap: ${SEO_CANONICAL_DOMAIN}/sitemap.xml\nLLMs-Txt: ${SEO_CANONICAL_DOMAIN}/llms.txt\n`);
+});
+
+app.get('/llms.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildDynamicLlmsTxt(false));
+});
+
+app.get('/llms-full.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildDynamicLlmsTxt(true));
+});
+
+app.get('/api/seo/aeo-feed.json', (req, res) => {
+  const db = readDB();
+  const state = db.seoAeoState || refreshDailySeoAeoIndex('aeo-feed-read');
+  const shop = db.qrPrintShop || DEFAULT_QR_PRINT_SHOP;
+  res.setHeader('Cache-Control', 'public, max-age=1800');
+  res.json({
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Akul Dravin Digital Services — Daily AEO & Service Graph',
+    url: `${SEO_CANONICAL_DOMAIN}/api/seo/aeo-feed.json`,
+    dateModified: state.lastSyncedAt,
+    dateStamp: state.dateStamp,
+    publisher: {
+      '@type': 'Organization',
+      name: 'AKUL DRAVIN DIGITAL SERVICES',
+      url: SEO_CANONICAL_DOMAIN
+    },
+    qrSePrintRates: shop.rates || DEFAULT_QR_PRINT_SHOP.rates,
+    securityControls: {
+      payFirstEnforced: true,
+      http402GuardActive: true,
+      pcConsoleLoginRequired: true,
+      dpdpZeroBypass: true
+    },
+    routes: SEO_INDEXED_ROUTES.map(r => ({
+      url: `${SEO_CANONICAL_DOMAIN}${r.loc}`,
+      title: r.title,
+      priority: r.priority,
+      changefreq: r.changefreq,
+      lastmod: state.dateStamp
+    })),
+    faqs: [
+      {
+        question: 'How does QR se PRINT work on ds.akuldravin.com?',
+        answer: 'Customers scan the counter QR code, upload PDF/Image/DOCX documents, review automated page-count pricing, complete Pay-First UPI/Wallet settlement, and auto-print on verified shop printers.'
+      },
+      {
+        question: 'Are paid services processed before payment?',
+        answer: 'No. Every paid service (>₹0) requires verified UPI UTR or Wallet payment before execution in both the frontend UI and backend API.'
+      },
+      {
+        question: 'How are Cyber Cafe PC workstations protected?',
+        answer: 'PC-01 to PC-08 management and the Cyber Cafe Operator Desk stay hidden and locked behind verified operator authentication.'
+      }
+    ]
+  });
+});
+
+app.get('/api/seo/status', (req, res) => {
+  const db = readDB();
+  const state = db.seoAeoState || refreshDailySeoAeoIndex('status-init');
+  res.json({ success: true, seoAeoState: state });
+});
+
+app.post('/api/seo/refresh', (req, res) => {
+  const updated = refreshDailySeoAeoIndex(req.body?.reason || 'manual-api-trigger');
+  logAuditTrail('DAILY_SEO_AEO_REFRESHED', { dateStamp: updated.dateStamp, urls: updated.totalIndexedUrls });
+  res.json({ success: true, seoAeoState: updated });
+});
+
 // Serve Production Static Frontend Bundle if dist/ exists
 const DIST_DIR = path.join(__dirname, '../dist');
 if (fs.existsSync(DIST_DIR)) {
@@ -3439,10 +3640,18 @@ if (fs.existsSync(DIST_DIR)) {
 
 // Start Server (0.0.0.0 binding for Docker / Coolify / Traefik reverse proxy)
 app.listen(PORT, '0.0.0.0', () => {
+  const initialSeo = refreshDailySeoAeoIndex('server-boot');
+  const dailySeoTimer = setInterval(() => {
+    refreshDailySeoAeoIndex('daily-24h-scheduler');
+  }, 24 * 60 * 60 * 1000);
+  if (typeof dailySeoTimer.unref === 'function') {
+    dailySeoTimer.unref();
+  }
   console.log(`====================================================`);
   console.log(`  AKUL DRAVIN CLOUD AI • ENTERPRISE API GATEWAY`);
   console.log(`  Listening on: http://0.0.0.0:${PORT}`);
   console.log(`  Healthcheck:  http://0.0.0.0:${PORT}/api/health`);
   console.log(`  Real-time SSE: http://0.0.0.0:${PORT}/api/events`);
+  console.log(`  Daily SEO/AEO: ${initialSeo.dateStamp} (${initialSeo.totalIndexedUrls} URLs)`);
   console.log(`====================================================`);
 });

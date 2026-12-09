@@ -1,0 +1,36 @@
+name: Daily Auto-SEO & AEO Refresh
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-seo-aeo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Refresh Daily Sitemap & LLMs Index
+        run: node scripts/update_seo_aeo.mjs
+
+      - name: Commit Updated SEO & AEO Files
+        run: |
+          git config user.name "ADCS Daily SEO Bot"
+          git config user.email "seo-bot@ds.akuldravin.com"
+          git add public/sitemap.xml public/llms.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(seo-aeo): daily automatic sitemap and llms.txt refresh"
+            git push
+          else
+            echo "No SEO/AEO timestamp change needed."
+          fi

@@ -3,7 +3,7 @@
  * Network-first for HTML/navigation to guarantee immediate delivery of new releases.
  */
 
-const CACHE_NAME = 'adcs-cache-v2026-12-09-qrprint-v3';
+const CACHE_NAME = 'adcs-cache-v2026-12-09-security-aeo-v4';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json'

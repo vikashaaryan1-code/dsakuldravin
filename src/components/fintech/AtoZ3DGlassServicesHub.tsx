@@ -59,7 +59,15 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
   currentHubTab = 'superapp'
 }) => {
   const navigate = useNavigate();
-  const { services, openApplyModal, language, showToast } = useApp();
+  const {
+    services,
+    openApplyModal,
+    language,
+    showToast,
+    isAuthenticated,
+    setRequestedAuthPanel,
+    setIsAuthModalOpen
+  } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<AtoZCategoryKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -547,13 +555,28 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
     {
       id: 'srv-cafe-session',
       cat: 'cyber-education',
-      title: language === 'hi' ? 'हाई-स्पीड इंटरनेट कैफे' : 'Cyber Cafe Workstation',
-      sub: language === 'hi' ? 'सुरक्षित ब्राउज़िंग व डॉक डाउनलोड' : 'High-Speed PC & Scanning',
+      title: language === 'hi' ? 'पीसी वर्कस्टेशन (PC)' : 'Cyber Cafe Workstation',
+      sub: language === 'hi' ? 'लॉगिन के बाद ही अनलॉक (PC Booth)' : 'Login-Protected PC & Scanning',
       icon: <Compass size={22} />,
       color: '#06B6D4',
       glow: 'rgba(6, 182, 212, 0.4)',
-      badge: '1 GBPS',
-      serviceId: 'srv-cafe-session'
+      badge: isAuthenticated ? '1 GBPS' : '🔐 LOGIN',
+      requiresAuth: true,
+      actionType: 'route',
+      routePath: '/cyber-cafe'
+    },
+    {
+      id: 'srv-cafe-operator-desk',
+      cat: 'cyber-education',
+      title: language === 'hi' ? 'साइबर कैफ़े ऑपरेटर POS' : 'Cyber Cafe Operator POS',
+      sub: language === 'hi' ? 'लॉगिन के बाद पीसी व प्रिंट क्यू' : 'Protected PC & Print Queue',
+      icon: <Printer size={22} />,
+      color: '#F3D477',
+      glow: 'rgba(243, 212, 119, 0.45)',
+      badge: '🔐 STAFF',
+      requiresAuth: true,
+      actionType: 'route',
+      routePath: '/cyber-cafe/operator'
     }
   ];
 
@@ -582,8 +605,21 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
     return matchCat && matchSearch;
   });
 
-  // Action Click Handler: Full Functional Workflow
+  // Action Click Handler: Full Functional Workflow with Login & Pay-First Guards
   const handleServiceClick = (item: any) => {
+    if (item.requiresAuth && !isAuthenticated) {
+      setRequestedAuthPanel('cafe_operator');
+      setIsAuthModalOpen(true);
+      showToast(
+        language === 'hi' ? 'लॉगिन आवश्यक है' : 'Authentication Required',
+        language === 'hi'
+          ? 'PC वर्कस्टेशन व साइबर कैफ़े कंसोल केवल लॉगिन के बाद ही खुलते हैं।'
+          : 'PC Workstations & Cyber Café Operator tools are visible only after verified Login.',
+        'warning'
+      );
+      return;
+    }
+
     if (item.actionType === 'route' && item.routePath) {
       navigate(item.routePath);
       return;
@@ -761,7 +797,7 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
                 gap: '0.35rem'
               }}>
                 <ShieldCheck size={13} color="#10B981" />
-                <span>{language === 'hi' ? '100% DPDP Act 2025 अनुपालन • Zero OTP Bypass गारंटी' : '100% DPDP Act Compliant • Zero OTP Bypass Guarantee'}</span>
+                <span>{language === 'hi' ? '100% Pay-First सुरक्षा • लॉगिन-प्रोटेक्टेड PC कंसोल • A-to-Z ऑटोमेशन' : '100% Pay-First Security • Login-Gated PC Console • A-to-Z Automation'}</span>
               </span>
             </div>
 

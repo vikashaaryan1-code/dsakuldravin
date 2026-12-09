@@ -1,30 +1,43 @@
-# Robots.txt for AKUL DRAVIN DIGITAL SERVICES & VEDIC ASTROLOGY
+# Robots.txt for Akul Dravin Digital Services (ds.akuldravin.com)
+# Search Engines & AI Answer Engines (AEO) explicitly welcomed
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/seo/aeo-feed.json
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
-Allow: /astrology
-Allow: /astrology/*
-Allow: /kundli
-Allow: /matchmaking
-Allow: /rashifal
-Allow: /panchang
-Allow: /tarot
-Allow: /numerology
-Allow: /gemstones
-Allow: /astrologers
-Allow: /astro-store
-Allow: /astro-blog
-Allow: /process
-Allow: /certificate
-Allow: /agent
-Allow: /track
-
-# Disallow Private Portals & Internal Dashboards
 Disallow: /admin
-Disallow: /admin/*
-Disallow: /astro-admin
-Disallow: /astrology/admin
-Disallow: /employee/*
-Disallow: /customer/*
-Disallow: /vle/*
+Disallow: /cyber-cafe/operator
+Disallow: /customer
+Disallow: /vle
+Disallow: /finance-portal
+Disallow: /franchise
+Disallow: /distributor
+Disallow: /api/
 
 Sitemap: https://ds.akuldravin.com/sitemap.xml
+LLMs-Txt: https://ds.akuldravin.com/llms.txt

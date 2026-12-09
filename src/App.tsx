@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Common Interactive Components
+import { AutoSeoAeoHead } from './components/common/AutoSeoAeoHead';
 import { RoleSwitcherBar } from './components/common/RoleSwitcherBar';
 import { GlassNavbar } from './components/common/GlassNavbar';
 import { Footer } from './components/common/Footer';
@@ -114,6 +115,7 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--adcs-background)', color: 'var(--adcs-text)' }}>
+      <AutoSeoAeoHead />
       <a href="#main-content" className="adcs-skip-link">Skip to main content</a>
       {/* Top Universal Role Switcher & Portal Bar */}
       <RoleSwitcherBar />

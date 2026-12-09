@@ -76,7 +76,8 @@ export const ServiceApplicationModal: React.FC = () => {
     walletBalance,
     setWalletBalance,
     recordJournalEntry,
-    showToast
+    showToast,
+    isAuthenticated
   } = useApp();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -546,9 +547,25 @@ export const ServiceApplicationModal: React.FC = () => {
     const finalCity = city.trim() || 'Patna';
     const finalState = state.trim() || 'Bihar';
 
-    const useWallet = walletBalance >= netPayableAmount;
+    const canSettleViaWallet = isAuthenticated && walletBalance >= netPayableAmount;
+    if (netPayableAmount > 0 && !canSettleViaWallet) {
+      setIsAutoExecuting(false);
+      setStep(3);
+      showToast(
+        language === 'hi' ? '100% डेटा व दस्तावेज़ तैयार — भुगतान अनिवार्य है' : '100% Audited — Payment Required Before Processing',
+        language === 'hi'
+          ? `प्रोसेसिंग व रसीद के लिए Step 3 में ₹${netPayableAmount} का UPI/UTR भुगतान सत्यापित करें।`
+          : `Complete ₹${netPayableAmount} UPI/UTR payment in Step 3 to unlock processing & receipt.`,
+        'info'
+      );
+      return;
+    }
+
+    const useWallet = netPayableAmount > 0 && canSettleViaWallet;
     const chosenMethod: 'wallet' | 'upi' = useWallet ? 'wallet' : 'upi';
-    const autoUtr = `4319${Math.floor(10000000 + Math.random() * 89999999)}`;
+    const autoUtr = useWallet
+      ? `WLT${Date.now().toString().slice(-9)}`
+      : `FREE${Date.now().toString().slice(-8)}`;
     const autoTxn = `TXN-AUTO-${Math.floor(100000 + Math.random() * 899999)}`;
 
     const autoProof: UTRPaymentSubmission = {

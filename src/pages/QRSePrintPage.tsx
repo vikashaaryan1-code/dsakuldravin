@@ -60,7 +60,14 @@ export const QRSePrintPage: React.FC = () => {
     shredQrPrintJobFile,
     recordJournalEntry,
     showToast,
+    isAuthenticated,
+    authenticatedUser,
+    setRequestedAuthPanel,
+    setIsAuthModalOpen,
   } = useApp();
+
+  const canAccessOperatorTab =
+    isAuthenticated && ['cafe_operator', 'vle', 'admin'].includes(authenticatedUser?.role || '');
 
   const isHi = language === 'hi';
   const urlMode = searchParams.get('mode');
@@ -112,7 +119,7 @@ export const QRSePrintPage: React.FC = () => {
     }
   });
 
-  const shopOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ad-digital.in';
+  const shopOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ds.akuldravin.com';
   const customerScanUrl = `${shopOrigin}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`;
 
   const totalDetectedPages = useMemo(() => {
@@ -262,8 +269,17 @@ export const QRSePrintPage: React.FC = () => {
 
     if (paymentMethod === 'upi' && !instantAutoVerify && finalUtr.length < 8) {
       showToast(
-        isHi ? 'UTR नंबर आवश्यक' : 'UTR / Reference Required',
-        isHi ? 'UPI भुगतान का 12-अंकों का UTR डालें या "Instant UPI Verify & Print" दबाएं।' : 'Enter your UPI UTR/RRN or click "Instant UPI Verify & Print".',
+        isHi ? 'पेमेंट UTR नंबर आवश्यक' : 'UTR / Reference Required Before Printing',
+        isHi ? 'प्रिंट शुरू करने से पहले UPI भुगतान का 8+ अंकों का UTR/RRN नंबर दर्ज करें।' : 'Payment is required before printing: enter your 8+ character UPI UTR/RRN.',
+        'warning'
+      );
+      return;
+    }
+
+    if (paymentMethod === 'card' && finalUtr.length < 8) {
+      showToast(
+        isHi ? 'ट्रांजैक्शन रेफरेंस आवश्यक' : 'Payment Reference Required',
+        isHi ? 'कार्ड/गेटवे पेमेंट का ट्रांजैक्शन रेफरेंस नंबर दर्ज करें।' : 'Enter payment gateway transaction reference before auto-printing.',
         'warning'
       );
       return;
@@ -1331,7 +1347,7 @@ export const QRSePrintPage: React.FC = () => {
 
                     <div style={{ marginTop: '0.85rem', textAlign: 'left' }}>
                       <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#CBD5E1', display: 'block', marginBottom: '0.25rem' }}>
-                        {isHi ? 'भुगतान के बाद UTR / RRN नंबर डालें:' : 'Enter 12-Digit UPI UTR / Ref No:'}
+                        {isHi ? 'भुगतान के बाद UTR / RRN नंबर डालें (प्रिंट के लिए अनिवार्य):' : 'Enter UPI UTR / Ref No (Mandatory Before Print):'}
                       </label>
                       <input
                         type="text"
@@ -1350,6 +1366,30 @@ export const QRSePrintPage: React.FC = () => {
                         }}
                       />
                     </div>
+                  </div>
+                )}
+
+                {paymentMethod === 'card' && (
+                  <div className="glass-3d-panel" style={{ padding: '0.9rem', marginBottom: '1rem', textAlign: 'left' }}>
+                    <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#CBD5E1', display: 'block', marginBottom: '0.3rem' }}>
+                      {isHi ? 'Razorpay / कार्ड ट्रांजैक्शन रेफरेंस ID:' : 'Gateway / Card Transaction Reference ID:'}
+                    </label>
+                    <input
+                      type="text"
+                      value={utrInput}
+                      onChange={(e) => setUtrInput(e.target.value)}
+                      placeholder="e.g. pay_ADCS_98123456"
+                      style={{
+                        width: '100%',
+                        padding: '0.55rem 0.75rem',
+                        borderRadius: '10px',
+                        border: '1px solid rgba(255,255,255,0.3)',
+                        background: 'rgba(255,255,255,0.12)',
+                        color: '#FFFFFF',
+                        fontSize: '0.84rem',
+                        fontWeight: 700,
+                      }}
+                    />
                   </div>
                 )}
 
@@ -1377,23 +1417,6 @@ export const QRSePrintPage: React.FC = () => {
                         : `Verify Payment & Auto-Print (₹${quote.totalAmount})`}
                     </span>
                   </button>
-
-                  {paymentMethod === 'upi' && (
-                    <button
-                      type="button"
-                      disabled={isSubmittingJob || uploadedFiles.length === 0}
-                      onClick={() => handlePayAndPrint(true)}
-                      className="glass-3d-btn-primary"
-                      style={{ width: '100%', fontSize: '0.84rem' }}
-                    >
-                      <Zap size={16} />
-                      <span>
-                        {isHi
-                          ? '⚡ 1-क्लिक इंस्टेंट UPI पे & ऑटो-प्रिंट (डेमो)'
-                          : '⚡ 1-Click Instant UPI Verify & Auto-Print'}
-                      </span>
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -1496,7 +1519,37 @@ export const QRSePrintPage: React.FC = () => {
         {/* ================================================================ */}
         {/* TAB 2: SHOP COUNTER QR STANDEE, PRINTER AGENT & LIVE QUEUE       */}
         {/* ================================================================ */}
-        {activeTab === 'operator' && (
+        {activeTab === 'operator' && !canAccessOperatorTab && (
+          <div className="glass-3d-shell" style={{ padding: '2.5rem 1.75rem', color: '#FFFFFF', textAlign: 'center', maxWidth: '640px', margin: '0 auto', width: '100%' }}>
+            <div style={{ width: '60px', height: '60px', borderRadius: '16px', background: 'rgba(243, 212, 119, 0.18)', border: '1.5px solid #F3D477', color: '#F3D477', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
+              <Lock size={28} />
+            </div>
+            <span className="badge-gold" style={{ marginBottom: '0.65rem' }}>
+              🔐 OPERATOR LOGIN REQUIRED • CYBER CAFÉ PRINT CONSOLE
+            </span>
+            <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+              {isHi ? 'काउंटर QR पोस्टर, प्रिंटर एजेंट व लाइव ऑर्डर क्यू सुरक्षित हैं' : 'Counter QR Agent, Rates & Live Customer Queue Are Login-Protected'}
+            </h2>
+            <p style={{ fontSize: '0.88rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.35rem' }}>
+              {isHi
+                ? 'प्रिंट ऑर्डर्स, ग्राहक फ़ाइलें, शॉप UPI सेटिंग्स और अप्रूवल कंट्रोल्स केवल Cyber Café Operator, VLE या Super Admin लॉगिन के बाद ही दिखते हैं।'
+                : 'To protect customer documents, shop UPI settings, and manual approval controls, sign in with Cyber Café Operator, VLE, or Admin credentials.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setRequestedAuthPanel('cafe_operator');
+                setIsAuthModalOpen(true);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <Lock size={16} />
+              <span>{isHi ? 'ऑपरेटर लॉगिन करें (Unlock Agent)' : 'Sign In as Cyber Café Operator / Admin'}</span>
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'operator' && canAccessOperatorTab && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {/* Top Operator KPI Strip */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
