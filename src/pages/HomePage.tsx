@@ -5,6 +5,7 @@ import { serviceCategories } from '../data/servicesData';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { ServiceBanners } from '../components/common/ServiceBanners';
 import { FintechSuperAppGrid } from '../components/fintech/FintechSuperAppGrid';
+import { LandingQRPrintWidget } from '../components/fintech/LandingQRPrintWidget';
 import { ADCSLogo } from '../components/branding';
 import { ADCS_BRAND_IDENTITY } from '../config/brandAssets';
 import {
@@ -309,8 +310,13 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 1A. LANDING PAGE DIRECT QR SCAN • UPLOAD • CUSTOMIZE (HP B&W / EPSON COLOR) • PAY & AUTO-PRINT */}
+      <div style={{ marginTop: '-1.5rem' }}>
+        <LandingQRPrintWidget />
+      </div>
+
       {/* 1B. MULTI-SERVICE CAMPAIGN BANNERS CAROUSEL */}
-      <section className="container-wide" style={{ marginTop: '-1.5rem' }}>
+      <section className="container-wide">
         <ServiceBanners mode="carousel" />
       </section>
 

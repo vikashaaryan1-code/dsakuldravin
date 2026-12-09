@@ -583,10 +583,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       priorityQueue: 10,
     },
     printers: [
-      { id: 'PRT-BW-01', name: 'HP LaserJet Pro M404dn (B&W)', role: 'bw', status: 'ONLINE', paperTray: 'A4 • 420 Sheets', tonerLevel: 88, isDefault: true },
-      { id: 'PRT-CLR-02', name: 'Epson EcoTank L8050 (Color)', role: 'color', status: 'ONLINE', paperTray: 'A4 • 210 Sheets', tonerLevel: 76 },
-      { id: 'PRT-PHT-03', name: 'Canon PIXMA G670 (4x6 Photo)', role: 'photo', status: 'ONLINE', paperTray: '4x6 Glossy • 85 Sheets', tonerLevel: 92 },
-      { id: 'PRT-A3-04', name: 'Canon imageRUNNER 2625i (A3/Duplex)', role: 'duplex_a3', status: 'ONLINE', paperTray: 'A3/A4 • 500 Sheets', tonerLevel: 81 },
+      { id: 'PRT-HP-BW', name: 'HP LaserJet (Black & White Printer)', role: 'bw', status: 'ONLINE', paperTray: 'A4 / Legal • HP B&W Auto', tonerLevel: 90, isDefault: true },
+      { id: 'PRT-EPSON-CLR', name: 'Epson EcoTank (Color & Photo Printer)', role: 'color', status: 'ONLINE', paperTray: 'A4 / 4x6 • Epson Color Auto', tonerLevel: 84 },
     ],
   };
 

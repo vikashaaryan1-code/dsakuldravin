@@ -32,7 +32,9 @@ import { ScannableQRImage } from '../components/common/ScannableQRImage';
 import { printBrandedADCSDocument } from '../utils/documentBranding';
 import {
   calculateQRPrintQuote,
+  checkLocalPrintBridgeStatus,
   countPagesInRange,
+  dispatchToLocalOrBrowserPrinter,
   executeRealBrowserPrint,
   formatFileBytes,
   inspectUploadedPrintFile,
@@ -108,6 +110,24 @@ export const QRSePrintPage: React.FC = () => {
   const [isSubmittingJob, setIsSubmittingJob] = useState(false);
   const [activeCompletedJobId, setActiveCompletedJobId] = useState<string | null>(null);
   const [shredCountdown, setShredCountdown] = useState<number | null>(null);
+  const [bridgeStatus, setBridgeStatus] = useState<{ connected: boolean; hpPrinter?: string; epsonPrinter?: string }>({
+    connected: false,
+  });
+
+  useEffect(() => {
+    let active = true;
+    const probe = () => {
+      checkLocalPrintBridgeStatus().then((st) => {
+        if (active) setBridgeStatus(st);
+      });
+    };
+    probe();
+    const timer = setInterval(probe, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
 
   // Operator Filter & Plan State
   const [queueFilter, setQueueFilter] = useState<'all' | 'active' | 'approval' | 'completed'>('all');
@@ -355,11 +375,15 @@ export const QRSePrintPage: React.FC = () => {
       if (jobStatus === 'AUTO_PRINTING') {
         confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
         speakSoundbox(quote.totalAmount, createdJob.tokenCode);
-        showToast(
-          isHi ? 'पेमेंट सफल • ऑटो-प्रिंट शुरू!' : 'Payment Verified • Auto-Printing Now!',
-          `${createdJob.tokenCode} → ${quote.assignedPrinter}`,
-          'success'
-        );
+
+        // Automatically dispatch directly to HP (B&W) or Epson (Color) via Local Print Bridge or Browser Spooler
+        dispatchToLocalOrBrowserPrinter(createdJob, qrShopConfig).then((dispatchRes) => {
+          showToast(
+            isHi ? 'पेमेंट सफल • ऑटो-प्रिंट शुरू!' : 'Payment Verified • Auto-Printing Now!',
+            `${createdJob.tokenCode} → ${dispatchRes.printerUsed}`,
+            'success'
+          );
+        });
 
         // Simulate printer spool completion + trigger optional auto-delete countdown
         setTimeout(() => {
@@ -672,6 +696,17 @@ export const QRSePrintPage: React.FC = () => {
                       </h2>
                       <div style={{ fontSize: '0.78rem', color: 'var(--adcs-muted)' }}>
                         {isHi ? 'प्रिंट होने के बाद फ़ाइल स्वतः डिलीट हो जाएगी' : 'Zero-retention privacy: files auto-delete right after printing'}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.4rem' }}>
+                        <span className="badge-blue" style={{ fontSize: '0.7rem' }}>
+                          B&W → {bridgeStatus.hpPrinter || 'HP LaserJet'}
+                        </span>
+                        <span className="badge-gold" style={{ fontSize: '0.7rem' }}>
+                          Color → {bridgeStatus.epsonPrinter || 'Epson EcoTank'}
+                        </span>
+                        <span className={bridgeStatus.connected ? 'badge-green' : 'badge-pill'} style={{ fontSize: '0.7rem' }}>
+                          {bridgeStatus.connected ? 'Direct OS Print Bridge: ONLINE' : 'Browser Auto-Spooler Ready'}
+                        </span>
                       </div>
                     </div>
                   </div>

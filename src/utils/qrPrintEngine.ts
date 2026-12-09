@@ -171,18 +171,19 @@ export function calculateQRPrintQuote(params: {
 
   const totalAmount = Math.max(1, subtotal - discountAmount);
 
-  // Smart Multi-Printer Routing
+  // Smart 2-Printer Hardware Auto-Routing: HP (Black & White) vs Epson (Color / Photo)
   const printers = shop.printers || [];
-  let matchedPrinter = printers[0]?.name || 'HP LaserJet Pro M404dn (B&W)';
-  if (paperSize === 'A3') {
-    matchedPrinter = printers.find((p) => p.role === 'duplex_a3')?.name || matchedPrinter;
-  } else if (colorMode === 'photo' || paperSize === '4x6 Photo') {
-    matchedPrinter = printers.find((p) => p.role === 'photo')?.name || printers.find((p) => p.role === 'color')?.name || matchedPrinter;
-  } else if (colorMode === 'color') {
-    matchedPrinter = printers.find((p) => p.role === 'color')?.name || matchedPrinter;
-  } else {
-    matchedPrinter = printers.find((p) => p.role === 'bw')?.name || matchedPrinter;
-  }
+  const hpBwPrinter =
+    printers.find((p) => p.role === 'bw') ||
+    printers.find((p) => /\bhp\b/i.test(p.name)) ||
+    { name: 'HP LaserJet (Black & White Printer)' };
+  const epsonColorPrinter =
+    printers.find((p) => p.role === 'color') ||
+    printers.find((p) => /epson/i.test(p.name)) ||
+    { name: 'Epson EcoTank (Color & Photo Printer)' };
+
+  const isColorOutput = colorMode === 'color' || colorMode === 'photo' || paperSize === '4x6 Photo';
+  const matchedPrinter = isColorOutput ? epsonColorPrinter.name : hpBwPrinter.name;
 
   return {
     unitRatePerPage: baseRate,
@@ -192,6 +193,94 @@ export function calculateQRPrintQuote(params: {
     discountAmount,
     totalAmount,
     assignedPrinter: matchedPrinter,
+  };
+}
+
+export interface AutoDispatchPrintResult {
+  dispatchedVia: 'local-bridge' | 'browser-spooler';
+  printerUsed: string;
+  message: string;
+}
+
+/**
+ * Checks whether the optional Windows/OS Local Print Bridge (scripts/local_print_bridge.mjs) is online.
+ */
+export async function checkLocalPrintBridgeStatus(): Promise<{
+  connected: boolean;
+  hpPrinter?: string;
+  epsonPrinter?: string;
+}> {
+  if (typeof fetch === 'undefined') return { connected: false };
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 750);
+    const res = await fetch('http://127.0.0.1:7744/health', { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) return { connected: false };
+    const data = await res.json();
+    return {
+      connected: Boolean(data?.ok),
+      hpPrinter: data?.detectedPrinters?.hp,
+      epsonPrinter: data?.detectedPrinters?.epson,
+    };
+  } catch {
+    return { connected: false };
+  }
+}
+
+/**
+ * Automatically dispatches a paid QR se PRINT job directly to the local HP (B&W) / Epson (Color)
+ * Windows print bridge if active, with automatic seamless fallback to browser system print dialog.
+ */
+export async function dispatchToLocalOrBrowserPrinter(
+  job: QRPrintJob,
+  shop: QRPrintShopConfig
+): Promise<AutoDispatchPrintResult> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1100);
+    const res = await fetch('http://127.0.0.1:7744/print', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        jobId: job.id,
+        tokenCode: job.tokenCode,
+        colorMode: job.colorMode,
+        paperSize: job.paperSize,
+        sides: job.sides,
+        copies: job.copies,
+        assignedPrinter: job.assignedPrinter,
+        customerName: job.customerName,
+        files: job.files.map((f) => ({
+          fileName: f.fileName,
+          mimeType: f.mimeType,
+          detectedPages: f.detectedPages,
+          textPreview: f.textPreview,
+          previewDataUrl: f.previewDataUrl,
+        })),
+      }),
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload?.success) {
+        return {
+          dispatchedVia: 'local-bridge',
+          printerUsed: payload.printerUsed || job.assignedPrinter,
+          message: `Dispatched directly to OS printer: ${payload.printerUsed || job.assignedPrinter}`,
+        };
+      }
+    }
+  } catch {
+    // Local print bridge not running on client device; fall through to browser system printer dialog
+  }
+
+  executeRealBrowserPrint(job, shop);
+  return {
+    dispatchedVia: 'browser-spooler',
+    printerUsed: job.assignedPrinter,
+    message: `Opened system print spooler targeting ${job.assignedPrinter}`,
   };
 }
 

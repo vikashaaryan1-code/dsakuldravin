@@ -21,6 +21,7 @@
     "audit:all": "node scripts/master_audit.mjs",
     "build": "tsc && vite build",
     "deploy:ds": "node scripts/deploy_ds.mjs",
+    "print-bridge": "node scripts/local_print_bridge.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
