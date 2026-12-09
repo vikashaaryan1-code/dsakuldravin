@@ -49,9 +49,9 @@ export const GlassNavbar: React.FC = () => {
 
   const primaryNavItems = [
     { label: language === 'en' ? 'Home' : 'होम', path: '/' },
-    { label: language === 'en' ? 'Pay / FinTech' : 'पे / फिनटेक', path: '/fintech', icon: <Coins size={15} /> },
-    { label: language === 'en' ? 'All Services' : 'सेवाएँ', path: '/services', icon: <Landmark size={15} /> },
-    { label: language === 'en' ? 'Government' : 'सरकारी सेवा', path: '/government', icon: <Landmark size={15} /> },
+    { label: language === 'en' ? 'Pay' : 'पे', path: '/fintech', icon: <Coins size={15} /> },
+    { label: language === 'en' ? 'Services' : 'सेवाएँ', path: '/services', icon: <Landmark size={15} /> },
+    { label: language === 'en' ? 'Govt' : 'सरकारी', path: '/government', icon: <Landmark size={15} /> },
     { label: language === 'en' ? 'Cyber Café' : 'साइबर कैफ़े', path: '/cyber-cafe', icon: <Monitor size={15} /> },
     { label: language === 'en' ? 'QR Print' : 'QR प्रिंट', path: '/qr-print', icon: <QrCode size={15} /> },
     { label: language === 'en' ? 'Business' : 'व्यापार', path: '/business', icon: <Briefcase size={15} /> },
@@ -160,7 +160,7 @@ export const GlassNavbar: React.FC = () => {
         {/* Desktop Primary Navigation */}
         <nav
           aria-label="Primary Navigation"
-          style={{ display: 'none', alignItems: 'center', gap: '0.18rem', minWidth: 0 }}
+          style={{ display: 'none', alignItems: 'center', gap: '0.18rem', minWidth: 0, overflowX: 'auto', scrollbarWidth: 'none' }}
           className="desktop-nav"
         >
           <div
@@ -228,17 +228,19 @@ export const GlassNavbar: React.FC = () => {
 
           {primaryNavItems.slice(1, 7).map((item) => {
             const isActive = location.pathname === item.path;
+            const isQrPrint = item.path === '/qr-print';
             return (
               <Link
                 key={item.path}
                 to={item.path}
                 style={{
-                  padding: '0.46rem 0.62rem',
+                  padding: '0.42rem 0.54rem',
                   borderRadius: '8px',
-                  fontSize: '0.83rem',
-                  fontWeight: isActive ? 700 : 600,
-                  color: isActive ? '#FFFFFF' : isDark ? '#DCE7F5' : '#14243A',
-                  background: isActive ? '#075ACB' : 'transparent',
+                  fontSize: '0.8rem',
+                  fontWeight: isActive || isQrPrint ? 800 : 600,
+                  color: isActive ? '#FFFFFF' : isQrPrint ? '#075ACB' : isDark ? '#DCE7F5' : '#14243A',
+                  background: isActive ? '#075ACB' : isQrPrint ? 'rgba(0, 186, 242, 0.14)' : 'transparent',
+                  border: isQrPrint && !isActive ? '1px solid rgba(0, 186, 242, 0.45)' : '1px solid transparent',
                   whiteSpace: 'nowrap',
                 }}
               >

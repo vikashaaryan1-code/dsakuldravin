@@ -65,6 +65,19 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
 
   // 1. Definition of A to Z Services with 3D Glass Styling & Workflow Targets
   const aToZServices = [
+    // --- FLAGSHIP QR SE PRINT (TOP FEATURED) ---
+    {
+      id: 'srv-qr-se-print',
+      cat: 'cyber-education',
+      title: language === 'hi' ? 'QR से प्रिंट (Auto)' : 'QR se PRINT (Auto)',
+      sub: language === 'hi' ? 'QR स्कैन, UPI पे व तुरंत प्रिंट' : 'Scan QR, Pay & Auto-Print',
+      icon: <QrCode size={22} />,
+      color: '#00BAF2',
+      glow: 'rgba(0, 186, 242, 0.55)',
+      badge: 'AUTO PRINT',
+      actionType: 'route',
+      routePath: '/qr-print'
+    },
     // --- GOVERNMENT & CITIZEN ---
     {
       id: 'srv-aadhaar-update',
@@ -509,18 +522,6 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
     },
 
     // --- CYBER CAFE & EXAMS ---
-    {
-      id: 'srv-qr-se-print',
-      cat: 'cyber-education',
-      title: language === 'hi' ? 'QR से प्रिंट (Auto)' : 'QR se PRINT (Auto)',
-      sub: language === 'hi' ? 'QR स्कैन, UPI पे व तुरंत प्रिंट' : 'Scan QR, Pay & Auto-Print',
-      icon: <QrCode size={22} />,
-      color: '#00BAF2',
-      glow: 'rgba(0, 186, 242, 0.5)',
-      badge: 'AUTO PRINT',
-      actionType: 'route',
-      routePath: '/qr-print'
-    },
     {
       id: 'srv-exam-admit',
       cat: 'cyber-education',
