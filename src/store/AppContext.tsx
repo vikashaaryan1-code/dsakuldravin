@@ -36,7 +36,9 @@ import {
   FamilyApplicantProfile,
   CorrectionRequest,
   CorrectionItem,
-  UploadedDocumentRecord
+  UploadedDocumentRecord,
+  QRPrintShopConfig,
+  QRPrintJob
 } from '../types';
 import { canTransition, getStatusMeta } from '../utils/applicationStateMachine';
 import {
@@ -103,6 +105,15 @@ interface AppContextType {
   stopWorkstationSession: (pcId: string) => number; // returns bill
   printJobs: PrintScanJob[];
   addPrintJob: (job: Omit<PrintScanJob, 'id' | 'timestamp'>) => void;
+
+  // QR se PRINT — Cloud Auto-Printing & Zero-Retention Engine
+  qrShopConfig: QRPrintShopConfig;
+  updateQrShopConfig: (patch: Partial<QRPrintShopConfig>) => void;
+  qrPrintJobs: QRPrintJob[];
+  createQrPrintJob: (job: Omit<QRPrintJob, 'id' | 'tokenCode' | 'createdAt' | 'reprintCount' | 'filesShredded'>) => QRPrintJob;
+  updateQrPrintJobStatus: (jobId: string, patch: { status?: QRPrintJob['status']; paymentStatus?: QRPrintJob['paymentStatus']; incrementReprint?: boolean }) => void;
+  shredQrPrintJobFile: (jobId: string) => void;
+  deleteQrPrintJob: (jobId: string) => void;
 
   // Property Marketplace
   properties: PropertyItem[];
@@ -272,6 +283,67 @@ export const defaultAppContextValue: AppContextType = {
   stopWorkstationSession: () => 0,
   printJobs: initialPrintJobs,
   addPrintJob: () => {},
+  qrShopConfig: {
+    shopCode: 'ADCS-QRP-01',
+    shopName: 'AKUL DRAVIN QR se PRINT Hub',
+    shopTagline: 'Scan QR • Upload Docs • Pay UPI • Instant Auto-Print',
+    operatorName: 'Vikash Kumar',
+    upiVpa: 'vikashaaryan@ptaxis',
+    upiMerchantName: 'Vikash Kumar',
+    phone: '+91 98765 43210',
+    address: 'ADCS Digital Seva & Cyber Cafe Counter, Patna',
+    autoPrintEnabled: true,
+    requireCounterApproval: false,
+    autoDeleteAfterPrint: true,
+    autoDeleteDelaySeconds: 15,
+    soundboxAlertsEnabled: true,
+    zeroCommissionMode: true,
+    rates: {
+      bwSingle: 3,
+      bwDuplex: 5,
+      colorSingle: 10,
+      colorDuplex: 18,
+      photo4x6: 25,
+      a3Multiplier: 2,
+      lamination: 25,
+      spiralBinding: 40,
+      priorityQueue: 10,
+    },
+    printers: [],
+  },
+  updateQrShopConfig: () => {},
+  qrPrintJobs: [],
+  createQrPrintJob: () => ({
+    id: 'QRP-000',
+    tokenCode: 'QR-0000',
+    shopCode: 'ADCS-QRP-01',
+    customerName: 'Guest',
+    customerPhone: '',
+    files: [],
+    totalFilesCount: 0,
+    colorMode: 'bw',
+    sides: 'single',
+    paperSize: 'A4',
+    orientation: 'portrait',
+    pageRangeMode: 'all',
+    pageRangeText: 'All',
+    billablePagesPerCopy: 1,
+    copies: 1,
+    addOns: { lamination: false, spiralBinding: false, priorityQueue: false },
+    subtotal: 0,
+    discountAmount: 0,
+    totalAmount: 0,
+    paymentMethod: 'upi',
+    paymentStatus: 'PAID',
+    assignedPrinter: 'HP LaserJet Pro M404dn',
+    status: 'AUTO_PRINTING',
+    filesShredded: false,
+    createdAt: new Date().toISOString(),
+    reprintCount: 0,
+  }),
+  updateQrPrintJobStatus: () => {},
+  shredQrPrintJobFile: () => {},
+  deleteQrPrintJob: () => {},
   properties: initialProperties,
   shipments: initialShipments,
   bookShipment: () => 'AWB' + Math.floor(100000 + Math.random() * 900000),
@@ -483,6 +555,99 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [workstations, setWorkstations] = useState<Workstation[]>(initialWorkstations);
   const [printJobs, setPrintJobs] = useState<PrintScanJob[]>(initialPrintJobs);
 
+  // QR se PRINT State
+  const DEFAULT_QR_SHOP_CONFIG: QRPrintShopConfig = {
+    shopCode: 'ADCS-QRP-01',
+    shopName: 'AKUL DRAVIN QR se PRINT Hub',
+    shopTagline: 'Scan QR • Upload Docs • Pay UPI • Instant Auto-Print',
+    operatorName: 'Vikash Kumar',
+    upiVpa: 'vikashaaryan@ptaxis',
+    upiMerchantName: 'Vikash Kumar',
+    phone: '+91 98765 43210',
+    address: 'ADCS Digital Seva & Cyber Cafe Counter, Patna',
+    autoPrintEnabled: true,
+    requireCounterApproval: false,
+    autoDeleteAfterPrint: true,
+    autoDeleteDelaySeconds: 15,
+    soundboxAlertsEnabled: true,
+    zeroCommissionMode: true,
+    rates: {
+      bwSingle: 3,
+      bwDuplex: 5,
+      colorSingle: 10,
+      colorDuplex: 18,
+      photo4x6: 25,
+      a3Multiplier: 2,
+      lamination: 25,
+      spiralBinding: 40,
+      priorityQueue: 10,
+    },
+    printers: [
+      { id: 'PRT-BW-01', name: 'HP LaserJet Pro M404dn (B&W)', role: 'bw', status: 'ONLINE', paperTray: 'A4 • 420 Sheets', tonerLevel: 88, isDefault: true },
+      { id: 'PRT-CLR-02', name: 'Epson EcoTank L8050 (Color)', role: 'color', status: 'ONLINE', paperTray: 'A4 • 210 Sheets', tonerLevel: 76 },
+      { id: 'PRT-PHT-03', name: 'Canon PIXMA G670 (4x6 Photo)', role: 'photo', status: 'ONLINE', paperTray: '4x6 Glossy • 85 Sheets', tonerLevel: 92 },
+      { id: 'PRT-A3-04', name: 'Canon imageRUNNER 2625i (A3/Duplex)', role: 'duplex_a3', status: 'ONLINE', paperTray: 'A3/A4 • 500 Sheets', tonerLevel: 81 },
+    ],
+  };
+
+  const [qrShopConfig, setQrShopConfig] = useState<QRPrintShopConfig>(() => {
+    try {
+      const saved = localStorage.getItem('adcs_qr_print_shop');
+      return saved ? { ...DEFAULT_QR_SHOP_CONFIG, ...JSON.parse(saved) } : DEFAULT_QR_SHOP_CONFIG;
+    } catch {
+      return DEFAULT_QR_SHOP_CONFIG;
+    }
+  });
+
+  const [qrPrintJobs, setQrPrintJobs] = useState<QRPrintJob[]>(() => {
+    try {
+      const saved = localStorage.getItem('adcs_qr_print_jobs');
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return [
+      {
+        id: 'QRP-884120',
+        tokenCode: 'QR-4821',
+        shopCode: 'ADCS-QRP-01',
+        customerName: 'Aarav Mishra',
+        customerPhone: '+91 98350 77120',
+        files: [
+          {
+            id: 'f-demo-1',
+            fileName: 'BPSC_Admit_Card_2026.pdf',
+            fileSizeBytes: 342180,
+            mimeType: 'application/pdf',
+            detectedPages: 2,
+            shredded: true,
+          },
+        ],
+        totalFilesCount: 1,
+        colorMode: 'color',
+        sides: 'single',
+        paperSize: 'A4',
+        orientation: 'portrait',
+        pageRangeMode: 'all',
+        pageRangeText: 'All',
+        billablePagesPerCopy: 2,
+        copies: 2,
+        addOns: { lamination: true, spiralBinding: false, priorityQueue: false },
+        subtotal: 65,
+        discountAmount: 0,
+        totalAmount: 65,
+        paymentMethod: 'upi',
+        paymentStatus: 'PAID',
+        utrNumber: '431892014512',
+        transactionId: 'TXN-QRP-4821',
+        assignedPrinter: 'Epson EcoTank L8050 (Color)',
+        status: 'SHREDDED',
+        filesShredded: true,
+        createdAt: new Date(Date.now() - 18 * 60000).toISOString(),
+        printedAt: new Date(Date.now() - 17 * 60000).toISOString(),
+        reprintCount: 0,
+      },
+    ];
+  });
+
   // Other Entities
   const [properties] = useState<PropertyItem[]>(initialProperties);
   const [shipments, setShipments] = useState<CourierShipment[]>(initialShipments);
@@ -677,18 +842,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('ad_wallet_balance', walletBalance.toString());
   }, [walletBalance]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('adcs_qr_print_shop', JSON.stringify(qrShopConfig));
+    } catch {}
+  }, [qrShopConfig]);
+
+  useEffect(() => {
+    try {
+      // Avoid exceeding localStorage quota with giant base64 previews across old completed jobs
+      const compactJobs = qrPrintJobs.slice(0, 40).map((j) => ({
+        ...j,
+        files: j.files.map((f) => ({
+          ...f,
+          previewDataUrl: j.filesShredded || !f.previewDataUrl || f.previewDataUrl.length > 220000 ? undefined : f.previewDataUrl,
+        })),
+      }));
+      localStorage.setItem('adcs_qr_print_jobs', JSON.stringify(compactJobs));
+    } catch {}
+  }, [qrPrintJobs]);
+
   // Live Real-Time Multi-Tenant Server-Sent Events (SSE) Synchronization & Hydration
   useEffect(() => {
     let isMounted = true;
     const hydrateFromServer = async () => {
       try {
-        const [servicesRes, appsRes, stationsRes, leadsRes, empRes, invRes] = await Promise.allSettled([
+        const [servicesRes, appsRes, stationsRes, leadsRes, empRes, invRes, qrShopRes, qrJobsRes] = await Promise.allSettled([
           apiClient.getServices(),
           apiClient.getApplications(),
           apiClient.getWorkstations(),
           apiClient.getCRMLeads(),
           apiClient.getEmployees(),
-          apiClient.getInventory()
+          apiClient.getInventory(),
+          apiClient.getQrPrintShop(),
+          apiClient.getQrPrintJobs()
         ]);
 
         if (!isMounted) return;
@@ -737,6 +924,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (invRes.status === 'fulfilled' && invRes.value?.inventory?.length) {
           setInventory(invRes.value!.inventory);
         }
+
+        if (qrShopRes.status === 'fulfilled' && qrShopRes.value?.shop) {
+          setQrShopConfig(prev => ({ ...prev, ...qrShopRes.value!.shop }));
+        }
+
+        if (qrJobsRes.status === 'fulfilled' && qrJobsRes.value?.jobs?.length) {
+          setQrPrintJobs(prev => {
+            const seen = new Set(qrJobsRes.value!.jobs.map((j: any) => j.id));
+            const uniqueLocal = prev.filter(j => !seen.has(j.id));
+            return [...qrJobsRes.value!.jobs, ...uniqueLocal];
+          });
+        }
       } catch (err) {
         console.info('[AppContext] Server hydration skipped, running in sovereign local mode');
       }
@@ -784,6 +983,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } else if (event.type === 'erp:inventory_created') {
         const payload = event.payload;
         setInventory(prev => [payload, ...prev.filter(i => i.id !== payload.id)]);
+      } else if (event.type === 'qrprint:job_created') {
+        const payload = event.payload;
+        if (payload?.id) {
+          setQrPrintJobs(prev => [payload, ...prev.filter(j => j.id !== payload.id)]);
+          showToast('New QR Print Job', `Token ${payload.tokenCode} • ${payload.customerName} (₹${payload.totalAmount})`, 'info');
+        }
+      } else if (event.type === 'qrprint:job_updated') {
+        const payload = event.payload;
+        if (payload?.id) {
+          setQrPrintJobs(prev => prev.map(j => j.id === payload.id ? { ...j, ...payload } : j));
+        }
+      } else if (event.type === 'qrprint:shop_updated') {
+        const payload = event.payload;
+        if (payload?.shopCode) {
+          setQrShopConfig(prev => ({ ...prev, ...payload }));
+        }
       }
     });
 
@@ -1410,6 +1625,89 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast('Print/Scan Job Queued', `Job ${newJob.id} added. Total: ₹${newJob.totalCost}`, 'success');
   };
 
+  const updateQrShopConfig = (patch: Partial<QRPrintShopConfig>) => {
+    setQrShopConfig(prev => {
+      const next: QRPrintShopConfig = {
+        ...prev,
+        ...patch,
+        rates: patch.rates ? { ...prev.rates, ...patch.rates } : prev.rates,
+        printers: patch.printers ?? prev.printers,
+      };
+      apiClient.updateQrPrintShop(next).catch(() => {});
+      return next;
+    });
+    logAudit('Updated QR se PRINT Shop Settings', `Shop: ${qrShopConfig.shopCode}`);
+  };
+
+  const createQrPrintJob = (
+    jobInput: Omit<QRPrintJob, 'id' | 'tokenCode' | 'createdAt' | 'reprintCount' | 'filesShredded'>
+  ): QRPrintJob => {
+    const id = `QRP-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
+    const tokenCode = `QR-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newJob: QRPrintJob = {
+      ...jobInput,
+      id,
+      tokenCode,
+      createdAt: new Date().toISOString(),
+      reprintCount: 0,
+      filesShredded: false,
+    };
+    setQrPrintJobs(prev => [newJob, ...prev]);
+    // Also mirror into cyber-cafe printJobs so Operator Portal & CyberCafePage stay synced
+    addPrintJob({
+      type: newJob.colorMode === 'color' || newJob.colorMode === 'photo' ? 'Color Print' : 'B/W Print',
+      customerName: `${newJob.customerName} (${tokenCode})`,
+      pages: newJob.billablePagesPerCopy,
+      copies: newJob.copies,
+      ratePerPage: Math.max(1, Math.round(newJob.totalAmount / Math.max(1, newJob.billablePagesPerCopy * newJob.copies))),
+      totalCost: newJob.totalAmount,
+      status: newJob.status === 'PRINTED' || newJob.status === 'SHREDDED' ? 'Completed' : newJob.status === 'AUTO_PRINTING' ? 'Printing' : 'Queued',
+    });
+    apiClient.createQrPrintJob(newJob).catch(() => {});
+    logAudit(`QR se PRINT Job ${tokenCode}`, `Files: ${newJob.totalFilesCount} • ₹${newJob.totalAmount} • ${newJob.status}`);
+    return newJob;
+  };
+
+  const updateQrPrintJobStatus = (
+    jobId: string,
+    patch: { status?: QRPrintJob['status']; paymentStatus?: QRPrintJob['paymentStatus']; incrementReprint?: boolean }
+  ) => {
+    setQrPrintJobs(prev =>
+      prev.map(j => {
+        if (j.id !== jobId) return j;
+        return {
+          ...j,
+          status: patch.status ?? j.status,
+          paymentStatus: patch.paymentStatus ?? j.paymentStatus,
+          printedAt: patch.status === 'PRINTED' && !j.printedAt ? new Date().toISOString() : j.printedAt,
+          reprintCount: patch.incrementReprint ? j.reprintCount + 1 : j.reprintCount,
+        };
+      })
+    );
+    apiClient.updateQrPrintJobStatus(jobId, patch).catch(() => {});
+  };
+
+  const shredQrPrintJobFile = (jobId: string) => {
+    setQrPrintJobs(prev =>
+      prev.map(j => {
+        if (j.id !== jobId) return j;
+        return {
+          ...j,
+          status: 'SHREDDED',
+          filesShredded: true,
+          files: j.files.map(f => ({ ...f, shredded: true, previewDataUrl: undefined, textPreview: undefined })),
+        };
+      })
+    );
+    apiClient.updateQrPrintJobStatus(jobId, { status: 'SHREDDED', filesShredded: true }).catch(() => {});
+    logAudit('QR se PRINT Zero-Retention File Shred', `Job ${jobId} purged from local & cloud memory`);
+  };
+
+  const deleteQrPrintJob = (jobId: string) => {
+    setQrPrintJobs(prev => prev.filter(j => j.id !== jobId));
+    apiClient.deleteQrPrintJob(jobId).catch(() => {});
+  };
+
   // Courier booking
   const bookShipment = (data: Omit<CourierShipment, 'id' | 'awb' | 'status' | 'timeline'>): string => {
     const newAwb = 'AD-EXP-' + Math.floor(100000 + Math.random() * 900000);
@@ -1977,6 +2275,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         stopWorkstationSession,
         printJobs,
         addPrintJob,
+        qrShopConfig,
+        updateQrShopConfig,
+        qrPrintJobs,
+        createQrPrintJob,
+        updateQrPrintJobStatus,
+        shredQrPrintJobFile,
+        deleteQrPrintJob,
         properties,
         shipments,
         bookShipment,

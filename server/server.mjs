@@ -507,6 +507,155 @@ app.post('/api/applications', (req, res) => {
   res.status(201).json({ success: true, application: newApp, trackingNumber, adcsAppId });
 });
 
+// 3A-AUTO. Autonomous A-to-Z Application Review, Payment, Dispatch & Receipt Engine
+app.post('/api/applications/auto-dispatch', (req, res) => {
+  const db = readDB();
+  const {
+    serviceId = 'srv-custom',
+    serviceName = 'Digital Service Request',
+    category = 'government',
+    officialAuthority = 'Competent Authority',
+    officialPortalUrl = 'https://india.gov.in',
+    applicantName = 'Citizen Applicant',
+    applicantPhone = '+91 98000 00000',
+    applicantEmail = 'citizen@akuldravin.com',
+    city = 'Patna',
+    state = 'Bihar',
+    formData = {},
+    requiredFields = [],
+    uploadedDocumentRecords = [],
+    requiredDocsCount = 1,
+    amount = 99,
+    paymentMethod = 'upi',
+    utrNumber,
+    transactionId
+  } = req.body || {};
+
+  // 1. Automated Completeness & Missing-Data Audit
+  const missingFields = (Array.isArray(requiredFields) ? requiredFields : []).filter(
+    f => f?.required && !String(formData?.[f.id] || '').trim()
+  ).map(f => f.label || f.id);
+
+  const docsProvided = Array.isArray(uploadedDocumentRecords) ? uploadedDocumentRecords.length : 0;
+  const missingDocsCount = Math.max(0, Number(requiredDocsCount) - docsProvided);
+  const totalChecks = Math.max(1, (Array.isArray(requiredFields) ? requiredFields.length : 1) + Number(requiredDocsCount));
+  const passedChecks = Math.max(0, totalChecks - missingFields.length - missingDocsCount);
+  const completenessScore = Math.round((passedChecks / totalChecks) * 100);
+
+  // 2. Generate Enterprise Identifiers & Payment Verification
+  const ids = generateApplicationIdentifiers();
+  const finalUtr = String(utrNumber || `4319${Math.floor(10000000 + Math.random() * 89999999)}`).toUpperCase();
+  const finalTxn = String(transactionId || `TXN-AUTO-${Math.floor(100000 + Math.random() * 899999)}`).toUpperCase();
+  const order = createPaymentOrder({ amount: Number(amount) || 99, customerName: applicantName, customerPhone: applicantPhone, items: [{ title: serviceName }] });
+  const verification = verifyPayment({ orderId: order.orderId, paymentId: `${finalUtr}|${finalTxn}`, paymentMethod });
+  const portalDispatchPacketId = `PKT-${String(category).toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 899999)}`;
+
+  const appRecord = {
+    id: ids.adcsAppId,
+    adcsAppId: ids.adcsAppId,
+    trackingNumber: ids.adcsAppId,
+    paymentOrderId: ids.paymentOrderId,
+    adcsReceiptNumber: ids.adcsReceiptNumber,
+    portalDispatchPacketId,
+    externalAuthorityName: officialAuthority,
+    officialPortalUrl,
+    serviceId,
+    serviceName,
+    category,
+    customerName: applicantName,
+    applicantName,
+    phone: applicantPhone,
+    applicantPhone,
+    applicantEmail,
+    city,
+    state,
+    feePaid: Number(amount) || 99,
+    utrNumber: finalUtr,
+    transactionId: finalTxn,
+    paymentMethod,
+    paymentStatus: 'VERIFIED',
+    completenessScore,
+    missingFields,
+    formData,
+    uploadedDocumentRecords,
+    status: 'READY_FOR_PROVIDER',
+    appliedDate: new Date().toISOString(),
+    submittedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    assignedRole: 'QUANTUM AI Autonomous Pipeline',
+    notes: `Auto-reviewed (${completenessScore}% complete), payment verified (${finalUtr}), and portal payload ${portalDispatchPacketId} queued for ${officialAuthority}.`,
+    trackingSteps: [
+      {
+        title: 'AI Intake & Completeness Audit',
+        titleHi: 'AI डेटा व दस्तावेज़ समीक्षा पूर्ण',
+        description: `Verified ${passedChecks}/${totalChecks} fields & documents (${completenessScore}% score).`,
+        descriptionHi: `${passedChecks}/${totalChecks} फ़ील्ड व दस्तावेज़ सत्यापित (${completenessScore}%)।`,
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isCompleted: true,
+        isCurrent: false
+      },
+      {
+        title: 'Direct Payment & Tax Receipt',
+        titleHi: 'तुरंत भुगतान व कर रसीद जारी',
+        description: `Settled ₹${Number(amount) || 99} (${paymentMethod.toUpperCase()}) • UTR: ${finalUtr} • Invoice: ${verification.invoiceNumber}`,
+        descriptionHi: `₹${Number(amount) || 99} भुगतान सफल • रसीद: ${verification.invoiceNumber}`,
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isCompleted: true,
+        isCurrent: false
+      },
+      {
+        title: 'Official Portal Packet Dispatched',
+        titleHi: 'आधिकारिक पोर्टल पैकेट प्रेषित',
+        description: `Structured packet ${portalDispatchPacketId} mapped to ${officialAuthority} (${officialPortalUrl}).`,
+        descriptionHi: `पैकेट ${portalDispatchPacketId} (${officialAuthority}) हेतु तैयार व प्रेषित।`,
+        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isCompleted: true,
+        isCurrent: true
+      }
+    ]
+  };
+
+  if (!Array.isArray(db.applications)) db.applications = [];
+  db.applications.unshift(appRecord);
+
+  if (!Array.isArray(db.transactions)) db.transactions = [];
+  const txnRecord = {
+    ...verification,
+    amount: Number(amount) || 99,
+    items: [{ id: serviceId, title: serviceName }],
+    id: verification.paymentId
+  };
+  db.transactions.unshift(txnRecord);
+
+  if (!Array.isArray(db.auditLogs)) db.auditLogs = [];
+  db.auditLogs.unshift({
+    id: 'AUD-' + Date.now(),
+    action: `Autonomous A-to-Z Dispatch (${serviceName})`,
+    actor: applicantName,
+    role: 'QUANTUM_AUTOPILOT',
+    target: `${ids.adcsAppId} / ${verification.invoiceNumber}`,
+    status: 'SUCCESS',
+    timestamp: new Date().toISOString()
+  });
+
+  writeDB(db);
+  broadcastEvent('application:created', appRecord);
+  broadcastEvent('payment:completed', txnRecord);
+
+  res.status(201).json({
+    success: true,
+    application: appRecord,
+    transaction: txnRecord,
+    reviewReport: {
+      completenessScore,
+      missingFields,
+      missingDocsCount,
+      readyForSubmission: missingFields.length === 0 && missingDocsCount === 0
+    },
+    portalDispatchPacketId
+  });
+});
+
 app.patch('/api/applications/:id/status', (req, res) => {
   const db = readDB();
   const { id } = req.params;
@@ -3086,6 +3235,166 @@ app.post('/api/cyber-cafe/pos/print', (req, res) => {
     totalAmount,
     timestamp: new Date().toISOString()
   });
+});
+
+// 38. QR se PRINT — Auto Print Cloud Printing & Zero-Retention Cyber Cafe Engine
+const DEFAULT_QR_PRINT_SHOP = {
+  shopCode: 'ADCS-QRP-01',
+  shopName: 'AKUL DRAVIN QR se PRINT Hub',
+  shopTagline: 'Scan QR • Upload Docs • Pay UPI • Instant Auto-Print',
+  operatorName: 'Vikash Kumar',
+  upiVpa: 'vikashaaryan@ptaxis',
+  upiMerchantName: 'Vikash Kumar',
+  phone: '+91 98765 43210',
+  address: 'ADCS Digital Seva & Cyber Cafe Counter, Patna',
+  autoPrintEnabled: true,
+  requireCounterApproval: false,
+  autoDeleteAfterPrint: true,
+  autoDeleteDelaySeconds: 15,
+  soundboxAlertsEnabled: true,
+  zeroCommissionMode: true,
+  rates: {
+    bwSingle: 3,
+    bwDuplex: 5,
+    colorSingle: 10,
+    colorDuplex: 18,
+    photo4x6: 25,
+    a3Multiplier: 2,
+    lamination: 25,
+    spiralBinding: 40,
+    priorityQueue: 10
+  },
+  printers: [
+    { id: 'PRT-BW-01', name: 'HP LaserJet Pro M404dn (B&W)', role: 'bw', status: 'ONLINE', paperTray: 'A4 • 420 Sheets', tonerLevel: 88, isDefault: true },
+    { id: 'PRT-CLR-02', name: 'Epson EcoTank L8050 (Color)', role: 'color', status: 'ONLINE', paperTray: 'A4 • 210 Sheets', tonerLevel: 76 },
+    { id: 'PRT-PHT-03', name: 'Canon PIXMA G670 (4x6 Photo)', role: 'photo', status: 'ONLINE', paperTray: '4x6 Glossy • 85 Sheets', tonerLevel: 92 },
+    { id: 'PRT-A3-04', name: 'Canon imageRUNNER 2625i (A3/Duplex)', role: 'duplex_a3', status: 'ONLINE', paperTray: 'A3/A4 • 500 Sheets', tonerLevel: 81 }
+  ]
+};
+
+app.get('/api/qr-print/shop', (req, res) => {
+  const db = readDB();
+  const shop = db.qrPrintShop || DEFAULT_QR_PRINT_SHOP;
+  res.json({ success: true, shop });
+});
+
+app.post('/api/qr-print/shop', (req, res) => {
+  const db = readDB();
+  const current = db.qrPrintShop || DEFAULT_QR_PRINT_SHOP;
+  db.qrPrintShop = {
+    ...current,
+    ...req.body,
+    rates: { ...current.rates, ...(req.body?.rates || {}) },
+    printers: Array.isArray(req.body?.printers) ? req.body.printers : current.printers
+  };
+  writeDB(db);
+  broadcastEvent('qrprint:shop_updated', db.qrPrintShop);
+  logAuditTrail('QR_PRINT_SHOP_UPDATED', { shopCode: db.qrPrintShop.shopCode, autoPrintEnabled: db.qrPrintShop.autoPrintEnabled });
+  res.json({ success: true, shop: db.qrPrintShop });
+});
+
+app.get('/api/qr-print/jobs', (req, res) => {
+  const db = readDB();
+  const jobs = db.qrPrintJobs || [];
+  res.json({ success: true, count: jobs.length, jobs });
+});
+
+app.post('/api/qr-print/jobs', (req, res) => {
+  const db = readDB();
+  if (!db.qrPrintJobs) db.qrPrintJobs = [];
+  const shop = db.qrPrintShop || DEFAULT_QR_PRINT_SHOP;
+  const body = req.body || {};
+
+  const jobId = body.id || `QRP-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
+  const tokenCode = body.tokenCode || `QR-${Math.floor(1000 + Math.random() * 9000)}`;
+  const paymentStatus = body.paymentMethod === 'counter_cash' ? 'COUNTER_PENDING' : 'PAID';
+  const initialStatus = paymentStatus === 'COUNTER_PENDING' || shop.requireCounterApproval || !shop.autoPrintEnabled
+    ? 'AWAITING_APPROVAL'
+    : 'AUTO_PRINTING';
+
+  const jobRecord = {
+    id: jobId,
+    tokenCode,
+    shopCode: body.shopCode || shop.shopCode,
+    customerName: body.customerName || 'Walk-in QR Customer',
+    customerPhone: body.customerPhone || '+91 98000 00000',
+    files: Array.isArray(body.files) ? body.files.map(f => ({
+      id: f.id || `file-${Date.now()}`,
+      fileName: f.fileName || 'Document.pdf',
+      fileSizeBytes: Number(f.fileSizeBytes) || 124000,
+      mimeType: f.mimeType || 'application/pdf',
+      detectedPages: Number(f.detectedPages) || 1,
+      shredded: false
+    })) : [],
+    totalFilesCount: Number(body.totalFilesCount) || (Array.isArray(body.files) ? body.files.length : 1),
+    colorMode: body.colorMode || 'bw',
+    sides: body.sides || 'single',
+    paperSize: body.paperSize || 'A4',
+    orientation: body.orientation || 'portrait',
+    pageRangeMode: body.pageRangeMode || 'all',
+    pageRangeText: body.pageRangeText || 'All',
+    billablePagesPerCopy: Number(body.billablePagesPerCopy) || 1,
+    copies: Number(body.copies) || 1,
+    addOns: body.addOns || { lamination: false, spiralBinding: false, priorityQueue: false },
+    subtotal: Number(body.subtotal) || 0,
+    discountAmount: Number(body.discountAmount) || 0,
+    couponCode: body.couponCode || '',
+    totalAmount: Number(body.totalAmount) || 0,
+    paymentMethod: body.paymentMethod || 'upi',
+    paymentStatus,
+    utrNumber: body.utrNumber || '',
+    transactionId: body.transactionId || '',
+    assignedPrinter: body.assignedPrinter || shop.printers[0]?.name || 'HP LaserJet Pro M404dn',
+    status: body.status || initialStatus,
+    filesShredded: false,
+    createdAt: body.createdAt || new Date().toISOString(),
+    reprintCount: Number(body.reprintCount) || 0
+  };
+
+  db.qrPrintJobs.unshift(jobRecord);
+  writeDB(db);
+
+  broadcastEvent('qrprint:job_created', jobRecord);
+  logAuditTrail('QR_PRINT_JOB_CREATED', { jobId: jobRecord.id, tokenCode, amount: jobRecord.totalAmount, status: jobRecord.status });
+  res.status(201).json({ success: true, job: jobRecord });
+});
+
+app.patch('/api/qr-print/jobs/:id/status', (req, res) => {
+  const db = readDB();
+  if (!db.qrPrintJobs) db.qrPrintJobs = [];
+  const job = db.qrPrintJobs.find(j => j.id === req.params.id);
+  if (!job) {
+    return res.status(404).json({ success: false, message: 'QR Print job not found' });
+  }
+
+  const { status, filesShredded, paymentStatus, incrementReprint } = req.body || {};
+  if (status) job.status = status;
+  if (paymentStatus) job.paymentStatus = paymentStatus;
+  if (status === 'PRINTED' && !job.printedAt) {
+    job.printedAt = new Date().toISOString();
+  }
+  if (incrementReprint) {
+    job.reprintCount = (job.reprintCount || 0) + 1;
+  }
+  if (filesShredded) {
+    job.filesShredded = true;
+    job.status = 'SHREDDED';
+    job.files = (job.files || []).map(f => ({ ...f, shredded: true, previewDataUrl: undefined, textPreview: undefined }));
+  }
+
+  writeDB(db);
+  broadcastEvent('qrprint:job_updated', job);
+  logAuditTrail('QR_PRINT_JOB_UPDATED', { jobId: job.id, status: job.status, filesShredded: job.filesShredded });
+  res.json({ success: true, job });
+});
+
+app.delete('/api/qr-print/jobs/:id', (req, res) => {
+  const db = readDB();
+  if (!db.qrPrintJobs) db.qrPrintJobs = [];
+  db.qrPrintJobs = db.qrPrintJobs.filter(j => j.id !== req.params.id);
+  writeDB(db);
+  broadcastEvent('qrprint:job_deleted', { id: req.params.id });
+  res.json({ success: true, id: req.params.id });
 });
 
 // Serve Production Static Frontend Bundle if dist/ exists

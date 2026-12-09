@@ -1,7 +1,8 @@
 import { AtoZ3DGlassServicesHub } from '../components/fintech/AtoZ3DGlassServicesHub';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../store/AppContext';
+import { ScannableQRImage } from '../components/common/ScannableQRImage';
 import { printBrandedADCSDocument } from '../utils/documentBranding';
 import { validateVerhoeff } from '../utils/verhoeff';
 import { serviceCategories } from '../data/servicesData';
@@ -46,13 +47,17 @@ import {
   BookOpen,
   Compass,
   MapPin,
-  Clock
+  Clock,
+  Printer
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const FintechSuperAppPage: React.FC = () => {
+  const navigate = useNavigate();
   const { 
-    walletBalance, 
+    walletBalance,
+    qrShopConfig,
+    qrPrintJobs, 
     setWalletBalance, 
     showToast, 
     logAudit, 
@@ -418,10 +423,18 @@ export const FintechSuperAppPage: React.FC = () => {
               {
                 id: 'scan-qr',
                 title: language === 'hi' ? 'QR स्कैन करें' : 'Scan Any QR',
-                sub: language === 'hi' ? 'Paytm / UPI कैमरा स्कैनर' : 'Instant UPI Scanner',
+                sub: language === 'hi' ? 'Paytm / UPI व QR प्रिंट' : 'Instant UPI & Print Scanner',
                 icon: <QrCode size={22} color="#FFFFFF" />,
                 bg: 'linear-gradient(135deg, #00BAF2 0%, #002E6E 100%)',
                 action: () => setShowQrModal(true)
+              },
+              {
+                id: 'qr-se-print',
+                title: language === 'hi' ? 'QR से ऑटो-प्रिंट' : 'QR se PRINT',
+                sub: language === 'hi' ? `स्कैन, पे व ऑटो-प्रिंट (${qrPrintJobs.length} जॉब्स)` : `Scan, Pay & Auto-Print (${qrPrintJobs.length})`,
+                icon: <Printer size={22} color="#FFFFFF" />,
+                bg: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                action: () => navigate('/qr-print')
               },
               {
                 id: 'to-mobile',
@@ -1858,15 +1871,16 @@ export const FintechSuperAppPage: React.FC = () => {
           </div>
         )}
       </div>
-      {/* OFFICIAL PAYTM & BHARAT UPI QR MODAL */}
+      {/* OFFICIAL PAYTM, BHARAT UPI & QR SE PRINT 3D GLASS MODAL */}
       {showQrModal && (
         <div
           onClick={() => setShowQrModal(false)}
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(3, 17, 38, 0.82)',
-            backdropFilter: 'blur(8px)',
+            background: 'rgba(3, 17, 38, 0.84)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1876,15 +1890,16 @@ export const FintechSuperAppPage: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
+            className="glass-3d-shell"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              maxWidth: '420px',
+              maxWidth: '470px',
               width: '100%',
-              padding: '1.75rem',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.3)',
+              padding: '1.65rem',
+              color: '#FFFFFF',
               textAlign: 'center',
-              position: 'relative'
+              position: 'relative',
+              maxHeight: '92vh',
+              overflowY: 'auto',
             }}
           >
             <button
@@ -1893,8 +1908,8 @@ export const FintechSuperAppPage: React.FC = () => {
                 position: 'absolute',
                 top: '0.85rem',
                 right: '0.85rem',
-                background: '#F1F5F9',
-                border: 'none',
+                background: 'rgba(255,255,255,0.14)',
+                border: '1px solid rgba(255,255,255,0.28)',
                 borderRadius: '50%',
                 width: '32px',
                 height: '32px',
@@ -1902,7 +1917,7 @@ export const FintechSuperAppPage: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#64748B',
+                color: '#FFFFFF',
                 fontWeight: 900
               }}
             >
@@ -1911,74 +1926,164 @@ export const FintechSuperAppPage: React.FC = () => {
 
             <div style={{
               display: 'inline-flex',
-              padding: '0.35rem 0.85rem',
+              padding: '0.32rem 0.85rem',
               borderRadius: '999px',
-              background: '#EFF6FF',
-              color: '#075ACB',
+              background: 'rgba(0, 186, 242, 0.22)',
+              border: '1px solid #00BAF2',
+              color: '#7DD3FC',
               fontWeight: 800,
               fontSize: '0.74rem',
-              marginBottom: '0.75rem',
+              marginBottom: '0.85rem',
               alignItems: 'center',
               gap: '0.35rem'
             }}>
               <QrCode size={14} color="#00BAF2" />
-              <span>OFFICIAL PAYTM & BHARAT UPI STANDEE</span>
+              <span>{language === 'hi' ? 'UPI पेमेंट एवं QR से प्रिंट हब' : 'UPI PAYMENT & QR SE PRINT HUB'}</span>
             </div>
 
-            <div style={{
-              maxWidth: '260px',
-              margin: '0 auto 1rem',
-              borderRadius: '16px',
-              overflow: 'hidden',
-              border: '2px solid #00BAF2',
-              boxShadow: '0 8px 24px rgba(0, 186, 242, 0.25)'
-            }}>
-              <img
-                src="/paytm-qr-vikash.jpg"
-                alt="Paytm QR Standee Vikash Kumar"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+            {/* Mode Toggle: UPI Pay vs QR se PRINT */}
+            <div style={{ display: 'flex', gap: '0.45rem', justifyContent: 'center', marginBottom: '1rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => setQrViewMode('standee')}
+                style={{
+                  padding: '0.42rem 0.85rem',
+                  borderRadius: '999px',
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  background: qrViewMode === 'standee' ? '#F3D477' : 'rgba(255,255,255,0.1)',
+                  color: qrViewMode === 'standee' ? '#061A36' : '#E2E8F0',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                }}
+              >
+                Paytm UPI Standee
+              </button>
+              <button
+                type="button"
+                onClick={() => setQrViewMode('code')}
+                style={{
+                  padding: '0.42rem 0.85rem',
+                  borderRadius: '999px',
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  background: qrViewMode === 'code' ? '#00BAF2' : 'rgba(255,255,255,0.1)',
+                  color: qrViewMode === 'code' ? '#031126' : '#E2E8F0',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                }}
+              >
+                Dynamic Amount / Print QR
+              </button>
             </div>
 
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#061A36', marginBottom: '0.35rem' }}>
-              Merchant: Vikash Kumar • VPA: <span style={{ color: '#075ACB' }}>vikashaaryan@ptaxis</span>
+            {qrViewMode === 'standee' ? (
+              <div style={{
+                maxWidth: '250px',
+                margin: '0 auto 0.9rem',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                border: '2px solid #00BAF2',
+                background: '#FFFFFF',
+                boxShadow: '0 8px 24px rgba(0, 186, 242, 0.28)'
+              }}>
+                <img
+                  src="/paytm-qr-vikash.jpg"
+                  alt="Paytm QR Standee Vikash Kumar"
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                />
+              </div>
+            ) : (
+              <div style={{ marginBottom: '0.9rem' }}>
+                <div style={{ marginBottom: '0.65rem' }}>
+                  <input
+                    type="number"
+                    min={0}
+                    value={customQrAmount || ''}
+                    onChange={(e) => setCustomQrAmount(Math.max(0, Number(e.target.value) || 0))}
+                    placeholder={language === 'hi' ? 'राशि डालें ₹ (वैकल्पिक)' : 'Enter ₹ amount (optional)'}
+                    style={{
+                      width: '100%',
+                      maxWidth: '250px',
+                      padding: '0.48rem 0.75rem',
+                      borderRadius: '10px',
+                      border: '1px solid rgba(255,255,255,0.28)',
+                      background: 'rgba(255,255,255,0.12)',
+                      color: '#FFFFFF',
+                      fontSize: '0.82rem',
+                      textAlign: 'center',
+                      fontWeight: 700,
+                    }}
+                  />
+                </div>
+                <ScannableQRImage
+                  value={`upi://pay?pa=${merchantVpa}&pn=${encodeURIComponent(merchantName)}${customQrAmount > 0 ? `&am=${customQrAmount.toFixed(2)}` : ''}&cu=INR`}
+                  size={185}
+                  caption={customQrAmount > 0 ? `UPI QR locked for ₹${customQrAmount}` : `UPI VPA: ${merchantVpa}`}
+                />
+              </div>
+            )}
+
+            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.25rem' }}>
+              Merchant: {merchantName} • VPA: <span style={{ color: '#F3D477' }}>{merchantVpa}</span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <div style={{ fontSize: '0.74rem', color: '#CBD5E1', marginBottom: '1rem' }}>
               Scan with Any UPI App: <strong>Paytm, PhonePe, Google Pay, BHIM</strong>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '0.9rem' }}>
               <a
-                href="upi://pay?pa=vikashaaryan@ptaxis&pn=Vikash%20Kumar&cu=INR"
-                className="btn-primary"
-                style={{
-                  borderRadius: '10px',
-                  padding: '0.6rem 1.25rem',
-                  fontSize: '0.86rem',
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem'
-                }}
+                href={`upi://pay?pa=${merchantVpa}&pn=${encodeURIComponent(merchantName)}${customQrAmount > 0 ? `&am=${customQrAmount.toFixed(2)}` : ''}&cu=INR`}
+                className="glass-3d-btn-primary"
+                style={{ minHeight: '38px', padding: '0.5rem 1rem', fontSize: '0.8rem', textDecoration: 'none' }}
               >
                 <span>📱 Open in UPI App</span>
               </a>
               <button
                 type="button"
                 onClick={handleCopyUpi}
-                className="btn-secondary"
                 style={{
-                  borderRadius: '10px',
-                  padding: '0.6rem 1rem',
-                  fontSize: '0.86rem',
+                  borderRadius: '12px',
+                  padding: '0.5rem 0.95rem',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  background: 'rgba(255,255,255,0.12)',
+                  border: '1px solid rgba(255,255,255,0.28)',
+                  color: '#FFFFFF',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.45rem'
+                  gap: '0.4rem'
                 }}
               >
                 <Copy size={14} />
                 <span>{copiedUpi ? 'Copied!' : 'Copy VPA'}</span>
               </button>
+            </div>
+
+            {/* Direct QR se PRINT Launch Strip */}
+            <div className="glass-3d-panel" style={{ padding: '0.95rem', textAlign: 'left' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <div>
+                  <div style={{ fontWeight: 900, fontSize: '0.88rem', color: '#F3D477' }}>
+                    🖨️ {language === 'hi' ? 'QR से ऑटो-प्रिंट (QR se PRINT)' : 'QR se PRINT • Auto Cloud Print'}
+                  </div>
+                  <div style={{ fontSize: '0.72rem', color: '#CBD5E1', marginTop: '0.15rem' }}>
+                    {language === 'hi'
+                      ? `PDF/फोटो अपलोड करें, पेमेंट करें और ${qrShopConfig.shopCode} से तुरंत प्रिंट लें`
+                      : `Upload PDF/Photos, pay via UPI & auto-print on ${qrShopConfig.shopCode}`}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowQrModal(false);
+                    navigate('/qr-print');
+                  }}
+                  className="glass-3d-btn-gold"
+                  style={{ minHeight: '36px', padding: '0.42rem 0.9rem', fontSize: '0.78rem' }}
+                >
+                  <Printer size={14} />
+                  <span>{language === 'hi' ? 'प्रिंट खोलें' : 'Scan & Print'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

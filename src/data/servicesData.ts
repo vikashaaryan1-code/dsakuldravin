@@ -250,6 +250,22 @@ export const initialServicesCatalog: ServiceItem[] = [
 
   // Cyber Cafe Services
   {
+    id: 'srv-qr-se-print',
+    title: 'QR se PRINT — Scan QR, Pay UPI & Auto Cloud Print',
+    titleHi: 'QR से प्रिंट — QR स्कैन करें, पेमेंट करें और तुरंत ऑटो-प्रिंट पाएं',
+    category: 'cyber-cafe',
+    description: 'Zero-WhatsApp self-service cloud printing: scan counter QR, upload PDF/Photo/Docs, customize pages & duplex, pay UPI, and auto-print with auto-delete privacy.',
+    descriptionHi: 'बिना वॉट्सऐप या पेनड्राइव के: काउंटर QR स्कैन करें, PDF/फोटो अपलोड करें, UPI से पेमेंट करें और तुरंत ऑटो-प्रिंट पाएं।',
+    icon: 'QrCode',
+    basePrice: 3,
+    timeline: 'Instant Auto-Print (< 30 sec)',
+    timelineHi: 'तुरंत ऑटो-प्रिंट (30 सेकंड)',
+    requiredDocs: ['Scan Counter QR & Upload PDF / Image / Document directly from mobile'],
+    requiredDocsHi: ['मोबाइल से QR स्कैन कर PDF / फोटो / दस्तावेज़ अपलोड करें'],
+    badge: 'Instant',
+    slug: 'qr-se-print',
+  },
+  {
     id: 'srv-cafe-session',
     title: 'High-Speed Computer & Internet Workstation',
     titleHi: 'हाई-स्पीड कंप्यूटर एवं इंटरनेट वर्कस्टेशन',

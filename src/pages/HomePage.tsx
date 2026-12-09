@@ -168,6 +168,15 @@ export const HomePage: React.FC = () => {
                   <ArrowRight size={17} />
                 </Link>
 
+                <Link
+                  to="/qr-print"
+                  className="glass-3d-btn-primary"
+                  style={{ padding: '0.8rem 1.4rem', fontSize: '0.96rem' }}
+                >
+                  <QrCode size={17} />
+                  <span>{language === 'hi' ? 'QR से ऑटो-प्रिंट' : 'QR se PRINT'}</span>
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => setIsQuantumAIOpen(true)}

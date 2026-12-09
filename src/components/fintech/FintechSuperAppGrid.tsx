@@ -69,6 +69,14 @@ export const FintechSuperAppGrid: React.FC = () => {
   // 1. Paytm/PhonePe The 4 Classic Money & Quick Actions
   const quickMoneyActions = [
     {
+      id: 'qr-se-print',
+      title: language === 'hi' ? 'QR से प्रिंट' : 'QR se PRINT',
+      subtitle: language === 'hi' ? 'स्कैन, पे व ऑटो-प्रिंट' : 'Scan, Pay & Auto-Print',
+      icon: <QrCode size={24} color="#FFFFFF" />,
+      bg: 'linear-gradient(135deg, #00BAF2 0%, #075ACB 100%)',
+      action: () => navigate('/qr-print')
+    },
+    {
       id: 'to-mobile',
       title: language === 'hi' ? 'मोबाइल / VLE' : 'To Mobile / VLE',
       subtitle: language === 'hi' ? 'तुरंत ट्रांसफर' : 'Instant Transfer',

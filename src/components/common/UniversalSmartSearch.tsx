@@ -43,6 +43,7 @@ export const UniversalSmartSearch: React.FC = () => {
 
   // Suggested prompt chips from requirements
   const samplePrompts = [
+    { text: 'मुझे QR से प्रिंट निकालना है', tag: 'QR Print' },
     { text: 'मुझे कंपनी शुरू करनी है', tag: 'Business' },
     { text: 'मुझे GST करवाना है', tag: 'Tax' },
     { text: 'मुझे CCTV लगवाना है', tag: 'Security' },
@@ -74,6 +75,10 @@ export const UniversalSmartSearch: React.FC = () => {
     'पैन': ['pan', 'government'],
     'aadhaar': ['government', 'identity'],
     'आधार': ['government', 'identity'],
+    'qr': ['cyber-cafe', 'qr-se-print', 'print'],
+    'print': ['cyber-cafe', 'qr-se-print', 'print-xerox'],
+    'प्रिंट': ['cyber-cafe', 'qr-se-print', 'print-xerox'],
+    'xerox': ['cyber-cafe', 'print-xerox'],
   };
 
   const filteredServices = useMemo(() => {

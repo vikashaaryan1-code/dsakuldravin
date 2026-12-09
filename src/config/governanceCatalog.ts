@@ -883,6 +883,19 @@ export const DEFAULT_AI_CONTROL_CONFIG: AISystemControlConfig = {
 
 export const SERVICE_BANNERS: ServiceBannerItem[] = [
   {
+    id: 'ban-qr-print',
+    sectorKey: 'cyber-cafe',
+    title: 'QR se PRINT — Scan Counter QR, Pay UPI & Auto-Print Instantly',
+    titleHi: 'QR से प्रिंट — QR कोड स्कैन करें, UPI पेमेंट करें और तुरंत ऑटो-प्रिंट पाएं',
+    subtitle: 'Zero WhatsApp clutter, multi-printer routing, 0% commission direct UPI, and auto-delete file privacy.',
+    subtitleHi: 'बिना वॉट्सऐप/पेनड्राइव के: सीधे मोबाइल से PDF/फोटो अपलोड कर तुरंत प्रिंट निकालें।',
+    badge: 'AUTO CLOUD PRINT',
+    ctaLabel: 'Open QR se PRINT',
+    targetRoute: '/qr-print',
+    serviceId: 'srv-qr-se-print',
+    themeVariant: 'gold',
+  },
+  {
     id: 'ban-govt',
     sectorKey: 'government',
     title: 'PAN Card, Passport & e-District Certificates with Assisted Verification',

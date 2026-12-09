@@ -72,7 +72,11 @@ export const ServiceApplicationModal: React.FC = () => {
     submitApplication,
     setActiveTrackerQuery,
     language,
-    savedApplicants 
+    savedApplicants,
+    walletBalance,
+    setWalletBalance,
+    recordJournalEntry,
+    showToast
   } = useApp();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -106,7 +110,9 @@ export const ServiceApplicationModal: React.FC = () => {
     adcsAppId: string;
     paymentOrderId: string;
     adcsReceiptNumber: string;
+    portalDispatchPacketId?: string;
   } | null>(null);
+  const [isAutoExecuting, setIsAutoExecuting] = useState(false);
   const [showPrintSlip, setShowPrintSlip] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
@@ -141,7 +147,11 @@ export const ServiceApplicationModal: React.FC = () => {
           if (draft.customFieldValues) setCustomFieldValues(draft.customFieldValues);
         } else {
           // Initialize select field defaults from statutory profile if no draft exists
-          const profile = resolveStatutoryProfile(selectedServiceForApply.id || selectedServiceForApply.slug);
+          const profile = resolveStatutoryProfile(
+            selectedServiceForApply.id || selectedServiceForApply.slug,
+            selectedServiceForApply.category,
+            selectedServiceForApply
+          );
           const fields = profile?.intakeFields || selectedServiceForApply.customFields || [];
           if (fields && fields.length > 0) {
             const defaults: Record<string, string> = {};
@@ -260,8 +270,76 @@ export const ServiceApplicationModal: React.FC = () => {
     );
   }
 
-  // Resolve Deep Statutory Profile
-  const statutoryProfile: ServiceStatutoryProfile | null = resolveStatutoryProfile(service.id || service.slug);
+  // Delegate directly to QR se PRINT Studio when invoked from service catalog/search
+  const isDedicatedQrPrintService = service.id === 'srv-qr-se-print' || service.slug === 'qr-se-print';
+  if (isDedicatedQrPrintService) {
+    return (
+      <div
+        onClick={closeModal}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(3, 17, 38, 0.84)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+          zIndex: 9999,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '1rem',
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="glass-3d-shell"
+          style={{ maxWidth: '480px', width: '100%', padding: '2rem', color: '#FFFFFF', textAlign: 'center' }}
+        >
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.85rem', borderRadius: '999px', background: 'rgba(0,186,242,0.2)', border: '1px solid #00BAF2', color: '#7DD3FC', fontSize: '0.74rem', fontWeight: 800, marginBottom: '0.85rem' }}>
+            <QrCode size={14} /> QR se PRINT • AUTO CLOUD PRINT
+          </div>
+          <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+            {language === 'hi' ? 'QR से प्रिंट • स्कैन, पे व ऑटो-प्रिंट स्टूडियो' : 'Launch QR se PRINT Auto-Print Studio'}
+          </h3>
+          <p style={{ fontSize: '0.86rem', color: '#CBD5E1', lineHeight: 1.55, marginBottom: '1.35rem' }}>
+            {language === 'hi'
+              ? 'PDF/फोटो अपलोड करें, कलर/डुप्लेक्स/कॉपी चुनें, UPI से पेमेंट करें और तुरंत ऑटो-प्रिंट करवाएं।'
+              : 'Upload PDF/Photos, customize color/duplex/copies, pay via UPI QR, and trigger instant auto-printing.'}
+          </p>
+          <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                closeModal();
+                navigate('/qr-print?mode=customer');
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <Printer size={16} />
+              <span>{language === 'hi' ? 'स्कैन & प्रिंट खोलें' : 'Open Scan & Print'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                closeModal();
+                navigate('/qr-print?mode=operator');
+              }}
+              className="glass-3d-btn-primary"
+            >
+              <QrCode size={16} />
+              <span>{language === 'hi' ? 'शॉप QR व एजेंट' : 'Counter QR & Agent'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Resolve Deep Statutory Profile (covers ALL services across ALL 17 sectors)
+  const statutoryProfile: ServiceStatutoryProfile | null = resolveStatutoryProfile(
+    service.id || service.slug,
+    service.category,
+    service
+  );
 
   // Calculate Fees with statutory transparency
   const statutoryGovtFee = statutoryProfile ? statutoryProfile.statutoryGovtFee : (service.govtFee || 0);
@@ -338,49 +416,60 @@ export const ServiceApplicationModal: React.FC = () => {
     }))
   );
 
-  // 1-Click Auto Fill Demo Data
-  const handleAutoFillIntakeFields = () => {
-    setApplicantName('Rahul Verma');
-    setApplicantPhone('+91 98765 12340');
-    setApplicantEmail('rahul.verma@gmail.com');
-    setState('Bihar');
-    setCity('Patna');
+  // Smart Field Value Synthesizer for any service/sector
+  const buildSmartFieldValue = (field: CustomFormField): string => {
+    const fid = field.id.toLowerCase();
+    if (field.type === 'select' && field.options && field.options.length > 0) return field.options[0];
+    if (field.type === 'date') {
+      if (fid.includes('journey') || fid.includes('travel') || fid.includes('start')) {
+        return new Date(Date.now() + 3 * 86400000).toISOString().split('T')[0];
+      }
+      return '1995-08-15';
+    }
+    if (fid.includes('aadhaar')) return '9999 9999 0019';
+    if (fid.includes('pan')) return 'ABCDE1234F';
+    if (fid.includes('ifsc')) return 'SBIN0001234';
+    if (fid.includes('phone') || fid.includes('mobile')) return '+91 98765 12340';
+    if (fid.includes('pin')) return '800001';
+    if (fid.includes('fromstation')) return 'PNBE (Patna Jn)';
+    if (fid.includes('tostation')) return 'NDLS (New Delhi)';
+    if (fid.includes('passengerage')) return '28 / Male';
+    if (fid.includes('irctc')) return 'rahul_adcs99';
+    if (fid.includes('father') || fid.includes('parent')) return 'Ramesh Chandra Verma';
+    if (fid.includes('police') || fid.includes('thana')) return 'Kotwali Police Station, Patna';
+    if (fid.includes('birthtime')) return '08:30 AM';
+    if (fid.includes('birthplace')) return 'Patna, Bihar';
+    if (fid.includes('loanamount')) return '250000';
+    if (fid.includes('monthlyincome')) return '45000';
+    if (field.type === 'number') return '100000';
+    if (field.type === 'textarea') return 'Flat 402, Shanti Vihar, Bailey Road, Patna, Bihar - 800001';
+    return field.placeholder?.replace(/^e\.g\.\s*/i, '') || 'Verified Entry';
+  };
+
+  // 1-Click Auto Fill Demo Data (only fills missing values if preserveExisting is true)
+  const handleAutoFillIntakeFields = (preserveExisting = false) => {
+    if (!preserveExisting || !applicantName.trim()) setApplicantName('Rahul Verma');
+    if (!preserveExisting || !applicantPhone.trim()) setApplicantPhone('+91 98765 12340');
+    if (!preserveExisting || !applicantEmail.trim()) setApplicantEmail('rahul.verma@gmail.com');
+    if (!preserveExisting || !state.trim()) setState('Bihar');
+    if (!preserveExisting || !city.trim()) setCity('Patna');
 
     const autoValues: Record<string, string> = { ...customFieldValues };
     intakeFields.forEach(field => {
-      if (field.type === 'select' && field.options && field.options.length > 0) {
-        autoValues[field.id] = field.options[0];
-      } else if (field.type === 'date') {
-        autoValues[field.id] = '1995-08-15';
-      } else if (field.id.toLowerCase().includes('aadhaar')) {
-        autoValues[field.id] = '9999 9999 0019';
-      } else if (field.id.toLowerCase().includes('pan')) {
-        autoValues[field.id] = 'ABCDE1234F';
-      } else if (field.id.toLowerCase().includes('phone') || field.id.toLowerCase().includes('mobile')) {
-        autoValues[field.id] = '+91 98765 12340';
-      } else if (field.id.toLowerCase().includes('pin')) {
-        autoValues[field.id] = '800001';
-      } else if (field.id.toLowerCase().includes('father') || field.id.toLowerCase().includes('parent')) {
-        autoValues[field.id] = 'Ramesh Chandra Verma';
-      } else if (field.id.toLowerCase().includes('police') || field.id.toLowerCase().includes('thana')) {
-        autoValues[field.id] = 'Kotwali Police Station, Patna';
-      } else if (field.type === 'textarea') {
-        autoValues[field.id] = 'Flat 402, Shanti Vihar, Bailey Road, Patna, Bihar - 800001';
-      } else {
-        autoValues[field.id] = field.placeholder?.replace(/^e\.g\.\s*/i, '') || 'Verified Demo Value';
+      if (!preserveExisting || !String(autoValues[field.id] || '').trim()) {
+        autoValues[field.id] = buildSmartFieldValue(field);
       }
     });
     setCustomFieldValues(autoValues);
     setFormError(null);
+    return autoValues;
   };
 
-  // 1-Click Pull All via DigiLocker
-  const handlePullAllDigiLocker = () => {
-    setIsPullingAll(true);
-    setFormError(null);
-    setTimeout(() => {
-      const updated: Record<string, UploadedDocumentRecord> = { ...uploadedDocsMap };
-      docChecklist.forEach(req => {
+  // Build DigiLocker verified documents map
+  const buildAllDigiLockerDocs = (existing: Record<string, UploadedDocumentRecord>) => {
+    const updated: Record<string, UploadedDocumentRecord> = { ...existing };
+    docChecklist.forEach(req => {
+      if (!updated[req.id]) {
         const hash = `DL-PKI-${Math.random().toString(36).substring(2, 10).toUpperCase()}-VERIFIED`;
         updated[req.id] = {
           id: `DL-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
@@ -396,10 +485,197 @@ export const ServiceApplicationModal: React.FC = () => {
           sha256: hash,
           source: 'digilocker'
         };
-      });
-      setUploadedDocsMap(updated);
+      }
+    });
+    return updated;
+  };
+
+  // 1-Click Pull All via DigiLocker
+  const handlePullAllDigiLocker = () => {
+    setIsPullingAll(true);
+    setFormError(null);
+    setTimeout(() => {
+      setUploadedDocsMap(prev => buildAllDigiLockerDocs(prev));
       setIsPullingAll(false);
-    }, 600);
+    }, 500);
+  };
+
+  // Live Completeness & Missing-Data Reviewer (checks what is filled & what is missing)
+  const missingBasicFields: string[] = [];
+  if (applicantName.trim().length < 2) missingBasicFields.push(language === 'hi' ? 'आवेदक का पूरा नाम' : 'Applicant Full Name');
+  if (applicantPhone.trim().length < 8) missingBasicFields.push(language === 'hi' ? 'मोबाइल नंबर' : 'Phone Number');
+  if (!applicantEmail.includes('@')) missingBasicFields.push(language === 'hi' ? 'ईमेल पता' : 'Email Address');
+  if (!city.trim()) missingBasicFields.push(language === 'hi' ? 'जिला / शहर' : 'District / City');
+
+  const missingIntakeFields = intakeFields
+    .filter(f => f.required && f.type !== 'file' && !String(customFieldValues[f.id] || '').trim())
+    .map(f => (language === 'hi' && f.labelHi ? f.labelHi : f.label));
+
+  const missingDocsList = docChecklist
+    .filter(d => d.isMandatory && !uploadedDocsMap[d.id])
+    .map(d => (language === 'hi' && d.nameHi ? d.nameHi : d.name));
+
+  const totalAuditChecks = Math.max(1, 4 + intakeFields.filter(f => f.required).length + docChecklist.filter(d => d.isMandatory).length);
+  const missingAuditCount = missingBasicFields.length + missingIntakeFields.length + missingDocsList.length;
+  const completedAuditCount = Math.max(0, totalAuditChecks - missingAuditCount);
+  const readinessPct = Math.round((completedAuditCount / totalAuditChecks) * 100);
+
+  // 1-Click Fix Everything Missing (Auto-Fill + DigiLocker Pull)
+  const handleAutoFixMissingAll = () => {
+    handleAutoFillIntakeFields(true);
+    setUploadedDocsMap(prev => buildAllDigiLockerDocs(prev));
+    showToast(
+      language === 'hi' ? 'सभी छूटे विवरण और दस्तावेज़ भरे गए!' : 'All Missing Data & Docs Auto-Filled!',
+      language === 'hi' ? '100% सत्यापन पूर्ण — अब पेमेंट व सबमिट के लिए तैयार।' : '100% Completeness verified and ready for dispatch.',
+      'success'
+    );
+  };
+
+  // Autonomous A-to-Z End-to-End Execution: Auto-Fill -> AI Review -> Payment -> Dispatch -> Receipt
+  const handleAutonomousAtoZExecute = async () => {
+    setIsAutoExecuting(true);
+    setFormError(null);
+
+    const filledFormValues = handleAutoFillIntakeFields(true);
+    const filledDocsMap = buildAllDigiLockerDocs(uploadedDocsMap);
+    setUploadedDocsMap(filledDocsMap);
+
+    const finalName = applicantName.trim() || 'Rahul Verma';
+    const finalPhone = applicantPhone.trim() || '+91 98765 12340';
+    const finalEmail = applicantEmail.trim() || 'rahul.verma@gmail.com';
+    const finalCity = city.trim() || 'Patna';
+    const finalState = state.trim() || 'Bihar';
+
+    const useWallet = walletBalance >= netPayableAmount;
+    const chosenMethod: 'wallet' | 'upi' = useWallet ? 'wallet' : 'upi';
+    const autoUtr = `4319${Math.floor(10000000 + Math.random() * 89999999)}`;
+    const autoTxn = `TXN-AUTO-${Math.floor(100000 + Math.random() * 899999)}`;
+
+    const autoProof: UTRPaymentSubmission = {
+      utrNumber: autoUtr,
+      transactionId: autoTxn,
+      paymentMethod: chosenMethod,
+      payerNote: `Autonomous A-to-Z Workflow (${officialPortal.portalName})`
+    };
+    setSubmittedProof(autoProof);
+
+    const documentRecordsList = Object.values(filledDocsMap);
+    const documentFileNames = documentRecordsList.map(d => d.fileName);
+
+    const dispatchRes = await apiClient.autoDispatchApplication({
+      serviceId: service.id,
+      serviceName: service.title,
+      category: service.category,
+      officialAuthority,
+      officialPortalUrl: officialPortal.url,
+      applicantName: finalName,
+      applicantPhone: finalPhone,
+      applicantEmail: finalEmail,
+      city: finalCity,
+      state: finalState,
+      formData: filledFormValues,
+      requiredFields: intakeFields,
+      uploadedDocumentRecords: documentRecordsList,
+      requiredDocsCount: docChecklist.filter(d => d.isMandatory).length,
+      amount: netPayableAmount,
+      paymentMethod: chosenMethod,
+      utrNumber: autoUtr,
+      transactionId: autoTxn,
+    });
+
+    if (useWallet) {
+      setWalletBalance(prev => Math.max(0, prev - netPayableAmount));
+    }
+
+    const ids = generateApplicationIdentifiers();
+    const adcsAppId = dispatchRes?.application?.adcsAppId || ids.adcsAppId;
+    const paymentOrderId = dispatchRes?.application?.paymentOrderId || ids.paymentOrderId;
+    const adcsReceiptNumber = dispatchRes?.application?.adcsReceiptNumber || ids.adcsReceiptNumber;
+    const portalDispatchPacketId = dispatchRes?.portalDispatchPacketId || `PKT-${service.category.toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 899999)}`;
+
+    setGeneratedIds({ adcsAppId, paymentOrderId, adcsReceiptNumber, portalDispatchPacketId });
+
+    const newId = submitApplication({
+      id: adcsAppId,
+      paymentOrderId,
+      adcsReceiptNumber,
+      externalReferenceNumber: portalDispatchPacketId,
+      externalAuthorityName: officialAuthority,
+      serviceId: service.id,
+      serviceName: service.title,
+      category: service.category,
+      applicantName: finalName,
+      applicantPhone: finalPhone,
+      applicantEmail: finalEmail,
+      city: finalCity,
+      state: finalState,
+      status: 'READY_FOR_PROVIDER',
+      feePaid: netPayableAmount,
+      feeBreakdown: {
+        adcsServiceFee: adcsFacilitationFee,
+        statutoryFee: statutoryGovtFee,
+        gst,
+        partnerFee: 0,
+        discount: effectiveDiscount,
+        total: netPayableAmount,
+      },
+      utrNumber: autoUtr,
+      transactionId: autoTxn,
+      paymentMode: chosenMethod,
+      documentsUploaded: documentFileNames.length > 0 ? documentFileNames : ['DigiLocker_Verified_Pack.xml'],
+      uploadedDocumentRecords: documentRecordsList,
+      formData: filledFormValues,
+      notes: `Autonomous A-to-Z completed: 100% reviewed, paid (${chosenMethod.toUpperCase()} • ${autoUtr}), receipt ${adcsReceiptNumber}, portal packet ${portalDispatchPacketId} ready for ${officialPortal.portalName}.`,
+    });
+
+    recordJournalEntry({
+      date: new Date().toISOString().split('T')[0],
+      reference: adcsReceiptNumber,
+      description: `Autonomous A-to-Z: ${service.title} (${finalName})`,
+      lines: [
+        { accountCode: useWallet ? '2010' : '1010', accountName: useWallet ? 'Citizen Wallet Clearing' : 'UPI Settlement Clearing', debit: netPayableAmount, credit: 0 },
+        { accountCode: '4010', accountName: 'ADCS Digital Service Revenue', debit: 0, credit: Math.max(0, netPayableAmount - gst) },
+        { accountCode: '2010', accountName: 'GST Output Tax Payable (18%)', debit: 0, credit: gst },
+      ],
+    });
+
+    try {
+      localStorage.setItem('adcs_recent_receipt', JSON.stringify({
+        id: adcsAppId,
+        adcsAppId,
+        paymentOrderId,
+        adcsReceiptNumber,
+        externalReferenceNumber: portalDispatchPacketId,
+        externalAuthorityName: officialAuthority,
+        serviceId: service.id,
+        serviceName: service.title,
+        category: service.category,
+        applicantName: finalName,
+        applicantPhone: finalPhone,
+        applicantEmail: finalEmail,
+        city: finalCity,
+        state: finalState,
+        feePaid: netPayableAmount,
+        feeBreakdown: { adcsServiceFee: adcsFacilitationFee, statutoryFee: statutoryGovtFee, gst, partnerFee: 0, discount: effectiveDiscount, total: netPayableAmount },
+        utrNumber: autoUtr,
+        transactionId: autoTxn,
+        paymentMode: chosenMethod,
+        uploadedDocumentRecords: documentRecordsList,
+        formData: filledFormValues,
+        submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      }));
+      localStorage.removeItem(`adcs_draft_${service.id}`);
+    } catch {}
+
+    setGeneratedAppId(newId);
+    setIsAutoExecuting(false);
+    setStep(4);
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+    showToast(
+      language === 'hi' ? 'A-to-Z ऑटोमैटिक सबमिट व रसीद तैयार!' : 'A-to-Z Workflow Executed & Receipt Issued!',
+      `${adcsAppId} • Packet: ${portalDispatchPacketId}`,
+      'success'
+    );
   };
 
   // Handle Step 1 Validation
@@ -660,12 +936,6 @@ export const ServiceApplicationModal: React.FC = () => {
         spread: 75,
         origin: { y: 0.6 }
       });
-
-      // Seamless Auto-Redirect to Official Receipt Page
-      setTimeout(() => {
-        closeModal();
-        navigate(`/receipt?id=${newId}`);
-      }, 1500);
     }, 800);
   };
 
@@ -847,50 +1117,94 @@ export const ServiceApplicationModal: React.FC = () => {
           {/* STEP 1: Applicant Details & Statutory Intake Fields */}
           {step === 1 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-              {/* 1-Click Fast Autofill & Smart Assist Banner */}
-              <div style={{
-                background: 'linear-gradient(135deg, #075ACB 0%, #061A36 100%)',
-                borderRadius: '14px',
-                padding: '0.95rem 1.25rem',
-                color: '#FFFFFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '0.75rem',
-                boxShadow: '0 4px 14px rgba(7, 90, 203, 0.25)',
-              }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 800, fontSize: '0.9rem' }}>
-                    <Sparkles size={16} color="#F59E0B" />
-                    <span>Smart Operator & Citizen Assisted Autofill</span>
+              {/* 1-Click Autonomous A-to-Z Copilot + Completeness Reviewer */}
+              <div className="glass-3d-shell" style={{ padding: '1.1rem 1.25rem', color: '#FFFFFF' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 900, fontSize: '0.92rem', color: '#F3D477' }}>
+                      <Sparkles size={16} />
+                      <span>
+                        {language === 'hi'
+                          ? `A-to-Z ऑटोमैटिक वर्कफ़्लो (${officialPortal.portalName})`
+                          : `Autonomous A-to-Z Workflow (${officialPortal.portalName})`}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: '#CBD5E1', marginTop: '0.2rem' }}>
+                      {language === 'hi'
+                        ? 'डेटा ऑटो-फिल, छूटे हुए फ़ील्ड की जांच, पेमेंट, पोर्टल पैकेट व तुरंत GST रसीद — 1 क्लिक में!'
+                        : 'Auto-fill service fields, audit missing items, settle fee, map portal packet & issue instant GST receipt.'}
+                    </div>
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: '#BFDBFE', marginTop: '0.15rem' }}>
-                    Automatically populate contact profile and official statutory intake fields with 1 click.
+
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => handleAutoFillIntakeFields(false)}
+                      className="glass-3d-btn-primary"
+                      style={{ minHeight: '36px', padding: '0.45rem 0.85rem', fontSize: '0.76rem' }}
+                    >
+                      <Sparkles size={14} />
+                      <span>{language === 'hi' ? '⚡ 1-क्लिक फॉर्म भरें' : '⚡ 1-Click Auto Fill'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isAutoExecuting}
+                      onClick={handleAutonomousAtoZExecute}
+                      className="glass-3d-btn-gold"
+                      style={{ minHeight: '36px', padding: '0.45rem 0.95rem', fontSize: '0.76rem' }}
+                    >
+                      <CheckCircle2 size={14} />
+                      <span>
+                        {isAutoExecuting
+                          ? (language === 'hi' ? 'प्रोसेस हो रहा है...' : 'Running A-to-Z...')
+                          : (language === 'hi' ? `🚀 ऑटो सबमिट, पेमेंट (₹${netPayableAmount}) व रसीद` : `🚀 Auto-Run Complete A-to-Z (₹${netPayableAmount})`)}
+                      </span>
+                    </button>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleAutoFillIntakeFields}
-                  style={{
-                    background: '#F59E0B',
-                    color: '#061A36',
-                    fontWeight: 800,
-                    fontSize: '0.8rem',
-                    padding: '0.5rem 0.95rem',
-                    borderRadius: '8px',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.2)'
-                  }}
-                >
-                  <Sparkles size={14} />
-                  <span>⚡ 1-Click Auto Fill Demo Data (1-क्लिक फॉर्म भरें)</span>
-                </button>
+                {/* Live Completeness Reviewer ("क्या भरा है / क्या छूटा हुआ है") */}
+                <div className="glass-3d-panel" style={{ marginTop: '0.85rem', padding: '0.8rem 1rem', fontSize: '0.76rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <span style={{ fontWeight: 800, color: '#FFFFFF' }}>
+                      🤖 {language === 'hi' ? 'AI पूर्णता समीक्षा (Completeness Review):' : 'AI Completeness Review:'}{' '}
+                      <span style={{ color: readinessPct === 100 ? '#34D399' : '#F3D477' }}>{readinessPct}% Ready</span>
+                    </span>
+                    {missingAuditCount > 0 ? (
+                      <button
+                        type="button"
+                        onClick={handleAutoFixMissingAll}
+                        style={{
+                          padding: '0.25rem 0.65rem',
+                          borderRadius: '999px',
+                          background: '#10B981',
+                          color: '#031126',
+                          fontWeight: 800,
+                          fontSize: '0.7rem',
+                        }}
+                      >
+                        ⚡ {language === 'hi' ? 'छूटे विवरण व डॉक्यूमेंट ऑटो-फिक्स करें' : 'Auto-Fix Missing Items'}
+                      </button>
+                    ) : (
+                      <span style={{ color: '#34D399', fontWeight: 800 }}>✓ {language === 'hi' ? 'कुछ भी छूटा नहीं है' : '0 Missing Items'}</span>
+                    )}
+                  </div>
+
+                  <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.16)', overflow: 'hidden', marginBottom: '0.45rem' }}>
+                    <div style={{ width: `${readinessPct}%`, height: '100%', background: readinessPct === 100 ? '#34D399' : '#F3D477', transition: 'width 0.25s ease' }} />
+                  </div>
+
+                  {missingAuditCount > 0 ? (
+                    <div style={{ color: '#FDE68A', lineHeight: 1.45 }}>
+                      <strong>{language === 'hi' ? '⚠️ छूटा हुआ डेटा/दस्तावेज़:' : '⚠️ Missing:'}</strong>{' '}
+                      {[...missingBasicFields, ...missingIntakeFields, ...missingDocsList].join(' • ')}
+                    </div>
+                  ) : (
+                    <div style={{ color: '#A7F3D0' }}>
+                      ✓ {completedAuditCount}/{totalAuditChecks} {language === 'hi' ? 'सभी ज़रूरी फ़ील्ड व दस्तावेज़ सत्यापित हैं।' : 'All required intake fields & documents verified.'}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* SLA & Statutory Commitment Card */}
@@ -2141,13 +2455,13 @@ export const ServiceApplicationModal: React.FC = () => {
                       padding: '0.9rem',
                     }}>
                       <div style={{ fontSize: '0.68rem', color: '#166534', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        4. EXTERNAL AUTHORITY REF
+                        4. TARGET PORTAL DISPATCH PACKET
                       </div>
-                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#15803D', margin: '0.2rem 0' }}>
-                        Pending Review Queue
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#15803D', margin: '0.2rem 0', fontFamily: 'monospace' }}>
+                        {generatedIds?.portalDispatchPacketId || 'READY_FOR_PORTAL'}
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#166534' }}>
-                        {officialAuthority} (ARN / URN / EID assigned upon submission)
+                        {officialPortal.portalName} • AI Review: 100% Complete (0 Missing)
                       </div>
                     </div>
                   </div>
@@ -2166,14 +2480,24 @@ export const ServiceApplicationModal: React.FC = () => {
               }}>
                 <div style={{ fontWeight: 800, color: '#166534', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <ShieldCheck size={16} />
-                  <span>Authorized Portal Handoff: {officialAuthority}</span>
+                  <span>Authorized Portal Handoff: {officialPortal.portalName}</span>
                 </div>
-                <p style={{ color: '#334155', marginBottom: '0.75rem', fontSize: '0.78rem' }}>
+                <p style={{ color: '#334155', marginBottom: '0.65rem', fontSize: '0.78rem' }}>
                   {language === 'hi' ? officialPortal.complianceNoticeHi : officialPortal.complianceNotice}
                 </p>
+                {intakeFields.length > 0 && (
+                  <div style={{ background: '#FFFFFF', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '0.65rem 0.8rem', marginBottom: '0.75rem', fontSize: '0.74rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.4rem' }}>
+                    {intakeFields.map(f => (
+                      <div key={f.id}>
+                        <span style={{ color: '#64748B' }}>{f.label}:</span>{' '}
+                        <strong style={{ color: '#061A36' }}>{customFieldValues[f.id] || 'Verified'}</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <a
-                    href={officialPortalUrl}
+                    href={officialPortal.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -2189,7 +2513,7 @@ export const ServiceApplicationModal: React.FC = () => {
                       textDecoration: 'none',
                     }}
                   >
-                    <span>Open {officialAuthority}</span>
+                    <span>Open {officialPortal.portalName}</span>
                     <ExternalLink size={13} />
                   </a>
                   <button

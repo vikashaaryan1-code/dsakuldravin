@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../store/AppContext';
 import { printBrandedADCSDocument } from '../utils/documentBranding';
+import { ScannableQRImage } from '../components/common/ScannableQRImage';
 import { 
   Monitor, 
   Printer, 
@@ -17,7 +18,8 @@ import {
   ArrowRight,
   Sliders,
   Download,
-  ExternalLink
+  ExternalLink,
+  QrCode
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -28,6 +30,8 @@ export const CyberCafePage: React.FC = () => {
     stopWorkstationSession, 
     printJobs, 
     addPrintJob,
+    qrShopConfig,
+    qrPrintJobs,
     recordJournalEntry,
     showToast,
     language 
@@ -198,6 +202,50 @@ export const CyberCafePage: React.FC = () => {
           </Link>
           <div style={{ fontSize: '0.75rem', color: '#94A3B8', textAlign: 'center' }}>
             For Counter Staff & PC Seat Billing
+          </div>
+        </div>
+      </div>
+
+      {/* 3D GLASS QR SE PRINT CLOUD AUTO-PRINT BANNER */}
+      <div className="glass-3d-shell" style={{ padding: '2rem', color: '#FFFFFF', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.75rem' }}>
+          <div style={{ maxWidth: '680px' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              <span className="badge-gold">
+                <QrCode size={13} /> QR se PRINT • AUTO CLOUD PRINTING
+              </span>
+              <span className="badge-green">
+                {qrPrintJobs.length} Cloud Print Jobs Synced
+              </span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(1.45rem, 2.8vw, 2rem)', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+              {language === 'hi'
+                ? 'QR कोड स्कैन करें, UPI पेमेंट करें और बिना WhatsApp/Pendrive ऑटो-प्रिंट पाएं!'
+                : 'Scan Counter QR to Upload, Pay via UPI & Auto-Print Instantly'}
+            </h2>
+            <p style={{ fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+              {language === 'hi'
+                ? `दुकान कोड ${qrShopConfig.shopCode}: ग्राहक मोबाइल से QR स्कैन करके PDF/फोटो अपलोड करें, B&W (₹${qrShopConfig.rates.bwSingle}/pg) या Color (₹${qrShopConfig.rates.colorSingle}/pg) चुनें और तुरंत ऑटो-प्रिंट कराएं।`
+                : `Shop ${qrShopConfig.shopCode}: Zero WhatsApp clutter, automatic multi-printer routing, 0% commission direct UPI, and zero-retention auto-delete after printing.`}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <Link to="/qr-print?mode=customer" className="glass-3d-btn-gold">
+                <QrCode size={16} />
+                <span>{language === 'hi' ? 'QR से प्रिंट करें (ग्राहक)' : 'Launch Scan & Auto-Print'}</span>
+              </Link>
+              <Link to="/qr-print?mode=operator" className="glass-3d-btn-primary">
+                <Printer size={16} />
+                <span>{language === 'hi' ? 'शॉप QR पोस्टर व प्रिंट एजेंट' : 'Counter QR & Print Agent'}</span>
+              </Link>
+            </div>
+          </div>
+
+          <div style={{ textAlign: 'center' }}>
+            <ScannableQRImage
+              value={`${typeof window !== 'undefined' ? window.location.origin : 'https://ad-digital.in'}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`}
+              size={148}
+              caption={`${qrShopConfig.shopCode} • Scan to Print`}
+            />
           </div>
         </div>
       </div>

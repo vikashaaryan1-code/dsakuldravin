@@ -173,6 +173,36 @@ try {
   assert(appSubmitRes.success === true, `API Application Submission returns success: true`);
   assert(appSubmitRes.trackingNumber.startsWith('AD-APP-'), `Generated tracking number format valid: ${appSubmitRes.trackingNumber}`);
 
+  // Test Suite 6-AUTO: Autonomous A-to-Z Review, Payment, Portal Packet & Receipt Dispatch
+  const autoDispatchRes = await fetch('http://localhost:5000/api/applications/auto-dispatch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      serviceId: 'srv-travel-flight-train',
+      serviceName: 'IRCTC Tatkal Train Reservation',
+      category: 'travel',
+      officialAuthority: 'IRCTC Authorized Travel Desk',
+      officialPortalUrl: 'https://www.irctc.co.in/',
+      applicantName: 'Rahul Verma',
+      applicantPhone: '+91 98765 12340',
+      formData: { fromStation: 'PNBE', toStation: 'NDLS', travelClass: '3AC' },
+      requiredFields: [
+        { id: 'fromStation', label: 'From Station', required: true },
+        { id: 'toStation', label: 'To Station', required: true },
+        { id: 'travelClass', label: 'Class', required: true }
+      ],
+      uploadedDocumentRecords: [{ id: 'doc-1', fileName: 'Aadhaar_DigiLocker.xml' }],
+      requiredDocsCount: 1,
+      amount: 117,
+      paymentMethod: 'upi'
+    })
+  }).then(r => r.json());
+
+  assert(autoDispatchRes.success === true, 'Autonomous A-to-Z dispatch succeeds for IRCTC/Travel');
+  assert(autoDispatchRes.reviewReport.completenessScore === 100, 'AI Completeness Review reports 100% readiness');
+  assert(autoDispatchRes.portalDispatchPacketId.startsWith('PKT-'), `Portal packet assigned: ${autoDispatchRes.portalDispatchPacketId}`);
+  assert(autoDispatchRes.transaction.invoiceNumber.startsWith('INV-AD-2026-'), `Auto GST receipt issued: ${autoDispatchRes.transaction.invoiceNumber}`);
+
   // Test Suite 6 - Auth OTP & Token Inspection
   const otpRes = await fetch('http://localhost:5000/api/auth/verify-otp', {
     method: 'POST',
@@ -268,6 +298,35 @@ try {
   assert(stationStopRes.success === true, 'Cyber Cafe Workstation PC-02 session released');
   assert(stationStopRes.station.status === 'available', 'Workstation returned to available status');
   assert(stationStopRes.bill >= 20, `Workstation bill generated accurately: ₹${stationStopRes.bill}`);
+
+  // Test Suite 6a-QR: QR se PRINT Auto-Print & Zero-Retention Engine
+  const qrShopRes = await fetch('http://localhost:5000/api/qr-print/shop').then(r => r.json());
+  assert(qrShopRes.success === true && qrShopRes.shop.shopCode === 'ADCS-QRP-01', 'QR se PRINT shop profile fetched');
+
+  const qrJobCreateRes = await fetch('http://localhost:5000/api/qr-print/jobs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      customerName: 'Automated QR Print Citizen',
+      colorMode: 'color',
+      sides: 'single',
+      paperSize: 'A4',
+      billablePagesPerCopy: 3,
+      copies: 2,
+      totalAmount: 60,
+      paymentMethod: 'upi',
+      utrNumber: '431912345678',
+      files: [{ fileName: 'Admit_Card.pdf', fileSizeBytes: 245000, mimeType: 'application/pdf', detectedPages: 3 }]
+    })
+  }).then(r => r.json());
+  assert(qrJobCreateRes.success === true && qrJobCreateRes.job.tokenCode.startsWith('QR-'), `QR Print job created: ${qrJobCreateRes.job.tokenCode}`);
+
+  const qrJobShredRes = await fetch(`http://localhost:5000/api/qr-print/jobs/${qrJobCreateRes.job.id}/status`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: 'SHREDDED', filesShredded: true })
+  }).then(r => r.json());
+  assert(qrJobShredRes.success === true && qrJobShredRes.job.filesShredded === true, 'QR Print job zero-retention file shred verified');
 
   // Test Suite 6b: Enterprise Double-Entry Ledger Verification
   const ledgerRes = await fetch('http://localhost:5000/api/finance/ledger', {

@@ -27,4 +27,4 @@ Disallow: /employee/*
 Disallow: /customer/*
 Disallow: /vle/*
 
-Sitemap: https://ad-digital.in/sitemap.xml
+Sitemap: https://ds.akuldravin.com/sitemap.xml

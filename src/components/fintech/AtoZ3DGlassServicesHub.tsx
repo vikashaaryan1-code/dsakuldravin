@@ -34,7 +34,8 @@ import {
   Award,
   Layers,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  QrCode
 } from 'lucide-react';
 
 export type AtoZCategoryKey = 
@@ -509,6 +510,18 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
 
     // --- CYBER CAFE & EXAMS ---
     {
+      id: 'srv-qr-se-print',
+      cat: 'cyber-education',
+      title: language === 'hi' ? 'QR से प्रिंट (Auto)' : 'QR se PRINT (Auto)',
+      sub: language === 'hi' ? 'QR स्कैन, UPI पे व तुरंत प्रिंट' : 'Scan QR, Pay & Auto-Print',
+      icon: <QrCode size={22} />,
+      color: '#00BAF2',
+      glow: 'rgba(0, 186, 242, 0.5)',
+      badge: 'AUTO PRINT',
+      actionType: 'route',
+      routePath: '/qr-print'
+    },
+    {
       id: 'srv-exam-admit',
       cat: 'cyber-education',
       title: language === 'hi' ? 'सरकारी नौकरी फॉर्म' : 'Sarkari Job Exam Forms',
@@ -569,7 +582,12 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
   });
 
   // Action Click Handler: Full Functional Workflow
-  const handleServiceClick = (item: typeof aToZServices[0]) => {
+  const handleServiceClick = (item: any) => {
+    if (item.actionType === 'route' && item.routePath) {
+      navigate(item.routePath);
+      return;
+    }
+
     if (item.actionType === 'tab' && onSelectTab && item.tabKey) {
       onSelectTab(item.tabKey as any);
       showToast(item.title, `Switched to ${item.title} Hub`, 'info');
@@ -587,20 +605,26 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
     if (target) {
       openApplyModal(target);
     } else {
+      const normalizedCategory =
+        item.cat === 'loans-insurance'
+          ? 'finance'
+          : item.cat === 'cyber-education'
+          ? 'cyber-cafe'
+          : item.cat || 'government';
       // Create fallback item for full workflow modal
       openApplyModal({
-        id: item.id,
+        id: item.serviceId || item.id,
         title: item.title,
         titleHi: item.title,
         description: item.sub,
         descriptionHi: item.sub,
-        category: (item.cat as any) || 'government',
-                basePrice: 50,
+        category: normalizedCategory as any,
+        basePrice: 99,
         govtFee: 0,
         timeline: 'Same Day Processing',
         timelineHi: 'उसी दिन प्रोसेसिंग',
         requiredDocs: ['Aadhaar Card', 'Mobile Number'],
-        slug: item.id,
+        slug: item.serviceId || item.id,
         badge: item.badge as any,
         icon: "Sparkles",
         requiredDocsHi: ["आधार कार्ड", "मोबाइल नंबर"]

@@ -122,6 +122,7 @@ export const Footer: React.FC = () => {
               <Link to="/pan" style={{ color: '#A9BDD6' }}>PAN Application Assist</Link>
               <Link to="/government" style={{ color: '#A9BDD6' }}>Passport & Certificates</Link>
               <Link to="/cyber-cafe" style={{ color: '#A9BDD6' }}>Cyber Café & Print Station</Link>
+              <Link to="/qr-print" style={{ color: '#F3D477', fontWeight: 600 }}>QR se PRINT (Auto-Print)</Link>
               <Link to="/documents" style={{ color: '#A9BDD6' }}>Document Vault & Studio</Link>
               <Link to="/bills" style={{ color: '#A9BDD6' }}>Utility Bill Payments</Link>
             </div>

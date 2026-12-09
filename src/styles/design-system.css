@@ -445,3 +445,154 @@
   display: flex;
   flex-direction: column;
 }
+
+/* =========================================================================
+ * 3D GLASSMORPHISM FINISH & RESPONSIVE QR SE PRINT DESIGN UTILITIES
+ * ========================================================================= */
+.glass-3d-shell {
+  position: relative;
+  background: linear-gradient(145deg, rgba(6, 26, 54, 0.96) 0%, rgba(10, 39, 86, 0.93) 50%, rgba(3, 17, 38, 0.98) 100%);
+  border: 1.5px solid rgba(0, 186, 242, 0.36);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.34);
+  border-radius: 26px;
+  box-shadow:
+    0 24px 55px rgba(3, 17, 38, 0.36),
+    0 6px 18px rgba(0, 186, 242, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.glass-3d-panel {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 42px rgba(2, 12, 30, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.18);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.glass-3d-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 248, 252, 0.86) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid rgba(194, 208, 227, 0.8);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 16px 38px rgba(6, 26, 54, 0.1),
+    0 3px 10px rgba(7, 90, 203, 0.06),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+[data-theme='dark'] .glass-3d-card {
+  background: linear-gradient(145deg, rgba(12, 40, 80, 0.86) 0%, rgba(6, 26, 54, 0.92) 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.28);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.glass-3d-card:hover,
+.glass-3d-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 186, 242, 0.55);
+  box-shadow:
+    0 22px 48px rgba(7, 90, 203, 0.18),
+    0 6px 18px rgba(0, 186, 242, 0.14),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.glass-3d-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00BAF2 0%, #075ACB 55%, #064BA8 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.92rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 10px 24px rgba(7, 90, 203, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.48);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.glass-3d-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px rgba(0, 186, 242, 0.42),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  color: #FFFFFF;
+}
+
+.glass-3d-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.glass-3d-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FEF08A 0%, #F3D477 45%, #D6A12B 100%);
+  color: #061A36;
+  font-weight: 900;
+  font-size: 0.92rem;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 10px 24px rgba(214, 161, 43, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.glass-3d-btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(214, 161, 43, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  color: #031126;
+}
+
+.qrp-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .qrp-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-3d-shell {
+    border-radius: 18px;
+  }
+  .glass-3d-panel,
+  .glass-3d-card {
+    border-radius: 16px;
+  }
+}
+

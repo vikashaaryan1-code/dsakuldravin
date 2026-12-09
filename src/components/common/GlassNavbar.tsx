@@ -20,6 +20,7 @@ import {
   Truck,
   Coins,
   Code2,
+  QrCode,
 } from 'lucide-react';
 import { ADCSLogo } from '../branding';
 import { ADCS_BRAND_IDENTITY } from '../../config/brandAssets';
@@ -52,6 +53,7 @@ export const GlassNavbar: React.FC = () => {
     { label: language === 'en' ? 'All Services' : 'सेवाएँ', path: '/services', icon: <Landmark size={15} /> },
     { label: language === 'en' ? 'Government' : 'सरकारी सेवा', path: '/government', icon: <Landmark size={15} /> },
     { label: language === 'en' ? 'Cyber Café' : 'साइबर कैफ़े', path: '/cyber-cafe', icon: <Monitor size={15} /> },
+    { label: language === 'en' ? 'QR Print' : 'QR प्रिंट', path: '/qr-print', icon: <QrCode size={15} /> },
     { label: language === 'en' ? 'Business' : 'व्यापार', path: '/business', icon: <Briefcase size={15} /> },
     { label: language === 'en' ? 'Academy' : 'अकादमी', path: '/portal/student', icon: <Code2 size={15} /> },
     { label: language === 'en' ? 'Franchise' : 'फ़्रैंचाइज़ी', path: '/franchise', icon: <Building2 size={15} /> },
@@ -65,6 +67,7 @@ export const GlassNavbar: React.FC = () => {
     { name: 'ADCS Hub (Digital Seva)', path: '/csc', desc: 'Akul Dravin Digital Services Kendra & Partner Desk' },
     { name: 'Government & Citizen Docs', path: '/government', desc: 'PAN, Passport, Birth/Domicile & Assisted Filing' },
     { name: 'Cyber Café Station', path: '/cyber-cafe', desc: 'PC Booking, Online Forms, Scanning & Printing' },
+    { name: 'QR se PRINT (Auto Cloud Print)', path: '/qr-print', desc: 'Scan QR, Upload Docs, Pay UPI & Instant Auto-Print' },
     { name: 'Business Setup & Compliance', path: '/business', desc: 'Pvt Ltd, LLP, GST, MSME, DSC & Accounting' },
     { name: 'Document Vault & Studio', path: '/documents', desc: 'Certificates, Official Letterheads & Verified PDFs' },
     { name: 'Recharge & Utility Bills', path: '/bills', desc: 'Electricity, FASTag, Gas & Mobile BBPS Receipts' },
@@ -223,7 +226,7 @@ export const GlassNavbar: React.FC = () => {
             )}
           </div>
 
-          {primaryNavItems.slice(1, 6).map((item) => {
+          {primaryNavItems.slice(1, 7).map((item) => {
             const isActive = location.pathname === item.path;
             return (
               <Link

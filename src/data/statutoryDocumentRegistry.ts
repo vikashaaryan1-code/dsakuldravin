@@ -1608,11 +1608,239 @@ export const STATUTORY_REGISTRY: Record<string, ServiceStatutoryProfile> = {
       'सुरक्षा राशि वापसी एवं 1 माह का पूर्व नोटिस मानक वैधानिक नियम हैं।',
     ],
   },
+
+  // 14. IRCTC Train / Flight / Volvo Bus Reservation Assistance
+  'srv-travel-flight-train': {
+    serviceId: 'srv-travel-flight-train',
+    slug: 'irctc-travel-booking',
+    officialAuthority: 'IRCTC Authorized Travel Desk / DGCA Airline GDS',
+    officialPortalUrl: 'https://www.irctc.co.in/',
+    statutoryGovtFee: 0,
+    adcsFacilitationFee: 99,
+    slaTimeline: 'Instant Booking Confirmation (10 - 20 mins)',
+    slaTimelineHi: 'तुरंत टिकट कन्फर्मेशन सहायता (10 - 20 मिनट)',
+    intakeFields: [
+      { id: 'travelMode', label: 'Travel Mode', labelHi: 'यात्रा का माध्यम', type: 'select', required: true, options: ['IRCTC Train Reservation', 'Domestic / International Flight', 'Volvo AC Intercity Bus'] },
+      { id: 'fromStation', label: 'From Station / City', labelHi: 'प्रस्थान स्टेशन / शहर', type: 'text', required: true, placeholder: 'e.g. PNBE (Patna Jn)' },
+      { id: 'toStation', label: 'To Station / Destination', labelHi: 'गंतव्य स्टेशन / शहर', type: 'text', required: true, placeholder: 'e.g. NDLS (New Delhi)' },
+      { id: 'journeyDate', label: 'Journey Date', labelHi: 'यात्रा की तिथि', type: 'date', required: true },
+      { id: 'travelClass', label: 'Class & Quota', labelHi: 'श्रेणी व कोटा', type: 'select', required: true, options: ['3AC (Third AC) - General', 'SL (Sleeper) - General', '2AC (Second AC) - General', 'Tatkal Quota (3AC / SL)', 'Economy Flight'] },
+      { id: 'passengerAgeGender', label: 'Passenger Age & Gender', labelHi: 'यात्री की उम्र व लिंग', type: 'text', required: true, placeholder: 'e.g. 28 / Male' },
+      { id: 'berthPreference', label: 'Berth / Seat Preference', labelHi: 'बर्थ / सीट पसंद', type: 'select', required: false, options: ['Lower Berth', 'Side Lower', 'Window Seat', 'Middle / Upper'] },
+      { id: 'irctcUserId', label: 'IRCTC User ID (Optional)', labelHi: 'IRCTC यूज़र आईडी (वैकल्पिक)', type: 'text', required: false, placeholder: 'e.g. rahul_patna99' },
+    ],
+    documentChecklist: [
+      { id: 'doc-trv-id', name: 'Passenger Photo ID (Aadhaar / PAN / Voter ID)', nameHi: 'यात्री का वैध फोटो पहचान पत्र', category: 'Identity', description: 'Valid government photo ID required during train/flight boarding.', descriptionHi: 'यात्रा के दौरान जांच हेतु मान्य सरकारी पहचान पत्र।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      'Tickets are booked via authorized IRCTC / airline channels; personal IRCTC passwords or CAPTCHAs are never bypassed.',
+      'PNR ticket PDF and GST invoice are sent immediately upon settlement.',
+    ],
+    statutoryGuidelinesHi: [
+      'टिकट अधिकृत IRCTC / एयरलाइन माध्यम से बुक होते हैं; किसी कैप्चा या पासवर्ड का बायपास नहीं होता।',
+      'पेमेंट के तुरंत बाद PNR स्लिप व GST रसीद प्राप्त हो जाती है।',
+    ],
+  },
+
+  // 15. MSME / Udyam Registration Certificate
+  'srv-msme-udyam': {
+    serviceId: 'srv-msme-udyam',
+    slug: 'udyam-registration',
+    officialAuthority: 'Ministry of MSME, Govt. of India',
+    officialPortalUrl: 'https://udyamregistration.gov.in/',
+    statutoryGovtFee: 0,
+    adcsFacilitationFee: 299,
+    slaTimeline: '24 Hours (Instant Udyam Registration Number)',
+    slaTimelineHi: '24 घंटे (तुरंत उद्यम प्रमाण-पत्र)',
+    intakeFields: [
+      { id: 'enterpriseName', label: 'Enterprise / Shop Name', labelHi: 'व्यापार / दुकान का नाम', type: 'text', required: true, placeholder: 'e.g. Dravin Digital Enterprises' },
+      { id: 'orgType', label: 'Organization Type', labelHi: 'संस्था का प्रकार', type: 'select', required: true, options: ['Proprietorship (एकल स्वामित्व)', 'Partnership Firm', 'Private Limited Company', 'LLP'] },
+      { id: 'aadhaarNumber', label: '12-Digit Aadhaar of Entrepreneur', labelHi: 'उद्यमी का आधार नंबर', type: 'text', required: true, placeholder: '9999 9999 0019' },
+      { id: 'panNumber', label: '10-Character PAN Number', labelHi: 'पैन कार्ड नंबर', type: 'text', required: true, placeholder: 'ABCDE1234F' },
+      { id: 'nicActivity', label: 'Major Business Activity (NIC)', labelHi: 'मुख्य व्यवसाय गतिविधि', type: 'select', required: true, options: ['Services / IT / Cyber Cafe (NIC 62/82)', 'Retail / Wholesale Trading (NIC 47)', 'Manufacturing (NIC 10-32)'] },
+      { id: 'bankIfsc', label: 'Business Bank IFSC Code', labelHi: 'बैंक IFSC कोड', type: 'text', required: true, placeholder: 'e.g. SBIN0001234' },
+    ],
+    documentChecklist: [
+      { id: 'doc-udyam-aadhaar', name: 'Aadhaar Card of Proprietor', nameHi: 'प्रोप्राइटर का आधार कार्ड', category: 'Identity', description: 'Mobile-linked Aadhaar for Udyam OTP confirmation.', descriptionHi: 'मोबाइल-लिंक्ड आधार कार्ड।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+      { id: 'doc-udyam-pan', name: 'PAN Card & Bank Details', nameHi: 'पैन कार्ड व बैंक पासबुक', category: 'Business', description: 'PAN linked with GST/ITR database.', descriptionHi: 'व्यापार या मालिक का पैन कार्ड।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      'Udyam portal charges zero government fee; ADCS fee covers NIC code mapping & certificate formatting.',
+    ],
+    statutoryGuidelinesHi: [
+      'उद्यम पोर्टल पर सरकारी शुल्क शून्य है; ADCS शुल्क NIC कोड चयन व दस्तावेज़ सहायता हेतु है।',
+    ],
+  },
+
+  // 16. FSSAI Food License
+  'srv-fssai-lic': {
+    serviceId: 'srv-fssai-lic',
+    slug: 'fssai-food-license',
+    officialAuthority: 'FSSAI (FoSCoS Portal)',
+    officialPortalUrl: 'https://foscos.fssai.gov.in/',
+    statutoryGovtFee: 100,
+    adcsFacilitationFee: 999,
+    slaTimeline: '5 - 7 Working Days',
+    slaTimelineHi: '5 से 7 कार्य दिवस',
+    intakeFields: [
+      { id: 'foodBizName', label: 'Food Business / Restaurant Name', labelHi: 'फ़ूड बिजनेस / दुकान का नाम', type: 'text', required: true, placeholder: 'e.g. Annapurna Foods & Sweets' },
+      { id: 'fssaiTier', label: 'License Category', labelHi: 'लाइसेंस श्रेणी', type: 'select', required: true, options: ['Basic Registration (< ₹12L Turnover)', 'State FSSAI License (₹12L - ₹20Cr)', 'Central FSSAI License (> ₹20Cr)'] },
+      { id: 'foodKind', label: 'Kind of Business (KoB)', labelHi: 'व्यापार का प्रकार', type: 'select', required: true, options: ['Restaurant / Dhaba / Cafe', 'Retailer / Kirana / General Store', 'Dairy / Sweets / Bakery', 'Cloud Kitchen / Catering'] },
+      { id: 'premisesAddress', label: 'Food Premises Full Address', labelHi: 'दुकान / किचन का पूरा पता', type: 'textarea', required: true, placeholder: 'Shop No, Street, District, PIN Code' },
+    ],
+    documentChecklist: [
+      { id: 'doc-fssai-id', name: 'Aadhaar / PAN of Applicant', nameHi: 'आधार व पैन कार्ड', category: 'Identity', description: 'Identity & photograph of food business operator.', descriptionHi: 'मालिक का आधार व फोटो।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+      { id: 'doc-fssai-addr', name: 'Shop Rent Agreement / Electricity Bill', nameHi: 'दुकान पता प्रमाण (रेंट/बिजली बिल)', category: 'Address', description: 'Premises possession proof.', descriptionHi: 'दुकान का बिजली बिल या रेंट एग्रीमेंट।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      '14-digit FSSAI registration number must be displayed prominently at business premises and invoices.',
+    ],
+    statutoryGuidelinesHi: [
+      '14-अंकों का FSSAI नंबर दुकान एवं बिल पर प्रदर्शित करना अनिवार्य है।',
+    ],
+  },
+
+  // 17. Trademark Filing (TM-A)
+  'srv-trademark-file': {
+    serviceId: 'srv-trademark-file',
+    slug: 'trademark-filing',
+    officialAuthority: 'IP India (Controller General of Patents & Trademarks)',
+    officialPortalUrl: 'https://ipindiaonline.gov.in/trademarkefiling/',
+    statutoryGovtFee: 4500,
+    adcsFacilitationFee: 1999,
+    slaTimeline: '24 - 48 Hours (TM Application Number)',
+    slaTimelineHi: '24 - 48 घंटे (तुरंत TM रसीद)',
+    intakeFields: [
+      { id: 'brandWordmark', label: 'Brand / Wordmark Name', labelHi: 'ब्रांड / लोगो का नाम', type: 'text', required: true, placeholder: 'e.g. AKUL DRAVIN' },
+      { id: 'tmClass', label: 'NICE Trademark Class', labelHi: 'ट्रेडमार्क क्लास', type: 'select', required: true, options: ['Class 35 (Retail, E-Commerce & Services)', 'Class 42 (IT, Software & SaaS)', 'Class 9 (Electronics & Mobile Apps)', 'Class 25 (Clothing & Footwear)', 'Class 43 (Food & Restaurants)'] },
+      { id: 'tmApplicantType', label: 'Applicant Status (50% Fee Rebate for MSME)', labelHi: 'आवेदक प्रकार', type: 'select', required: true, options: ['Individual / Startup / MSME (₹4500 Govt Fee)', 'Company / Non-MSME (₹9000 Govt Fee)'] },
+    ],
+    documentChecklist: [
+      { id: 'doc-tm-logo', name: 'Brand Logo / Wordmark Image', nameHi: 'ब्रांड लोगो (JPG/PNG)', category: 'Business', description: 'High-resolution logo artwork if device mark.', descriptionHi: 'उच्च गुणवत्ता वाला ब्रांड लोगो।', acceptedFormats: ['.jpg', '.jpeg', '.png', '.pdf'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+      { id: 'doc-tm-msme', name: 'MSME Udyam Certificate (for 50% Govt Fee Rebate)', nameHi: 'MSME उद्यम सर्टिफिकेट', category: 'Business', description: 'Required for ₹4,500 reduced statutory filing fee.', descriptionHi: '50% सरकारी शुल्क छूट हेतु।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: false },
+    ],
+    statutoryGuidelines: [
+      'TM symbol can be used immediately upon filing TM-A acknowledgement.',
+    ],
+    statutoryGuidelinesHi: [
+      'TM-A आवेदन रसीद मिलने के तुरंत बाद ब्रांड नाम के साथ ™ चिह्न उपयोग किया जा सकता है।',
+    ],
+  },
+
+  // 18. Class 3 DSC Token
+  'srv-dsc-class3': {
+    serviceId: 'srv-dsc-class3',
+    slug: 'class-3-dsc',
+    officialAuthority: 'CCA Licensed CA (e-Mudhra / Capricorn)',
+    officialPortalUrl: 'https://www.cca.gov.in/',
+    statutoryGovtFee: 0,
+    adcsFacilitationFee: 1499,
+    slaTimeline: '2 - 4 Hours (Instant Video e-KYC)',
+    slaTimelineHi: '2 से 4 घंटे (वीडियो e-KYC)',
+    intakeFields: [
+      { id: 'dscType', label: 'DSC Certificate Type', labelHi: 'DSC प्रमाणपत्र प्रकार', type: 'select', required: true, options: ['Class 3 Signing (GST / MCA / ITR)', 'Class 3 Combo Signing + Encryption (GeM / e-Tender)', 'DGFT Import-Export DSC'] },
+      { id: 'dscValidity', label: 'Validity Duration', labelHi: 'वैधता अवधि', type: 'select', required: true, options: ['2 Years (Standard)', '3 Years (Best Value)', '1 Year'] },
+      { id: 'panNumber', label: 'Applicant PAN Number', labelHi: 'पैन नंबर', type: 'text', required: true, placeholder: 'ABCDE1234F' },
+      { id: 'usbToken', label: 'Cryptographic USB Token', labelHi: 'USB टोकन विकल्प', type: 'select', required: true, options: ['Include FIPS USB Token (ProxKey / ePass)', 'Already Have Token (Download Only)'] },
+    ],
+    documentChecklist: [
+      { id: 'doc-dsc-pan', name: 'PAN Card & Aadhaar Card', nameHi: 'पैन व आधार कार्ड', category: 'Identity', description: 'Mandatory for paperless Aadhaar/PAN e-KYC.', descriptionHi: 'पेपरलेस e-KYC हेतु।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      '20-second mobile/webcam video verification is mandatory per CCA guidelines.',
+    ],
+    statutoryGuidelinesHi: [
+      'CCA नियमों के तहत 20 सेकंड का वीडियो सत्यापन आवश्यक है।',
+    ],
+  },
+
+  // 19. Sarkari Exam Form Filling & Admit Card
+  'srv-exam-admit': {
+    serviceId: 'srv-exam-admit',
+    slug: 'exam-form-filling',
+    officialAuthority: 'SSC / UPSC / Railway RRB / State PSC',
+    officialPortalUrl: 'https://ssc.gov.in/',
+    statutoryGovtFee: 100,
+    adcsFacilitationFee: 99,
+    slaTimeline: '30 - 60 Minutes',
+    slaTimelineHi: '30 से 60 मिनट',
+    intakeFields: [
+      { id: 'examName', label: 'Exam / Recruitment Name', labelHi: 'परीक्षा / भर्ती का नाम', type: 'text', required: true, placeholder: 'e.g. SSC CGL / Railway NTPC / BPSC' },
+      { id: 'examCategory', label: 'Reservation Category', labelHi: 'आरक्षण वर्ग', type: 'select', required: true, options: ['General / UR', 'OBC (Non-Creamy Layer)', 'EWS', 'SC', 'ST'] },
+      { id: 'qualification', label: 'Highest Qualification & Roll No', labelHi: 'शैक्षणिक योग्यता व रोल नंबर', type: 'text', required: true, placeholder: 'e.g. Graduation / 12th Roll 220194' },
+      { id: 'centerPref', label: 'Preferred Exam City 1 & 2', labelHi: 'परीक्षा केंद्र पसंद', type: 'text', required: true, placeholder: 'e.g. Patna, Gaya' },
+    ],
+    documentChecklist: [
+      { id: 'doc-exam-marks', name: '10th / 12th / Graduation Marksheets', nameHi: 'शैक्षणिक अंकतालिकाएँ', category: 'Education', description: 'Board roll number & marksheet scan.', descriptionHi: '10वीं/12वीं मार्कशीट।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+      { id: 'doc-exam-photo', name: 'Photo & Signature (Dimension Resized)', nameHi: 'फोटो व हस्ताक्षर', category: 'Photo', description: 'Passport photo & clear signature on white sheet.', descriptionHi: 'सफेद बैकग्राउंड फोटो व हस्ताक्षर।', acceptedFormats: ['.jpg', '.jpeg', '.png'], maxSizeBytes: 2 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      'Applicant verifies OTR credentials and final exam preview before portal submission.',
+    ],
+    statutoryGuidelinesHi: [
+      'फाइनल सबमिट से पहले अभ्यर्थी द्वारा नाम, जन्मतिथि और फोटो का मिलान किया जाता है।',
+    ],
+  },
+
+  // 20. Vedic Astrology / Janam Kundli / Matchmaking
+  'srv-astro-kundli': {
+    serviceId: 'srv-astro-kundli',
+    slug: 'vedic-janam-kundli',
+    officialAuthority: 'ADCS Vedic Jyotish Research Kendra',
+    officialPortalUrl: '/astrology/kundli',
+    statutoryGovtFee: 0,
+    adcsFacilitationFee: 199,
+    slaTimeline: 'Instant Digital PDF Report',
+    slaTimelineHi: 'तुरंत डिजिटल PDF जन्म पत्रिका',
+    intakeFields: [
+      { id: 'birthDate', label: 'Date of Birth', labelHi: 'जन्म तिथि', type: 'date', required: true },
+      { id: 'birthTime', label: 'Exact Birth Time (HH:MM AM/PM)', labelHi: 'जन्म समय', type: 'text', required: true, placeholder: 'e.g. 08:30 AM' },
+      { id: 'birthPlace', label: 'Birth Place (City, State)', labelHi: 'जन्म स्थान', type: 'text', required: true, placeholder: 'e.g. Varanasi, Uttar Pradesh' },
+      { id: 'astroTopic', label: 'Primary Consultation Focus', labelHi: 'परामर्श का मुख्य विषय', type: 'select', required: true, options: ['Complete 25-Yr Janam Kundli & Remedies', '36 Guna Marriage Compatibility', 'Career, Business & Gemstone Advice', 'Mangal / Kaal Sarp Dosha Analysis'] },
+    ],
+    documentChecklist: [
+      { id: 'doc-astro-birth', name: 'Birth Details Verification (Optional)', nameHi: 'जन्म विवरण नोट (वैकल्पिक)', category: 'Other', description: 'Any prior horoscope chart if available.', descriptionHi: 'पुरानी पत्रिका यदि उपलब्ध हो।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: false },
+    ],
+    statutoryGuidelines: [
+      'Computed using Lahiri Chitrapaksha Ayanamsa and 120-year Vimshottari Mahadasha tables.',
+    ],
+    statutoryGuidelinesHi: [
+      'लाहिड़ी अयनांश एवं 120-वर्षीय विंशोत्तरी महादशा गणना पर आधारित प्रमाणित पत्रिका।',
+    ],
+  },
+
+  // 21. Mudra / Business / Personal Loan Assistance
+  'srv-biz-loan': {
+    serviceId: 'srv-biz-loan',
+    slug: 'mudra-business-loan',
+    officialAuthority: 'JanSamarth / RBI Partner Banks',
+    officialPortalUrl: 'https://www.jansamarth.in/',
+    statutoryGovtFee: 0,
+    adcsFacilitationFee: 499,
+    slaTimeline: '48 - 72 Hours Eligibility & File Login',
+    slaTimelineHi: '48 - 72 घंटे (बैंक फाइल लॉगिन)',
+    intakeFields: [
+      { id: 'loanScheme', label: 'Loan Category', labelHi: 'लोन श्रेणी', type: 'select', required: true, options: ['PMMY Mudra Shishu (Up to ₹50,000)', 'PMMY Mudra Kishore (₹50K - ₹5L)', 'PMMY Mudra Tarun (₹5L - ₹10L)', 'Instant Personal Loan'] },
+      { id: 'loanAmount', label: 'Required Loan Amount (₹)', labelHi: 'आवश्यक लोन राशि (₹)', type: 'number', required: true, placeholder: 'e.g. 250000' },
+      { id: 'panNumber', label: 'PAN Card Number', labelHi: 'पैन नंबर', type: 'text', required: true, placeholder: 'ABCDE1234F' },
+      { id: 'monthlyIncome', label: 'Monthly Turnover / Salary (₹)', labelHi: 'मासिक आय / टर्नओवर (₹)', type: 'number', required: true, placeholder: 'e.g. 45000' },
+    ],
+    documentChecklist: [
+      { id: 'doc-loan-kyc', name: 'Aadhaar & PAN Card', nameHi: 'आधार व पैन कार्ड', category: 'Identity', description: 'KYC documents of borrower.', descriptionHi: 'आवेदक का आधार व पैन।', acceptedFormats: ['.pdf', '.jpg', '.jpeg', '.png'], maxSizeBytes: 5 * 1024 * 1024, isMandatory: true },
+      { id: 'doc-loan-bank', name: 'Last 6 Months Bank Statement', nameHi: 'पिछले 6 माह का बैंक स्टेटमेंट', category: 'Business', description: 'PDF bank statement showing business cashflow.', descriptionHi: 'पिछले 6 महीने का बैंक खाता विवरण।', acceptedFormats: ['.pdf'], maxSizeBytes: 8 * 1024 * 1024, isMandatory: true },
+    ],
+    statutoryGuidelines: [
+      'Loan approval and interest rate are decided solely by the lending bank after KYC & credit bureau check.',
+    ],
+    statutoryGuidelinesHi: [
+      'लोन स्वीकृति एवं ब्याज दर संबंधित बैंक के क्रेडिट मूल्यांकन के अधीन है।',
+    ],
+  },
 };
 
 /**
  * Universal Service & Statutory Profile Resolver (PRD Part B, §5)
- * Dynamically resolves or synthesizes compliant profiles for ALL 59 services across ALL 17 sectors.
+ * Dynamically resolves or synthesizes compliant profiles for ALL services across ALL 17 sectors.
  */
 export function resolveStatutoryProfile(serviceIdOrSlug: string, fallbackCategory?: string, fallbackService?: any): ServiceStatutoryProfile {
   // 1. Direct registry hit
@@ -1620,9 +1848,9 @@ export function resolveStatutoryProfile(serviceIdOrSlug: string, fallbackCategor
     return STATUTORY_REGISTRY[serviceIdOrSlug];
   }
 
-  const key = (serviceIdOrSlug || '').toLowerCase();
+  const key = `${serviceIdOrSlug || ''} ${fallbackService?.slug || ''} ${fallbackService?.title || ''}`.toLowerCase();
 
-  // 2. Exact keyword matching
+  // 2. Exact keyword matching across all sectors
   if (key.includes('passport')) return STATUTORY_REGISTRY['srv-passport-assist'];
   if (key.includes('pan') || key.includes('49a')) return STATUTORY_REGISTRY['srv-pan-new'];
   if (key.includes('income') || key.includes('caste') || key.includes('domicile') || key.includes('cert')) return STATUTORY_REGISTRY['srv-income-cert'];
@@ -1635,7 +1863,23 @@ export function resolveStatutoryProfile(serviceIdOrSlug: string, fallbackCategor
   if (key.includes('ration') || key.includes('nfsa')) return STATUTORY_REGISTRY['srv-ration-card-update'];
   if (key.includes('pvt-ltd') || key.includes('company') || key.includes('incorporat')) return STATUTORY_REGISTRY['srv-pvt-ltd'];
   if (key.includes('gst')) return STATUTORY_REGISTRY['srv-gst-reg'];
+  if (key.includes('msme') || key.includes('udyam')) return STATUTORY_REGISTRY['srv-msme-udyam'];
+  if (key.includes('fssai') || key.includes('food')) return STATUTORY_REGISTRY['srv-fssai-lic'];
+  if (key.includes('trademark') || key.includes('tm')) return STATUTORY_REGISTRY['srv-trademark-file'];
+  if (key.includes('dsc') || key.includes('token')) return STATUTORY_REGISTRY['srv-dsc-class3'];
   if (key.includes('rent') || key.includes('tenant')) return STATUTORY_REGISTRY['srv-rent-agreement'];
+  if (key.includes('irctc') || key.includes('train') || key.includes('flight') || key.includes('bus') || key.includes('travel') || fallbackCategory === 'travel') {
+    return STATUTORY_REGISTRY['srv-travel-flight-train'];
+  }
+  if (key.includes('exam') || key.includes('admit') || key.includes('job') || key.includes('ssc') || fallbackCategory === 'education') {
+    return STATUTORY_REGISTRY['srv-exam-admit'];
+  }
+  if (key.includes('kundli') || key.includes('astro') || key.includes('matching') || key.includes('gemstone') || fallbackCategory === 'astrology') {
+    return STATUTORY_REGISTRY['srv-astro-kundli'];
+  }
+  if (key.includes('loan') || key.includes('mudra') || fallbackCategory === 'finance') {
+    return STATUTORY_REGISTRY['srv-biz-loan'];
+  }
 
   // 3. Dynamic Sector-Compliant Synthesis (guarantees 100% service coverage)
   const category = fallbackCategory || fallbackService?.category || 'business';

@@ -42,6 +42,7 @@ import { TrackPage } from './pages/TrackPage';
 import { OfficialReceiptPage } from './pages/OfficialReceiptPage';
 import { QuantumAIPage } from './pages/QuantumAIPage';
 import { FintechSuperAppPage } from './pages/FintechSuperAppPage';
+import { QRSePrintPage } from './pages/QRSePrintPage';
 
 // Company & Support Pages
 import {
@@ -136,6 +137,11 @@ export const App: React.FC = () => {
             <Route path="/uti-pan" element={<PANApplicationPage />} />
             <Route path="/nsdl-pan" element={<PANApplicationPage />} />
             <Route path="/cyber-cafe" element={<CyberCafePage />} />
+            <Route path="/qr-print" element={<QRSePrintPage />} />
+            <Route path="/qrseprint" element={<QRSePrintPage />} />
+            <Route path="/scan-print" element={<QRSePrintPage />} />
+            <Route path="/auto-print" element={<QRSePrintPage />} />
+            <Route path="/cyber-cafe/qr-print" element={<QRSePrintPage />} />
             <Route path="/business" element={<BusinessServicesPage />} />
             <Route path="/documents" element={<DocumentCenterPage />} />
             <Route path="/bills" element={<UtilityBillsPage />} />

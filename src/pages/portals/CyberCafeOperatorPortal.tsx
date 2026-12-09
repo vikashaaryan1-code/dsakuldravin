@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../../store/AppContext';
 import { printBrandedADCSDocument } from '../../utils/documentBranding';
+import { executeRealBrowserPrint, printCounterQRStandee } from '../../utils/qrPrintEngine';
 import { 
   Monitor, 
   Printer, 
@@ -13,7 +15,9 @@ import {
   AlertCircle,
   FileText,
   Download,
-  PlusCircle
+  PlusCircle,
+  QrCode,
+  ArrowRight
 } from 'lucide-react';
 
 export const CyberCafeOperatorPortal: React.FC = () => {
@@ -23,6 +27,9 @@ export const CyberCafeOperatorPortal: React.FC = () => {
     stopWorkstationSession, 
     printJobs, 
     addPrintJob,
+    qrShopConfig,
+    qrPrintJobs,
+    updateQrPrintJobStatus,
     recordJournalEntry,
     showToast,
     language 
@@ -238,6 +245,72 @@ export const CyberCafeOperatorPortal: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* 3D Glass QR se PRINT Cloud Auto-Print Control Strip */}
+      <div className="glass-3d-shell" style={{ padding: '1.5rem 1.75rem', color: '#FFFFFF', marginBottom: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <div>
+            <span className="badge-gold" style={{ marginBottom: '0.4rem' }}>
+              <QrCode size={13} /> QR se PRINT • COUNTER AGENT ({qrShopConfig.shopCode})
+            </span>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', margin: 0 }}>
+              Cloud Self-Service QR Print Queue ({qrPrintJobs.length} Orders)
+            </h2>
+            <div style={{ fontSize: '0.8rem', color: '#CBD5E1', marginTop: '0.2rem' }}>
+              Auto-Print: <strong>{qrShopConfig.autoPrintEnabled ? 'ON' : 'OFF'}</strong> • Auto-Delete Privacy: <strong>{qrShopConfig.autoDeleteAfterPrint ? 'ON' : 'OFF'}</strong>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => printCounterQRStandee(
+                qrShopConfig,
+                `${typeof window !== 'undefined' ? window.location.origin : 'https://ad-digital.in'}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`
+              )}
+              className="glass-3d-btn-gold"
+              style={{ minHeight: '38px', padding: '0.45rem 0.95rem', fontSize: '0.8rem' }}
+            >
+              <Printer size={14} />
+              <span>Print Counter QR Poster</span>
+            </button>
+            <Link to="/qr-print?mode=operator" className="glass-3d-btn-primary" style={{ minHeight: '38px', padding: '0.45rem 0.95rem', fontSize: '0.8rem' }}>
+              <span>Open Full QR Print Agent</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+
+        {qrPrintJobs.slice(0, 3).length > 0 && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', marginTop: '1rem' }}>
+            {qrPrintJobs.slice(0, 3).map((qjob) => (
+              <div key={qjob.id} className="glass-3d-panel" style={{ padding: '0.85rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+                <div>
+                  <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#F3D477' }}>
+                    {qjob.tokenCode} • {qjob.customerName}
+                  </div>
+                  <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>
+                    {qjob.billablePagesPerCopy}p × {qjob.copies}cp • ₹{qjob.totalAmount} • {qjob.status}
+                  </div>
+                </div>
+                {!qjob.filesShredded && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      executeRealBrowserPrint(qjob, qrShopConfig);
+                      updateQrPrintJobStatus(qjob.id, { status: 'PRINTED', paymentStatus: 'PAID' });
+                    }}
+                    className="btn-gold btn-sm"
+                    style={{ minHeight: '32px', padding: '0.3rem 0.7rem', fontSize: '0.74rem' }}
+                  >
+                    Print
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Custom Session Launcher Bar */}
       <div style={{

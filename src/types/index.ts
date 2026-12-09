@@ -791,4 +791,93 @@ export interface ServiceBannerItem {
   themeVariant: 'navy' | 'royal' | 'gold';
 }
 
+export interface PrinterProfile {
+  id: string;
+  name: string;
+  role: 'bw' | 'color' | 'photo' | 'duplex_a3';
+  status: 'ONLINE' | 'BUSY' | 'OFFLINE';
+  paperTray: string;
+  tonerLevel: number;
+  isDefault?: boolean;
+}
+
+export interface QRPrintShopConfig {
+  shopCode: string;
+  shopName: string;
+  shopTagline: string;
+  operatorName: string;
+  upiVpa: string;
+  upiMerchantName: string;
+  phone: string;
+  address: string;
+  autoPrintEnabled: boolean;
+  requireCounterApproval: boolean;
+  autoDeleteAfterPrint: boolean;
+  autoDeleteDelaySeconds: number;
+  soundboxAlertsEnabled: boolean;
+  zeroCommissionMode: boolean;
+  rates: {
+    bwSingle: number;
+    bwDuplex: number;
+    colorSingle: number;
+    colorDuplex: number;
+    photo4x6: number;
+    a3Multiplier: number;
+    lamination: number;
+    spiralBinding: number;
+    priorityQueue: number;
+  };
+  printers: PrinterProfile[];
+}
+
+export interface QRPrintFileItem {
+  id: string;
+  fileName: string;
+  fileSizeBytes: number;
+  mimeType: string;
+  detectedPages: number;
+  previewDataUrl?: string;
+  textPreview?: string;
+  shredded?: boolean;
+}
+
+export interface QRPrintJob {
+  id: string;
+  tokenCode: string;
+  shopCode: string;
+  customerName: string;
+  customerPhone: string;
+  files: QRPrintFileItem[];
+  totalFilesCount: number;
+  colorMode: 'bw' | 'color' | 'photo';
+  sides: 'single' | 'double';
+  paperSize: 'A4' | 'A3' | 'Legal' | '4x6 Photo';
+  orientation: 'portrait' | 'landscape';
+  pageRangeMode: 'all' | 'custom';
+  pageRangeText: string;
+  billablePagesPerCopy: number;
+  copies: number;
+  addOns: {
+    lamination: boolean;
+    spiralBinding: boolean;
+    priorityQueue: boolean;
+  };
+  subtotal: number;
+  discountAmount: number;
+  couponCode?: string;
+  totalAmount: number;
+  paymentMethod: 'upi' | 'wallet' | 'card' | 'counter_cash';
+  paymentStatus: 'PAID' | 'COUNTER_PENDING';
+  utrNumber?: string;
+  transactionId?: string;
+  assignedPrinter: string;
+  status: 'AUTO_PRINTING' | 'AWAITING_APPROVAL' | 'PRINTED' | 'FAILED' | 'SHREDDED';
+  autoDeleteAt?: string;
+  filesShredded: boolean;
+  createdAt: string;
+  printedAt?: string;
+  reprintCount: number;
+}
+
+
 

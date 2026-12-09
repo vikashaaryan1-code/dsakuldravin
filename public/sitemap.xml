@@ -3,10 +3,16 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- Homepage -->
   <url>
-    <loc>https://ad-digital.in/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <loc>https://ds.akuldravin.com/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ds.akuldravin.com/qr-print</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <!-- Vedic Astrology Flagship Portal -->
@@ -121,7 +127,7 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://ad-digital.in/cyber-cafe</loc>
+    <loc>https://ds.akuldravin.com/cyber-cafe</loc>
     <lastmod>2026-09-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>

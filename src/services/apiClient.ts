@@ -70,6 +70,24 @@ export const apiClient = {
     });
   },
 
+  async autoDispatchApplication(payload: any) {
+    return fetchJSON<{
+      success: boolean;
+      application: any;
+      transaction: any;
+      reviewReport: {
+        completenessScore: number;
+        missingFields: string[];
+        missingDocsCount: number;
+        readyForSubmission: boolean;
+      };
+      portalDispatchPacketId: string;
+    }>(`${API_BASE}/applications/auto-dispatch`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
   async updateApplicationStatus(id: string, status: string, notes?: string, actorRole?: string) {
     return fetchJSON<{ success: boolean; application: any }>(`${API_BASE}/applications/${id}/status`, {
       method: 'PATCH',
@@ -353,6 +371,47 @@ export const apiClient = {
   },
 
   /**
+   * QR se PRINT — Cloud Auto-Printing & Zero-Retention Engine
+   */
+  async getQrPrintShop() {
+    return fetchJSON<{ success: boolean; shop: any }>(`${API_BASE}/qr-print/shop`);
+  },
+
+  async updateQrPrintShop(shopPatch: any) {
+    return fetchJSON<{ success: boolean; shop: any }>(`${API_BASE}/qr-print/shop`, {
+      method: 'POST',
+      body: JSON.stringify(shopPatch)
+    });
+  },
+
+  async getQrPrintJobs() {
+    return fetchJSON<{ success: boolean; count: number; jobs: any[] }>(`${API_BASE}/qr-print/jobs`);
+  },
+
+  async createQrPrintJob(jobData: any) {
+    return fetchJSON<{ success: boolean; job: any }>(`${API_BASE}/qr-print/jobs`, {
+      method: 'POST',
+      body: JSON.stringify(jobData)
+    });
+  },
+
+  async updateQrPrintJobStatus(
+    id: string,
+    patch: { status?: string; filesShredded?: boolean; paymentStatus?: string; incrementReprint?: boolean }
+  ) {
+    return fetchJSON<{ success: boolean; job: any }>(`${API_BASE}/qr-print/jobs/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch)
+    });
+  },
+
+  async deleteQrPrintJob(id: string) {
+    return fetchJSON<{ success: boolean; id: string }>(`${API_BASE}/qr-print/jobs/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+  },
+
+  /**
    * Real-Time Server-Sent Events (SSE) Listener
    */
   subscribeToEvents(onEvent: (event: { type: string; payload: any; timestamp: string }) => void) {
@@ -410,6 +469,18 @@ export const apiClient = {
       });
 
       source.addEventListener('erp:stock_updated', (e: MessageEvent) => {
+        try { onEvent(JSON.parse(e.data)); } catch (err) {}
+      });
+
+      source.addEventListener('qrprint:job_created', (e: MessageEvent) => {
+        try { onEvent(JSON.parse(e.data)); } catch (err) {}
+      });
+
+      source.addEventListener('qrprint:job_updated', (e: MessageEvent) => {
+        try { onEvent(JSON.parse(e.data)); } catch (err) {}
+      });
+
+      source.addEventListener('qrprint:shop_updated', (e: MessageEvent) => {
         try { onEvent(JSON.parse(e.data)); } catch (err) {}
       });
 

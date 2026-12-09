@@ -11,13 +11,13 @@ export const ADCS_BRAND_IDENTITY = {
   heroHeadline: 'One Platform. Every Service.',
   heroHeadlineHindi: 'एक मंच। हर सेवा।',
   divisionTag: 'AKUL DRAVIN GROUP OF ENTERPRISES',
-  websiteUrl: 'https://ad-digital.in',
+  websiteUrl: 'https://ds.akuldravin.com',
   supportEmail: 'contact@akuldravin.com',
   supportPhone: '+91 98765 43210',
   registeredAddress: 'Corporate Digital Tower, Sector 62, Noida / Delhi NCR, India - 201309',
   gstinPlaceholder: '07AAAAA0000A1Z5',
   cinPlaceholder: 'U72900DL2024PTC000001',
-  verificationBaseUrl: 'https://ad-digital.in/verify-certificate',
+  verificationBaseUrl: 'https://ds.akuldravin.com/verify-certificate',
 } as const;
 
 export const ADCS_LOGO_ASSETS = {
