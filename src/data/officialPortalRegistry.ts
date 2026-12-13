@@ -21,7 +21,7 @@ export const STATE_EDISTRICT_PORTALS: Record<string, { name: string; url: string
   'Gujarat': { name: 'Digital Gujarat Portal', url: 'https://www.digitalgujarat.gov.in/' },
 };
 
-const OFFICIAL_PORTAL_REGISTRY: Array<{ match: string[]; entry: OfficialPortalEntry }> = [
+export const OFFICIAL_PORTAL_REGISTRY: Array<{ match: string[]; entry: OfficialPortalEntry }> = [
   {
     match: ['passport'],
     entry: {

@@ -44,6 +44,7 @@ import { OfficialReceiptPage } from './pages/OfficialReceiptPage';
 import { QuantumAIPage } from './pages/QuantumAIPage';
 import { FintechSuperAppPage } from './pages/FintechSuperAppPage';
 import { QRSePrintPage } from './pages/QRSePrintPage';
+import { CSCPrintStudioPage } from './pages/CSCPrintStudioPage';
 
 // Company & Support Pages
 import {
@@ -144,6 +145,11 @@ export const App: React.FC = () => {
             <Route path="/scan-print" element={<QRSePrintPage />} />
             <Route path="/auto-print" element={<QRSePrintPage />} />
             <Route path="/cyber-cafe/qr-print" element={<QRSePrintPage />} />
+            <Route path="/csc-print-studio" element={<CSCPrintStudioPage />} />
+            <Route path="/csc-print" element={<CSCPrintStudioPage />} />
+            <Route path="/pvc-print" element={<CSCPrintStudioPage />} />
+            <Route path="/passport-photo" element={<CSCPrintStudioPage />} />
+            <Route path="/login.php" element={<AuthPage />} />
             <Route path="/business" element={<BusinessServicesPage />} />
             <Route path="/documents" element={<DocumentCenterPage />} />
             <Route path="/bills" element={<UtilityBillsPage />} />
@@ -339,7 +345,20 @@ export const App: React.FC = () => {
         </ErrorBoundary>
 
         {/* Multi-Service Campaign Banners across Sector & Portal Routes */}
-        {!['/', '/pricing', '/login', '/connect/csc', '/auth/callback', '/services', '/digital-services'].includes(pathname) && (
+        {![
+          '/',
+          '/pricing',
+          '/login',
+          '/login.php',
+          '/register',
+          '/connect/csc',
+          '/account/authorize',
+          '/auth/callback',
+          '/auth/callback/',
+          '/csc-print-studio',
+          '/services',
+          '/digital-services',
+        ].includes(pathname) && (
           <div className="container-wide adcs-no-print" style={{ marginTop: '1.5rem' }}>
             <ServiceBanners sectorFilter={pathname.split('/')[1] || undefined} mode="strip" />
           </div>

@@ -24,6 +24,7 @@ import {
   Moon,
   Lock,
   LogOut,
+  EyeOff,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ADCSLogo } from '../branding';
@@ -62,6 +63,8 @@ export const RoleSwitcherBar: React.FC = () => {
     setIsAuthModalOpen,
     setRequestedAuthPanel,
     showToast,
+    isTopPortalBarVisible,
+    toggleTopPortalBar,
   } = useApp();
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -110,15 +113,22 @@ export const RoleSwitcherBar: React.FC = () => {
 
   const activeRoleObj = roles.find((r) => r.role === currentRole) || roles[0];
 
+  if (!isTopPortalBarVisible) {
+    return null;
+  }
+
   return (
     <div
       className="role-switcher-bar adcs-no-print"
       style={{
-        background: '#031126',
-        borderBottom: '1px solid rgba(214, 161, 43, 0.25)',
-        padding: '0.38rem 1rem',
+        background: 'linear-gradient(135deg, rgba(3, 17, 38, 0.94) 0%, rgba(6, 26, 54, 0.9) 55%, rgba(7, 90, 203, 0.82) 100%)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(243, 212, 119, 0.38)',
+        boxShadow: '0 10px 30px rgba(3, 17, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
+        padding: '0.45rem 1rem',
         fontSize: '0.76rem',
-        color: '#CBD5E1',
+        color: '#E2E8F0',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -233,24 +243,31 @@ export const RoleSwitcherBar: React.FC = () => {
           )}
         </div>
 
-        {/* Quick Access Public / Citizen / Partner Role Pills */}
+        {/* Quick Access Public / Citizen / Partner Role Pills (3D Glass Finish) */}
         {visibleRoles.slice(1, 5).map((item) => {
           const isActive = currentRole === item.role;
           return (
             <button
               key={item.role}
+              type="button"
               onClick={() => handleRoleChange(item.role, item.path)}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.3rem',
-                padding: '0.22rem 0.58rem',
-                borderRadius: '6px',
-                background: isActive ? '#075ACB' : 'rgba(255,255,255,0.05)',
-                color: isActive ? '#FFFFFF' : '#D4E0EE',
-                fontWeight: isActive ? 700 : 500,
+                padding: '0.26rem 0.65rem',
+                borderRadius: '8px',
+                background: isActive
+                  ? 'linear-gradient(135deg, rgba(7, 90, 203, 0.92) 0%, rgba(0, 186, 242, 0.78) 100%)'
+                  : 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                color: '#FFFFFF',
+                fontWeight: isActive ? 800 : 600,
                 whiteSpace: 'nowrap',
-                border: isActive ? '1px solid #0878F9' : '1px solid transparent',
+                border: isActive ? '1px solid #38BDF8' : '1px solid rgba(255, 255, 255, 0.18)',
+                boxShadow: '0 4px 12px rgba(3, 17, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+                cursor: 'pointer',
               }}
             >
               {item.icon}
@@ -280,6 +297,7 @@ export const RoleSwitcherBar: React.FC = () => {
           </div>
         ) : (
           <button
+            type="button"
             onClick={() => {
               setRequestedAuthPanel('customer');
               setIsAuthModalOpen(true);
@@ -288,13 +306,17 @@ export const RoleSwitcherBar: React.FC = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.28rem',
-              background: 'rgba(214, 161, 43, 0.18)',
+              background: 'linear-gradient(135deg, rgba(214, 161, 43, 0.28) 0%, rgba(243, 212, 119, 0.16) 100%)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
               color: '#F3D477',
-              padding: '0.22rem 0.58rem',
-              borderRadius: '6px',
-              fontWeight: 700,
+              padding: '0.25rem 0.65rem',
+              borderRadius: '8px',
+              fontWeight: 800,
               fontSize: '0.72rem',
-              border: '1px solid rgba(214, 161, 43, 0.4)',
+              border: '1px solid rgba(243, 212, 119, 0.48)',
+              boxShadow: '0 4px 12px rgba(214, 161, 43, 0.22), inset 0 1px 0 rgba(255,255,255,0.28)',
+              cursor: 'pointer',
             }}
           >
             <Lock size={12} /> Panel Login
@@ -302,17 +324,23 @@ export const RoleSwitcherBar: React.FC = () => {
         )}
 
         <button
+          type="button"
           onClick={() => navigate('/connect/csc')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.3rem',
-            background: '#075ACB',
+            background: 'linear-gradient(135deg, rgba(7, 90, 203, 0.92) 0%, rgba(0, 186, 242, 0.85) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
             color: '#FFFFFF',
-            padding: '0.22rem 0.6rem',
-            borderRadius: '6px',
-            fontWeight: 700,
+            padding: '0.25rem 0.68rem',
+            borderRadius: '8px',
+            fontWeight: 800,
             fontSize: '0.72rem',
+            border: '1px solid rgba(125, 211, 252, 0.5)',
+            boxShadow: '0 4px 14px rgba(0, 186, 242, 0.28), inset 0 1px 0 rgba(255,255,255,0.35)',
+            cursor: 'pointer',
           }}
           title="Open ADCS Connect OAuth 2.0 Single Sign-On"
         >
@@ -320,42 +348,56 @@ export const RoleSwitcherBar: React.FC = () => {
         </button>
 
         <button
+          type="button"
           onClick={() => navigate('/csc')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.3rem',
-            background: 'rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
             color: '#FFFFFF',
-            padding: '0.22rem 0.6rem',
-            borderRadius: '6px',
-            fontWeight: 600,
+            padding: '0.25rem 0.65rem',
+            borderRadius: '8px',
+            fontWeight: 700,
             fontSize: '0.72rem',
-            border: '1px solid rgba(255, 255, 255, 0.18)',
+            border: '1px solid rgba(255, 255, 255, 0.24)',
+            boxShadow: '0 4px 12px rgba(3,17,38,0.28), inset 0 1px 0 rgba(255,255,255,0.24)',
+            cursor: 'pointer',
           }}
           title="Open Akul Dravin Digital Services Hub"
         >
           🏛️ ADCS Hub
         </button>
 
-        <div
+        <button
+          type="button"
+          onClick={() => navigate('/customer/dashboard')}
+          title={language === 'hi' ? 'वॉलेट व पासबुक खोलें' : 'Open Wallet & Passbook Ledger'}
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
             gap: '0.35rem',
             color: '#F3D477',
-            fontWeight: 700,
-            background: 'rgba(214, 161, 43, 0.14)',
-            padding: '0.22rem 0.55rem',
-            borderRadius: '6px',
-            border: '1px solid rgba(214, 161, 43, 0.35)',
+            fontWeight: 800,
+            fontSize: '0.74rem',
+            background: 'linear-gradient(135deg, rgba(214, 161, 43, 0.22) 0%, rgba(214, 161, 43, 0.1) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            padding: '0.25rem 0.62rem',
+            borderRadius: '8px',
+            border: '1px solid rgba(243, 212, 119, 0.42)',
+            boxShadow: '0 4px 12px rgba(214, 161, 43, 0.18), inset 0 1px 0 rgba(255,255,255,0.24)',
+            cursor: 'pointer',
           }}
         >
           <Wallet size={13} />
           <span>₹{walletBalance.toLocaleString('en-IN')}</span>
-        </div>
+        </button>
 
         <button
+          type="button"
           onClick={toggleTheme}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           title={theme === 'dark' ? 'Light Theme' : 'Dark Theme'}
@@ -363,12 +405,16 @@ export const RoleSwitcherBar: React.FC = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.28rem',
-            background: 'rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
             color: '#F3D477',
-            padding: '0.22rem 0.5rem',
-            borderRadius: '6px',
-            fontWeight: 600,
-            border: '1px solid rgba(255, 255, 255, 0.18)',
+            padding: '0.25rem 0.58rem',
+            borderRadius: '8px',
+            fontWeight: 700,
+            border: '1px solid rgba(255, 255, 255, 0.24)',
+            boxShadow: '0 4px 12px rgba(3,17,38,0.26), inset 0 1px 0 rgba(255,255,255,0.24)',
+            cursor: 'pointer',
           }}
         >
           {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
@@ -376,22 +422,51 @@ export const RoleSwitcherBar: React.FC = () => {
         </button>
 
         <button
+          type="button"
           onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.35rem',
-            background: 'rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
             color: '#FFFFFF',
-            padding: '0.22rem 0.58rem',
-            borderRadius: '6px',
-            fontWeight: 600,
-            border: '1px solid rgba(255, 255, 255, 0.18)',
+            padding: '0.25rem 0.62rem',
+            borderRadius: '8px',
+            fontWeight: 700,
+            border: '1px solid rgba(255, 255, 255, 0.24)',
+            boxShadow: '0 4px 12px rgba(3,17,38,0.26), inset 0 1px 0 rgba(255,255,255,0.24)',
+            cursor: 'pointer',
           }}
           title="Switch Language / भाषा बदलें"
         >
           <Globe2 size={13} />
           <span>{language === 'en' ? 'EN | हिं' : 'हिं | EN'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleTopPortalBar}
+          aria-label="Hide ADCS Portals toolbar"
+          title={language === 'hi' ? 'पोर्टल बार छिपाएँ' : 'Hide Portals Bar'}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.28rem',
+            background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.22) 100%)',
+            backdropFilter: 'blur(10px)',
+            color: '#FECACA',
+            padding: '0.24rem 0.6rem',
+            borderRadius: '8px',
+            fontWeight: 700,
+            border: '1px solid rgba(252, 165, 165, 0.45)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2)',
+            cursor: 'pointer',
+          }}
+        >
+          <EyeOff size={12} />
+          <span>{language === 'hi' ? 'छिपाएँ' : 'Hide'}</span>
         </button>
       </div>
     </div>

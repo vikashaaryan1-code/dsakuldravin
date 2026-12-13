@@ -410,21 +410,18 @@ export const StudentPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #061A36 60%, #2563EB 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '1.5rem',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
             <span style={{ background: '#F59E0B', color: '#000000', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 800 }}>
               ADCS ACADEMY LMS
             </span>
@@ -432,7 +429,7 @@ export const StudentPortal: React.FC = () => {
               REGISTERED SCHOLAR
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
             {student.name}
           </h1>
           <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
@@ -441,11 +438,11 @@ export const StudentPortal: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.08)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Enrolled Courses</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#38BDF8' }}>4 Tracks</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.08)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Certificates Earned</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#10B981' }}>{generatedCert ? '1 Active' : '0 Earned'}</div>
           </div>
@@ -504,14 +501,16 @@ export const StudentPortal: React.FC = () => {
             {/* Modal Header */}
             <div style={{
               background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-              padding: '1.25rem 1.75rem',
+              padding: '1.25rem 1.5rem',
               color: '#FFFFFF',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
               borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <div style={{
                   background: '#2563EB',
                   width: '42px',
@@ -602,7 +601,8 @@ export const StudentPortal: React.FC = () => {
               display: 'flex',
               background: '#F8FAFC',
               borderBottom: '1px solid #E2E8F0',
-              padding: '0 1.5rem'
+              padding: '0 1rem',
+              overflowX: 'auto'
             }}>
               <button
                 onClick={() => setTutorialTab('content')}
@@ -610,14 +610,15 @@ export const StudentPortal: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  padding: '0.85rem 1.25rem',
+                  padding: '0.85rem 1.15rem',
                   border: 'none',
                   background: 'transparent',
                   borderBottom: tutorialTab === 'content' ? '3px solid #2563EB' : '3px solid transparent',
                   color: tutorialTab === 'content' ? '#2563EB' : '#64748B',
                   fontWeight: 800,
                   fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap'
                 }}
               >
                 <BookOpen size={16} /> 1. Comprehensive Theory (थ्योरी)
@@ -628,14 +629,15 @@ export const StudentPortal: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  padding: '0.85rem 1.25rem',
+                  padding: '0.85rem 1.15rem',
                   border: 'none',
                   background: 'transparent',
                   borderBottom: tutorialTab === 'lab' ? '3px solid #2563EB' : '3px solid transparent',
                   color: tutorialTab === 'lab' ? '#2563EB' : '#64748B',
                   fontWeight: 800,
                   fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap'
                 }}
               >
                 <Terminal size={16} /> 2. Hands-on Laboratory (प्रैक्टिकल लैब)
@@ -646,14 +648,15 @@ export const StudentPortal: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  padding: '0.85rem 1.25rem',
+                  padding: '0.85rem 1.15rem',
                   border: 'none',
                   background: 'transparent',
                   borderBottom: tutorialTab === 'quiz' ? '3px solid #2563EB' : '3px solid transparent',
                   color: tutorialTab === 'quiz' ? '#2563EB' : '#64748B',
                   fontWeight: 800,
                   fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap'
                 }}
               >
                 <HelpCircle size={16} /> 3. Knowledge Check Quiz (प्रश्नोत्तरी)
@@ -979,7 +982,7 @@ export const StudentPortal: React.FC = () => {
                     })}
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <button
                       onClick={() => {
                         setQuizSubmitted(prev => ({
@@ -1043,7 +1046,7 @@ export const StudentPortal: React.FC = () => {
               flexWrap: 'wrap',
               gap: '1rem'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <button
                   disabled={activeTutorial.moduleNumber <= 1}
                   onClick={() => handleNavigateModule('prev')}
@@ -1084,7 +1087,7 @@ export const StudentPortal: React.FC = () => {
                 </button>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => window.print()}
                   style={{
@@ -1133,15 +1136,12 @@ export const StudentPortal: React.FC = () => {
 
       {/* Active Proctored Examination Console */}
       {activeExamCourseId && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
+        <div className="glass-3d-card" style={{
           border: '2px solid #2563EB',
-          padding: '2rem',
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
           marginBottom: '2.5rem',
-          boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '1rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '1rem' }}>
             <div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                 Proctored Final Examination • {activeExamCourseId}
@@ -1249,7 +1249,7 @@ export const StudentPortal: React.FC = () => {
       )}
 
       {/* Enrolled Courses & Modules Section */}
-      <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid #E2E8F0', padding: '2rem' }}>
+      <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
@@ -1321,7 +1321,7 @@ export const StudentPortal: React.FC = () => {
                 </div>
 
                 {/* Modules grid */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
                   {crs.syllabus.map((mTitle, idx) => {
                     const modKey = `${crs.id}-M${idx + 1}`;
                     const isDone = completedModules[modKey];
@@ -1377,7 +1377,7 @@ export const StudentPortal: React.FC = () => {
                           </div>
                         </div>
 
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', borderTop: '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
                           <span style={{ fontSize: '0.72rem', color: '#64748B' }}>
                             ⏱️ {tutorialInfo ? tutorialInfo.estimatedMinutes : 30} mins • 3 parts
                           </span>

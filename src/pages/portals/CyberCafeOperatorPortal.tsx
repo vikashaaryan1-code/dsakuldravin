@@ -163,12 +163,10 @@ export const CyberCafeOperatorPortal: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -177,20 +175,20 @@ export const CyberCafeOperatorPortal: React.FC = () => {
       }}>
         <div>
           <span className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>OPERATOR TERMINAL CONSOLE</span>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
-            Cyber Café Floor & Terminal Operations
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
+            Cyber Café Floor &amp; Terminal Operations
           </h1>
           <p style={{ fontSize: '0.92rem', color: '#CBD5E1' }}>
             Real-time workstation seat management, hourly timer billing, print queue dispatch, and daily revenue reporting.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '1rem' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '0.85rem 1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="glass-3d-panel" style={{ padding: '0.85rem 1.25rem', textAlign: 'center' }}>
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#10B981' }}>{availCount}</div>
             <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>Seats Free</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '0.85rem 1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+          <div className="glass-3d-panel" style={{ padding: '0.85rem 1.25rem', textAlign: 'center' }}>
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#EF4444' }}>{inUseCount}</div>
             <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>Seats In-Use</div>
           </div>
@@ -219,7 +217,7 @@ export const CyberCafeOperatorPortal: React.FC = () => {
               {lastCashReceipt.stationOrJob} — {lastCashReceipt.customerName} ({lastCashReceipt.detail}) • Total: ₹{lastCashReceipt.amount.toFixed(2)}
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={() => downloadReceiptTxt(lastCashReceipt)}
               className="btn-primary btn-sm"
@@ -313,11 +311,8 @@ export const CyberCafeOperatorPortal: React.FC = () => {
       </div>
 
       {/* Custom Session Launcher Bar */}
-      <div style={{
-        background: '#F8FAFC',
-        borderRadius: '20px',
+      <div className="glass-3d-card" style={{
         padding: '1.25rem 1.5rem',
-        border: '1px solid #E2E8F0',
         marginBottom: '2rem',
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -375,12 +370,9 @@ export const CyberCafeOperatorPortal: React.FC = () => {
       </div>
 
       {/* Operator Terminal Grid */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
-        marginBottom: '3rem',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
+        marginBottom: '2.5rem',
       }}>
         <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '1.5rem' }}>
           Active Floor Workstation Matrix (PC-01 to PC-08)
@@ -388,7 +380,7 @@ export const CyberCafeOperatorPortal: React.FC = () => {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
           gap: '1.25rem',
         }}>
           {workstations.map(pc => {
@@ -493,11 +485,8 @@ export const CyberCafeOperatorPortal: React.FC = () => {
       </div>
 
       {/* Print Queue Dispatch */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#061A36' }}>
@@ -590,6 +579,8 @@ export const CyberCafeOperatorPortal: React.FC = () => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
               }}
             >
               <div>

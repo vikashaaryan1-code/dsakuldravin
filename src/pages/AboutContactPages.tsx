@@ -5,17 +5,17 @@ import { apiClient } from '../services/apiClient';
 import { ADCSLogo } from '../components/branding';
 import { LOGIN_PANELS } from '../config/governanceCatalog';
 import { LoginPanelKey } from '../types';
-import { 
-  Building2, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
-  ShieldCheck, 
-  Compass, 
-  CheckCircle2, 
-  Search, 
-  Award, 
+import {
+  Building2,
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ShieldCheck,
+  Compass,
+  CheckCircle2,
+  Search,
+  Award,
   Sparkles,
   Users,
   X,
@@ -166,10 +166,17 @@ export const ContactPage: React.FC = () => {
           <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <Phone size={20} color="#075ACB" />
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#061A36' }}>Toll-Free Helpline</h3>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#061A36' }}>Direct Helpline &amp; WhatsApp Desk</h3>
             </div>
-            <p style={{ fontSize: '0.88rem', color: '#475569' }}>1800-890-AKUL (2585) / +91 612 2500 890</p>
-            <div style={{ fontSize: '0.75rem', color: '#059669', marginTop: '0.2rem' }}>Available 08:00 AM - 10:00 PM (All 7 Days)</div>
+            <p style={{ fontSize: '0.96rem', fontWeight: 800, color: '#075ACB', margin: 0 }}>
+              <a href="tel:+919288271791" style={{ color: '#075ACB', textDecoration: 'none' }}>+91 92882 71791</a>
+            </p>
+            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', marginTop: '0.45rem', fontSize: '0.76rem' }}>
+              <span style={{ color: '#059669', fontWeight: 600 }}>Available 08:00 AM - 10:00 PM (All 7 Days)</span>
+              <a href="https://wa.me/919288271791" target="_blank" rel="noreferrer" style={{ color: '#059669', fontWeight: 800 }}>
+                WhatsApp Chat →
+              </a>
+            </div>
           </div>
 
           <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
@@ -279,7 +286,7 @@ export const ContactPage: React.FC = () => {
 export const LocationsPage: React.FC = () => {
   const { showToast } = useApp();
   const branches = [
-    { city: 'Patna (Headquarters)', state: 'Bihar', address: 'Akul Dravin Towers, Bailey Road, Saguna More', phone: '+91 612 2500890', status: 'Operational (24/7 Hub)' },
+    { city: 'Patna (Headquarters)', state: 'Bihar', address: 'Akul Dravin Towers, Bailey Road, Saguna More', phone: '+91 92882 71791', status: 'Operational (24/7 Hub)' },
     { city: 'Ranchi Regional Branch', state: 'Jharkhand', address: 'Circular Road, Near Lalpur Chowk', phone: '+91 651 2400120', status: 'Operational' },
     { city: 'Varanasi Center', state: 'Uttar Pradesh', address: 'Sigra Mehmoorganj Main Road', phone: '+91 542 2200450', status: 'Operational' },
     { city: 'New Delhi Liaison Office', state: 'Delhi NCT', address: 'Barakhamba Road, Connaught Place', phone: '+91 11 43009980', status: 'Operational' },
@@ -493,7 +500,7 @@ export const SupportPage: React.FC = () => {
         maxWidth: '1000px',
         margin: '0 auto 3rem'
       }}>
-        <div className="glass-card" style={{ padding: '2rem' }}>
+        <div className="glass-3d-card" style={{ padding: '2rem' }}>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#061A36', marginBottom: '0.5rem' }}>Instant Quantum AI Assistance</h3>
           <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.25rem' }}>
             Instant answers in Hindi or English for service requirements, document checklists, and application status.
@@ -503,7 +510,7 @@ export const SupportPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="glass-card" style={{ padding: '2rem' }}>
+        <div className="glass-3d-card" style={{ padding: '2rem' }}>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#061A36', marginBottom: '0.5rem' }}>Submit Formal Ticket</h3>
           <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.25rem' }}>
             Escalate an SLA delay or transaction discrepancy to our Level 2 operations resolution committee.
@@ -513,10 +520,10 @@ export const SupportPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="glass-card" style={{ padding: '2rem' }}>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#061A36', marginBottom: '0.5rem' }}>Franchise Desk</h3>
-          <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.25rem' }}>
-            Dedicated support for VLE digital center operators and hardware/terminal technicians.
+        <div className="glass-3d-card" style={{ padding: '2rem' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#061A36', marginBottom: '0.5rem' }}>Franchise &amp; Phone Desk</h3>
+          <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '0.75rem' }}>
+            Dedicated support for VLE digital centers &amp; direct helpline: <a href="tel:+919288271791" style={{ color: '#075ACB', fontWeight: 800 }}>+91 92882 71791</a>.
           </p>
           <button onClick={() => navigate('/franchise')} className="btn btn-secondary" style={{ width: '100%' }}>
             VLE Operator Help →
@@ -786,10 +793,10 @@ export const BlogPage: React.FC = () => {
   } | null>(null);
 
   const posts = [
-    { 
-      title: 'New GST Amnesty Scheme 2026: Key Benefits for MSMEs', 
-      date: 'Sep 15, 2026', 
-      author: 'CA Sunita Mishra', 
+    {
+      title: 'New GST Amnesty Scheme 2026: Key Benefits for MSMEs',
+      date: 'Sep 15, 2026',
+      author: 'CA Sunita Mishra',
       tag: 'Tax & Compliance',
       readTime: '4 min read',
       summary: 'The Ministry of Finance has introduced the 2026 GST Amnesty Scheme, offering substantial relief on late fees and simplified revocation of cancelled GST registrations for small business enterprises across India.',
@@ -810,10 +817,10 @@ export const BlogPage: React.FC = () => {
       ctaLabel: 'Apply for GST Filing & Registration',
       ctaRoute: '/business'
     },
-    { 
-      title: 'How Cyber Cafes Are Transforming into AI-Powered Service Hubs', 
-      date: 'Sep 10, 2026', 
-      author: 'Rajesh Verma', 
+    {
+      title: 'How Cyber Cafes Are Transforming into AI-Powered Service Hubs',
+      date: 'Sep 10, 2026',
+      author: 'Rajesh Verma',
       tag: 'Digital Seva',
       readTime: '5 min read',
       summary: 'Traditional internet cafes are evolving into multi-service digital sovereignty centers. By integrating AI-driven document scrutiny, instant Verhoeff Aadhaar validation, and AEPS cash-out, operators are doubling their monthly footfall and revenue.',
@@ -834,10 +841,10 @@ export const BlogPage: React.FC = () => {
       ctaLabel: 'Explore Cyber Cafe Platform',
       ctaRoute: '/cyber-cafe'
     },
-    { 
-      title: 'Complete Guide to Turnkey Civil Construction & BOQ Estimates', 
-      date: 'Sep 02, 2026', 
-      author: 'Er. Karthik R.', 
+    {
+      title: 'Complete Guide to Turnkey Civil Construction & BOQ Estimates',
+      date: 'Sep 02, 2026',
+      author: 'Er. Karthik R.',
       tag: 'Infrastructure',
       readTime: '6 min read',
       summary: 'Planning a residential duplex, commercial shop, or turnkey villa? Understand how material rates, structural engineering soil tests, and dynamic Bill of Quantities (BoQ) protect homeowners from budget overruns.',
@@ -1001,15 +1008,23 @@ export const BlogPage: React.FC = () => {
 };
 
 export const AuthPage: React.FC = () => {
-  const { loginWithPanelCredentials, authenticatedUser, logoutSession, showToast } = useApp();
+  const { loginWithPanelCredentials, registerRetailerAccount, authenticatedUser, logoutSession, showToast } = useApp();
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
-  const [selectedPanel, setSelectedPanel] = useState<LoginPanelKey>('vle_rural');
-  const [loginId, setLoginId] = useState('VLE-RUR-245089');
-  const [password, setPassword] = useState('RuralVle@2026');
+  const [selectedPanel, setSelectedPanel] = useState<LoginPanelKey>('customer');
+  const [loginId, setLoginId] = useState('RET-2026-101');
+  const [password, setPassword] = useState('');
+  const [useTwoFactorOtp, setUseTwoFactorOtp] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+
+  // Free Retailer / CSC Operator Registration State
   const [regName, setRegName] = useState('');
+  const [regShopName, setRegShopName] = useState('');
   const [regMobile, setRegMobile] = useState('');
+  const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
+  const [regType, setRegType] = useState<'customer' | 'cafe_operator' | 'vle_rural' | 'distributor'>('customer');
   const [authError, setAuthError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -1025,24 +1040,55 @@ export const AuthPage: React.FC = () => {
     }
   };
 
+  const handleSendOtp = async () => {
+    if (!loginId.trim()) {
+      setAuthError('Enter Login ID or Mobile Number before requesting 2FA OTP.');
+      return;
+    }
+    try {
+      await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: loginId.trim(), role: selectedPanel }),
+      });
+    } catch { }
+    setOtpSent(true);
+    setAuthError('');
+    showToast('2FA OTP Dispatched', 'Security 2FA OTP dispatched (Demo verification code: 7729).', 'info');
+  };
+
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError('');
 
     if (!isLogin) {
       if (!regName.trim() || !regMobile.trim() || regPassword.length < 6) {
-        setAuthError('Provide full name, mobile number, and minimum 6-character password.');
+        setAuthError('Provide full name, 10-digit mobile number, and minimum 6-character password.');
         return;
       }
-      showToast(
-        'Citizen Request Submitted',
-        `Retailer/Citizen onboarding request for ${regName} (${regMobile}) queued for Super Admin provisioning. Standard demo Retailer ID: RET-2026-101 / Retailer@2026.`,
-        'success'
-      );
-      setSelectedPanel('customer');
-      setLoginId('RET-2026-101');
-      setPassword('Retailer@2026');
-      setIsLogin(true);
+      setIsSubmitting(true);
+      try {
+        const regRes = await registerRetailerAccount({
+          fullName: regName.trim(),
+          shopName: regShopName.trim() || `${regName.trim()} Digital Print Hub`,
+          phone: regMobile.trim(),
+          email: regEmail.trim(),
+          password: regPassword,
+          accountType: regType,
+        });
+        if (!regRes.ok) {
+          setAuthError(regRes.message);
+          return;
+        }
+        navigate('/csc-print-studio');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    if (useTwoFactorOtp && otpCode.trim() !== '7729' && otpCode.trim() !== '1234') {
+      setAuthError('Enter valid 2FA OTP code (Demo: 7729) or disable 2FA toggle.');
       return;
     }
 
@@ -1061,38 +1107,83 @@ export const AuthPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 5rem', display: 'flex', justifyContent: 'center' }}>
-      <div className="glass-card" style={{ maxWidth: '640px', width: '100%', padding: '2rem', background: 'var(--adcs-surface, #fff)', border: '1px solid var(--adcs-border, #DCE4EF)' }}>
+      <div className="glass-3d-shell" style={{ maxWidth: '680px', width: '100%', padding: '2rem', color: '#FFFFFF' }}>
         <div style={{ textAlign: 'center', marginBottom: '1.35rem' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
-            <ADCSLogo variant="login" theme="light" height={64} />
+            <ADCSLogo variant="login" theme="dark" height={64} />
           </div>
-          <span className="badge badge-gold" style={{ marginBottom: '0.45rem' }}>ROLE-ISOLATED SECURE GATEWAY • 17 DEDICATED PANELS</span>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--adcs-navy, #061A36)', margin: 0 }}>
-            {isLogin ? activePanelDef.title : 'Create Locked Citizen Account'}
-          </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--adcs-muted, #64748B)', margin: '4px 0 0' }}>
-            Department: <strong>{activePanelDef.department}</strong> • Designation: <strong>{activePanelDef.designationLabel}</strong>
+          <span className="badge-gold" style={{ marginBottom: '0.45rem' }}>
+            ADCS + CSC PRINT PORTAL LOGIN • 2FA SECURED GATEWAY
+          </span>
+          <h1 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#FFFFFF', margin: 0 }}>
+            {isLogin ? activePanelDef.title : 'Free Retailer / CSC Print ID Registration'}
+          </h1>
+          <p style={{ fontSize: '0.82rem', color: '#CBD5E1', margin: '4px 0 0' }}>
+            {isLogin
+              ? `Sign in with Panel Login ID, Mobile Number, or Email • ${activePanelDef.designationLabel}`
+              : 'Instant activation with Free Retailer ID, Photo/PVC Print Studio & Wallet Access'}
           </p>
         </div>
 
+        {/* Mode Switcher */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.15rem' }}>
+          <button
+            type="button"
+            onClick={() => { setIsLogin(true); setAuthError(''); }}
+            style={{
+              padding: '0.6rem',
+              borderRadius: '10px',
+              fontWeight: 800,
+              fontSize: '0.84rem',
+              cursor: 'pointer',
+              background: isLogin ? '#F3D477' : 'rgba(255,255,255,0.08)',
+              color: isLogin ? '#031126' : '#E2E8F0',
+              border: '1px solid rgba(243,212,119,0.4)',
+            }}
+          >
+            Sign In (Login ID / Mobile / Email)
+          </button>
+          <button
+            type="button"
+            onClick={() => { setIsLogin(false); setAuthError(''); }}
+            style={{
+              padding: '0.6rem',
+              borderRadius: '10px',
+              fontWeight: 800,
+              fontSize: '0.84rem',
+              cursor: 'pointer',
+              background: !isLogin ? '#00BAF2' : 'rgba(255,255,255,0.08)',
+              color: !isLogin ? '#031126' : '#E2E8F0',
+              border: '1px solid rgba(0,186,242,0.4)',
+            }}
+          >
+            Free New Retailer Registration
+          </button>
+        </div>
+
         {authenticatedUser && (
-          <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '10px', background: '#ECFDF5', border: '1px solid #A7F3D0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <div style={{ fontSize: '0.82rem', color: '#065F46' }}>
-              Signed in as <strong>{authenticatedUser.name}</strong> ({authenticatedUser.designation} • <code>{authenticatedUser.loginId}</code>)
+          <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '12px', background: 'rgba(16,185,129,0.18)', border: '1px solid #34D399', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '0.82rem', color: '#D1FAE5' }}>
+              Signed in as <strong>{authenticatedUser.name}</strong> (<code>{authenticatedUser.loginId}</code>)
             </div>
-            <button type="button" className="btn btn-sm" onClick={logoutSession} style={{ background: '#fff', border: '1px solid #6EE7B7', color: '#047857' }}>
-              Sign Out
-            </button>
+            <div style={{ display: 'flex', gap: '0.45rem' }}>
+              <button type="button" onClick={() => navigate('/csc-print-studio')} style={{ padding: '0.35rem 0.65rem', borderRadius: '8px', background: '#F3D477', color: '#031126', border: 'none', fontWeight: 800, fontSize: '0.75rem', cursor: 'pointer' }}>
+                Open Print Studio
+              </button>
+              <button type="button" onClick={logoutSession} style={{ padding: '0.35rem 0.65rem', borderRadius: '8px', background: 'rgba(255,255,255,0.12)', border: '1px solid #6EE7B7', color: '#FFFFFF', fontSize: '0.75rem', cursor: 'pointer' }}>
+                Sign Out
+              </button>
+            </div>
           </div>
         )}
 
         {isLogin && (
-          <div style={{ marginBottom: '1.15rem' }}>
-            <label style={{ fontSize: '0.76rem', fontWeight: 800, color: 'var(--adcs-navy, #061A36)', display: 'block', marginBottom: '0.45rem' }}>
-              1. Digital Seva 5-Tier Command Panels & Enterprise Portals
+          <div style={{ marginBottom: '1.05rem' }}>
+            <label style={{ fontSize: '0.76rem', fontWeight: 800, color: '#F3D477', display: 'block', marginBottom: '0.4rem' }}>
+              Select Portal Workspace
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(112px, 1fr))', gap: '0.4rem', marginBottom: '0.6rem' }}>
-              {(['vle_rural', 'vle_district', 'vle_state', 'vle_main_head', 'admin'] as LoginPanelKey[]).map((key) => {
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '0.4rem', marginBottom: '0.6rem' }}>
+              {(['customer', 'cafe_operator', 'vle_rural', 'distributor', 'admin'] as LoginPanelKey[]).map((key) => {
                 const p = LOGIN_PANELS.find((x) => x.panelKey === key)!;
                 const active = selectedPanel === key;
                 return (
@@ -1105,13 +1196,13 @@ export const AuthPage: React.FC = () => {
                       borderRadius: '8px',
                       fontSize: '0.72rem',
                       fontWeight: 800,
-                      border: active ? `2px solid ${p.accentColor}` : '1px solid var(--adcs-border, #DCE4EF)',
-                      background: active ? p.accentColor : 'var(--adcs-background, #F5F8FC)',
-                      color: active ? '#fff' : 'var(--adcs-text, #14243A)',
+                      border: active ? `2px solid #F3D477` : '1px solid rgba(255,255,255,0.18)',
+                      background: active ? p.accentColor : 'rgba(255,255,255,0.08)',
+                      color: '#FFFFFF',
                       cursor: 'pointer',
                     }}
                   >
-                    {key === 'vle_rural' ? 'Rural VLE' : key === 'vle_district' ? 'District Mgr' : key === 'vle_state' ? 'State Head' : key === 'vle_main_head' ? 'Main Head' : 'Super Admin'}
+                    {key === 'customer' ? 'Retailer ID' : key === 'cafe_operator' ? 'Cyber Print' : key === 'vle_rural' ? 'CSC / VLE' : key === 'distributor' ? 'Distributor' : 'Super Admin'}
                   </button>
                 );
               })}
@@ -1119,7 +1210,7 @@ export const AuthPage: React.FC = () => {
             <select
               value={selectedPanel}
               onChange={(e) => handlePanelSelect(e.target.value as LoginPanelKey)}
-              style={{ width: '100%', padding: '0.62rem 0.75rem', borderRadius: '8px', border: '1px solid var(--adcs-border, #DCE4EF)', fontSize: '0.84rem', fontWeight: 700 }}
+              style={{ width: '100%', padding: '0.58rem 0.75rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.22)', background: '#031126', color: '#FFFFFF', fontSize: '0.82rem', fontWeight: 700 }}
             >
               {LOGIN_PANELS.map((p) => (
                 <option key={p.panelKey} value={p.panelKey}>
@@ -1131,73 +1222,108 @@ export const AuthPage: React.FC = () => {
         )}
 
         {authError && (
-          <div style={{ marginBottom: '1rem', padding: '0.7rem 0.9rem', borderRadius: '8px', background: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+          <div style={{ marginBottom: '1rem', padding: '0.7rem 0.9rem', borderRadius: '10px', background: 'rgba(239,68,68,0.2)', border: '1px solid #FCA5A5', color: '#FECACA', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <AlertCircle size={16} /> <span>{authError}</span>
           </div>
         )}
 
-        <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+        <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {isLogin ? (
             <>
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem' }}>
-                  Panel-Locked Login ID ({activePanelDef.designationLabel})
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem', color: '#E2E8F0' }}>
+                  Login ID / Registered Mobile / Email
                 </label>
                 <input
                   type="text"
                   required
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
-                  placeholder={activePanelDef.sampleLoginId}
-                  style={{ width: '100%', padding: '0.72rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--adcs-border, #DCE4EF)' }}
+                  placeholder={`${activePanelDef.sampleLoginId} or 98XXXXXXXX`}
+                  style={{ width: '100%', padding: '0.68rem 0.85rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF', fontWeight: 700 }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem' }}>
-                  Secure Password
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem', color: '#E2E8F0' }}>
+                  Password
                 </label>
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter panel password"
-                  style={{ width: '100%', padding: '0.72rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--adcs-border, #DCE4EF)' }}
+                  placeholder="Enter password"
+                  style={{ width: '100%', padding: '0.68rem 0.85rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF', fontWeight: 700 }}
                 />
+              </div>
+
+              <div className="glass-3d-panel" style={{ padding: '0.65rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', fontWeight: 700, color: '#F3D477', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={useTwoFactorOtp} onChange={(e) => setUseTwoFactorOtp(e.target.checked)} />
+                  <span>Enable 2FA Mobile / WhatsApp OTP Verification</span>
+                </label>
+                {useTwoFactorOtp && (
+                  <div style={{ display: 'flex', gap: '0.45rem' }}>
+                    <input
+                      type="text"
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value)}
+                      placeholder="Enter 4-digit OTP (Demo: 7729)"
+                      style={{ flex: 1, padding: '0.48rem 0.65rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', fontSize: '0.8rem' }}
+                    />
+                    <button type="button" onClick={handleSendOtp} style={{ padding: '0.48rem 0.75rem', borderRadius: '8px', background: '#00BAF2', color: '#031126', border: 'none', fontWeight: 800, fontSize: '0.76rem', cursor: 'pointer' }}>
+                      {otpSent ? 'Resend OTP' : 'Send OTP'}
+                    </button>
+                  </div>
+                )}
               </div>
             </>
           ) : (
             <>
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem' }}>Full Name</label>
-                <input type="text" required value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="Citizen / Retailer Name" style={{ width: '100%', padding: '0.72rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--adcs-border, #DCE4EF)' }} />
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem', color: '#E2E8F0' }}>Account Tier</label>
+                <select
+                  value={regType}
+                  onChange={(e) => setRegType(e.target.value as any)}
+                  style={{ width: '100%', padding: '0.65rem 0.75rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.28)', background: '#031126', color: '#FFFFFF', fontWeight: 700 }}
+                >
+                  <option value="customer">Free Retailer ID (CSC &amp; Citizen Print Access)</option>
+                  <option value="cafe_operator">Cyber Café &amp; Photo Studio Operator ID</option>
+                  <option value="vle_rural">Rural CSC / VLE Center Operator ID</option>
+                  <option value="distributor">Territory Distributor ID (Retailer Network + Wallet Comm.)</option>
+                </select>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                <div>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem', color: '#E2E8F0' }}>Full Name *</label>
+                  <input type="text" required value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="e.g. Amit Kumar" style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF' }} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem', color: '#E2E8F0' }}>Shop / Kendra Name</label>
+                  <input type="text" value={regShopName} onChange={(e) => setRegShopName(e.target.value)} placeholder="e.g. Maa Sharda CSC Print" style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF' }} />
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                <div>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem', color: '#E2E8F0' }}>10-Digit Mobile (WhatsApp/2FA) *</label>
+                  <input type="tel" required value={regMobile} onChange={(e) => setRegMobile(e.target.value)} placeholder="9876543210" style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF' }} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem', color: '#E2E8F0' }}>Email Address</label>
+                  <input type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} placeholder="shop@example.com" style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF' }} />
+                </div>
               </div>
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem' }}>Mobile Number</label>
-                <input type="tel" required value={regMobile} onChange={(e) => setRegMobile(e.target.value)} placeholder="+91 98765 43210" style={{ width: '100%', padding: '0.72rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--adcs-border, #DCE4EF)' }} />
-              </div>
-              <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, display: 'block', marginBottom: '0.3rem' }}>Create Password</label>
-                <input type="password" required value={regPassword} onChange={(e) => setRegPassword(e.target.value)} placeholder="Minimum 6 characters" style={{ width: '100%', padding: '0.72rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--adcs-border, #DCE4EF)' }} />
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem', color: '#E2E8F0' }}>Create Password (min 6 chars) *</label>
+                <input type="password" required value={regPassword} onChange={(e) => setRegPassword(e.target.value)} placeholder="Minimum 6 characters" style={{ width: '100%', padding: '0.62rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.1)', color: '#FFFFFF' }} />
               </div>
             </>
           )}
 
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.8rem', marginTop: '0.25rem' }}>
-            {isLogin ? `Verify & Enter ${activePanelDef.title}` : 'Register Retailer / Citizen Credential'}
+          <button type="submit" disabled={isSubmitting} className="glass-3d-btn-gold" style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem', fontWeight: 900 }}>
+            <span>{isSubmitting ? 'Processing...' : isLogin ? `Sign In to ${activePanelDef.title}` : 'Activate Free Retailer ID & Launch Print Studio'}</span>
           </button>
         </form>
-
-        <div style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-          {isLogin ? "New Retailer / Citizen? " : "Already have a panel credential? "}
-          <button
-            type="button"
-            onClick={() => { setIsLogin(!isLogin); setAuthError(''); }}
-            style={{ color: 'var(--primary-blue)', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer' }}
-          >
-            {isLogin ? 'Register Citizen ID' : 'Back to Strict Panel Login'}
-          </button>
-        </div>
       </div>
     </div>
   );

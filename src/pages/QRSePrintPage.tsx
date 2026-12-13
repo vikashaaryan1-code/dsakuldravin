@@ -29,6 +29,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../store/AppContext';
 import { ScannableQRImage } from '../components/common/ScannableQRImage';
+import { SafeUpiPayBox } from '../components/common/SafeUpiPayBox';
 import { printBrandedADCSDocument } from '../utils/documentBranding';
 import {
   calculateQRPrintQuote,
@@ -39,6 +40,7 @@ import {
   formatFileBytes,
   inspectUploadedPrintFile,
   printCounterQRStandee,
+  triggerFranchiseAgentDownload,
 } from '../utils/qrPrintEngine';
 import { QRPrintFileItem, QRPrintJob } from '../types';
 
@@ -73,6 +75,7 @@ export const QRSePrintPage: React.FC = () => {
 
   const isHi = language === 'hi';
   const urlMode = searchParams.get('mode');
+  const urlShop = searchParams.get('shop');
   const initialMode: HubTab = urlMode === 'operator' ? 'operator' : urlMode === 'services' ? 'services_plans' : 'customer';
   const [activeTab, setActiveTab] = useState<HubTab>(initialMode);
 
@@ -81,6 +84,12 @@ export const QRSePrintPage: React.FC = () => {
     else if (urlMode === 'services') setActiveTab('services_plans');
     else if (urlMode === 'customer') setActiveTab('customer');
   }, [urlMode]);
+
+  useEffect(() => {
+    if (urlShop && urlShop.trim().toUpperCase() !== qrShopConfig.shopCode) {
+      updateQrShopConfig({ shopCode: urlShop.trim().toUpperCase() });
+    }
+  }, [urlShop]);
 
   // Customer Scan-Pay-Print State
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -110,9 +119,11 @@ export const QRSePrintPage: React.FC = () => {
   const [isSubmittingJob, setIsSubmittingJob] = useState(false);
   const [activeCompletedJobId, setActiveCompletedJobId] = useState<string | null>(null);
   const [shredCountdown, setShredCountdown] = useState<number | null>(null);
-  const [bridgeStatus, setBridgeStatus] = useState<{ connected: boolean; hpPrinter?: string; epsonPrinter?: string }>({
+  const [bridgeStatus, setBridgeStatus] = useState<{ connected: boolean; shopCode?: string; hpPrinter?: string; epsonPrinter?: string }>({
     connected: false,
   });
+
+  const autoSpooledJobIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     let active = true;
@@ -128,6 +139,27 @@ export const QRSePrintPage: React.FC = () => {
       clearInterval(timer);
     };
   }, []);
+
+  // Operator Kiosk Auto-Spooler: automatically prints paid mobile/customer jobs to HP (B&W) or Epson (Color)
+  useEffect(() => {
+    if (activeTab !== 'operator' || !canAccessOperatorTab || !qrShopConfig.autoPrintEnabled) return;
+    const pendingAuto = qrPrintJobs.filter(
+      (j) => j.status === 'AUTO_PRINTING' && j.paymentStatus === 'PAID' && !autoSpooledJobIdsRef.current.has(j.id)
+    );
+    for (const job of pendingAuto) {
+      autoSpooledJobIdsRef.current.add(job.id);
+      dispatchToLocalOrBrowserPrinter(job, qrShopConfig).then((res) => {
+        showToast(
+          isHi ? 'मोबाइल QR जॉब ऑटो-प्रिंट!' : 'Incoming Paid QR Job Auto-Printed!',
+          `${job.tokenCode} → ${res.printerUsed}`,
+          'success'
+        );
+        setTimeout(() => {
+          updateQrPrintJobStatus(job.id, { status: 'PRINTED' });
+        }, 1500);
+      });
+    }
+  }, [activeTab, canAccessOperatorTab, qrPrintJobs, qrShopConfig]);
 
   // Operator Filter & Plan State
   const [queueFilter, setQueueFilter] = useState<'all' | 'active' | 'approval' | 'completed'>('all');
@@ -373,6 +405,7 @@ export const QRSePrintPage: React.FC = () => {
       setIsSubmittingJob(false);
 
       if (jobStatus === 'AUTO_PRINTING') {
+        autoSpooledJobIdsRef.current.add(createdJob.id);
         confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
         speakSoundbox(quote.totalAmount, createdJob.tokenCode);
 
@@ -1264,7 +1297,7 @@ export const QRSePrintPage: React.FC = () => {
                 </div>
 
                 {/* Payment Method Selector */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.45rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '0.45rem', marginBottom: '1rem' }}>
                   {[
                     { id: 'upi' as PayMethod, label: 'UPI / QR Scan', icon: <QrCode size={14} /> },
                     { id: 'wallet' as PayMethod, label: `Wallet (₹${walletBalance})`, icon: <Wallet size={14} /> },
@@ -1298,87 +1331,14 @@ export const QRSePrintPage: React.FC = () => {
                   })}
                 </div>
 
-                {/* UPI Dynamic QR & Standee Block */}
+                {/* UPI Safe Standee, Mobile/VPA & Optional Dynamic Merchant QR Block */}
                 {paymentMethod === 'upi' && (
-                  <div className="glass-3d-panel" style={{ padding: '1rem', textAlign: 'center', marginBottom: '1rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
-                      <button
-                        type="button"
-                        onClick={() => setQrStyleMode('dynamic_upi')}
-                        style={{
-                          padding: '0.32rem 0.7rem',
-                          borderRadius: '999px',
-                          fontSize: '0.72rem',
-                          fontWeight: 800,
-                          background: qrStyleMode === 'dynamic_upi' ? '#00BAF2' : 'rgba(255,255,255,0.12)',
-                          color: qrStyleMode === 'dynamic_upi' ? '#031126' : '#E2E8F0',
-                        }}
-                      >
-                        Dynamic ₹{quote.totalAmount} QR
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setQrStyleMode('paytm_standee')}
-                        style={{
-                          padding: '0.32rem 0.7rem',
-                          borderRadius: '999px',
-                          fontSize: '0.72rem',
-                          fontWeight: 800,
-                          background: qrStyleMode === 'paytm_standee' ? '#00BAF2' : 'rgba(255,255,255,0.12)',
-                          color: qrStyleMode === 'paytm_standee' ? '#031126' : '#E2E8F0',
-                        }}
-                      >
-                        Paytm Counter Standee
-                      </button>
-                    </div>
-
-                    {qrStyleMode === 'dynamic_upi' ? (
-                      <ScannableQRImage
-                        value={dynamicUpiUri}
-                        size={175}
-                        label={`Pay ₹${quote.totalAmount} to ${qrShopConfig.upiMerchantName}`}
-                        caption={`VPA: ${qrShopConfig.upiVpa} • Amount ₹${quote.totalAmount} locked`}
-                      />
-                    ) : (
-                      <div style={{ display: 'inline-block', background: '#FFFFFF', padding: '0.5rem', borderRadius: '14px', border: '2px solid #00BAF2' }}>
-                        <img
-                          src="/paytm-qr-vikash.jpg"
-                          alt="Paytm UPI Standee"
-                          style={{ maxHeight: '190px', width: 'auto', borderRadius: '10px', display: 'block' }}
-                        />
-                      </div>
-                    )}
-
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
-                      <a
-                        href={dynamicUpiUri}
-                        className="glass-3d-btn-primary"
-                        style={{ minHeight: '36px', padding: '0.42rem 0.9rem', fontSize: '0.76rem', textDecoration: 'none' }}
-                      >
-                        <Smartphone size={14} />
-                        <span>{isHi ? `UPI ऐप से ₹${quote.totalAmount} दें` : `Pay ₹${quote.totalAmount} in UPI App`}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyText(qrShopConfig.upiVpa, 'vpa', 'UPI VPA')}
-                        style={{
-                          minHeight: '36px',
-                          padding: '0.42rem 0.85rem',
-                          borderRadius: '12px',
-                          background: 'rgba(255,255,255,0.14)',
-                          border: '1px solid rgba(255,255,255,0.3)',
-                          color: '#FFFFFF',
-                          fontSize: '0.75rem',
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                        }}
-                      >
-                        {copiedKey === 'vpa' ? <Check size={13} color="#34D399" /> : <Copy size={13} />}
-                        <span>{qrShopConfig.upiVpa}</span>
-                      </button>
-                    </div>
+                  <div style={{ marginBottom: '1rem' }}>
+                    <SafeUpiPayBox
+                      amount={quote.totalAmount}
+                      note={`QRPrint ${qrShopConfig.shopCode}`}
+                      darkSurface
+                    />
 
                     <div style={{ marginTop: '0.85rem', textAlign: 'left' }}>
                       <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#CBD5E1', display: 'block', marginBottom: '0.25rem' }}>
@@ -1718,8 +1678,17 @@ export const QRSePrintPage: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Shop VPA & Quick Rates */}
+                {/* Shop VPA, Franchise Code & Quick Rates */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.65rem' }}>
+                  <div>
+                    <label className="form-label" style={{ fontSize: '0.75rem' }}>Franchise / Shop Code</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      value={qrShopConfig.shopCode}
+                      onChange={(e) => updateQrShopConfig({ shopCode: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })}
+                    />
+                  </div>
                   <div>
                     <label className="form-label" style={{ fontSize: '0.75rem' }}>Shop UPI VPA</label>
                     <input
@@ -1749,15 +1718,64 @@ export const QRSePrintPage: React.FC = () => {
                       onChange={(e) => updateQrShopConfig({ rates: { ...qrShopConfig.rates, colorSingle: Math.max(1, Number(e.target.value) || 1) } })}
                     />
                   </div>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.75rem' }}>4x6 Photo (₹)</label>
-                    <input
-                      type="number"
-                      min={1}
-                      className="form-input"
-                      value={qrShopConfig.rates.photo4x6}
-                      onChange={(e) => updateQrShopConfig({ rates: { ...qrShopConfig.rates, photo4x6: Math.max(1, Number(e.target.value) || 1) } })}
-                    />
+                </div>
+
+                {/* All-India Franchise 1-Click Auto-Print Software Download */}
+                <div style={{
+                  padding: '0.95rem',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, rgba(6, 26, 54, 0.96) 0%, rgba(7, 90, 203, 0.9) 100%)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(243, 212, 119, 0.45)',
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.45rem' }}>
+                    <span className="badge-gold" style={{ fontSize: '0.68rem' }}>
+                      ALL-INDIA FRANCHISE PC AUTO-PRINT SOFTWARE
+                    </span>
+                    <span className={bridgeStatus.connected ? 'badge-green' : 'badge-pill'} style={{ fontSize: '0.68rem' }}>
+                      {bridgeStatus.connected ? `ONLINE • ${bridgeStatus.shopCode || qrShopConfig.shopCode}` : 'Not Installed / Offline'}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#E2E8F0', lineHeight: 1.5, marginBottom: '0.7rem' }}>
+                    {isHi
+                      ? `फ़्रैंचाइज़ी (${qrShopConfig.shopCode}) के Windows PC पर बस एक बार यह ऐप डाउनलोड करके चलाएँ — Epson, HP, Canon या कोई भी Windows प्रिंटर अपने-आप जुड़कर बिना क्लिक ऑटो-प्रिंट करेगा।`
+                      : `Any Franchise across India can download & double-click this lightweight installer on their shop Windows PC — auto-connects HP, Epson, Canon, Brother or Default Windows printer for zero-click cloud auto-printing.`}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerFranchiseAgentDownload(qrShopConfig, shopOrigin, 'windows');
+                        showToast(
+                          isHi ? 'Windows इंस्टॉलर डाउनलोड शुरू' : 'Downloading Windows Auto-Print Installer',
+                          `ADCS-AutoPrint-Installer-${qrShopConfig.shopCode}.cmd`,
+                          'success'
+                        );
+                      }}
+                      className="glass-3d-btn-gold"
+                      style={{ fontSize: '0.78rem', padding: '0.55rem 0.95rem' }}
+                    >
+                      <Download size={15} />
+                      <span>{isHi ? 'Windows Auto-Print डाउनलोड (.cmd)' : 'Download Windows Installer (.cmd)'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerFranchiseAgentDownload(qrShopConfig, shopOrigin, 'script')}
+                      className="glass-3d-btn-primary"
+                      style={{ fontSize: '0.76rem', padding: '0.5rem 0.85rem' }}
+                    >
+                      <Download size={14} />
+                      <span>Agent (.mjs)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerFranchiseAgentDownload(qrShopConfig, shopOrigin, 'mac')}
+                      className="glass-3d-btn-primary"
+                      style={{ fontSize: '0.76rem', padding: '0.5rem 0.85rem' }}
+                    >
+                      <Download size={14} />
+                      <span>Mac / Linux (.sh)</span>
+                    </button>
                   </div>
                 </div>
 

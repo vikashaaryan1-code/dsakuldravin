@@ -175,18 +175,18 @@ export const OfficialReceiptPage: React.FC = () => {
 
   if (!application) {
     return (
-      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', background: '#F8FAFC' }}>
-        <div style={{ textAlign: 'center', background: '#FFFFFF', padding: '2.5rem', borderRadius: '20px', border: '1px solid #E2E8F0', maxWidth: '480px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
+      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', background: 'var(--adcs-background)' }}>
+        <div className="glass-3d-card" style={{ textAlign: 'center', padding: '2.5rem', maxWidth: '480px' }}>
           <FileText size={48} color="#94A3B8" style={{ margin: '0 auto 1rem' }} />
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.5rem' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--adcs-text)', marginBottom: '0.5rem' }}>
             {language === 'hi' ? 'कोई रसीद नहीं मिली' : 'No Receipt Found'}
           </h2>
-          <p style={{ fontSize: '0.84rem', color: '#64748B', marginBottom: '1.5rem' }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--adcs-muted)', marginBottom: '1.5rem' }}>
             {language === 'hi' 
               ? 'कृपया सही ट्रैकिंग आईडी दर्ज करें या सरकारी सेवाओं से नया आवेदन करें।' 
               : 'Please enter a valid Application ID or initiate a service request from the Government portal.'}
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/government" className="btn-primary" style={{ fontSize: '0.85rem' }}>
               <span>{language === 'hi' ? 'सरकारी सेवाएँ देखें' : 'View Citizen Services'}</span>
             </Link>
@@ -206,7 +206,7 @@ export const OfficialReceiptPage: React.FC = () => {
   const netTotal = application.feePaid || 0;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F1F5F9', padding: '2.5rem 1rem 5rem' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--adcs-background)', padding: '2.5rem 1rem 5rem' }}>
       <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
         
         {/* Navigation & Success Alert Bar */}
@@ -231,7 +231,7 @@ export const OfficialReceiptPage: React.FC = () => {
             <span>{language === 'hi' ? 'नागरिक सेवाएँ' : 'All Citizen Services'}</span>
           </button>
 
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             <button
               onClick={handlePrintReceipt}
               style={{
@@ -277,19 +277,22 @@ export const OfficialReceiptPage: React.FC = () => {
         </div>
 
         {/* Top Permanent Storage Confirmation Banner */}
-        <div style={{
-          background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-          borderRadius: '16px',
-          padding: '1.25rem 1.5rem',
-          color: '#FFFFFF',
-          marginBottom: '1.75rem',
-          boxShadow: '0 8px 24px rgba(5, 150, 105, 0.2)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '1rem'
-        }}>
+        <div
+          className="glass-3d-shell"
+          style={{
+            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+            borderRadius: '18px',
+            padding: '1.25rem 1.5rem',
+            color: '#FFFFFF',
+            marginBottom: '1.75rem',
+            border: '1.5px solid rgba(167, 243, 208, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '1rem'
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.2)', borderRadius: '50%', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <CheckCircle2 size={26} color="#FFFFFF" />
@@ -332,15 +335,18 @@ export const OfficialReceiptPage: React.FC = () => {
         {/* ------------------------------------------------------------------ */}
         {/* OFFICIAL A4 TAX INVOICE & STATUTORY RECEIPT CERTIFICATE CONTAINER */}
         {/* ------------------------------------------------------------------ */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          border: '2px solid #061A36',
-          boxShadow: '0 12px 40px rgba(6, 26, 54, 0.08)',
-          padding: '2.5rem',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
+        <div
+          className="glass-3d-card adcs-print-sheet"
+          style={{
+            background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 100%)',
+            color: '#061A36',
+            borderRadius: '20px',
+            border: '2px solid #061A36',
+            padding: 'clamp(1.25rem, 3vw, 2.5rem)',
+            position: 'relative',
+            overflow: 'hidden'
+          }}
+        >
           {/* Official Watermark */}
           <div style={{
             position: 'absolute',
@@ -505,70 +511,72 @@ export const OfficialReceiptPage: React.FC = () => {
               Itemized Financial Breakdown & Statutory Remittance:
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
-              <thead>
-                <tr style={{ background: '#061A36', color: '#FFFFFF' }}>
-                  <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', borderRadius: '6px 0 0 0' }}>Description</th>
-                  <th style={{ padding: '0.65rem 0.85rem', textAlign: 'center' }}>SAC / HSN</th>
-                  <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right', borderRadius: '0 6px 0 0' }}>Amount (INR)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '0.75rem 0.85rem', color: '#0F172A', fontWeight: 600 }}>
-                    ADCS Assisted Preparation & Quantum AI Scrutiny Facilitation Fee
-                  </td>
-                  <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>998311</td>
-                  <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 700 }}>
-                    ₹{facilitationFee.toLocaleString('en-IN')}
-                  </td>
-                </tr>
-
-                {statutoryFee > 0 && (
-                  <tr style={{ borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
-                    <td style={{ padding: '0.75rem 0.85rem', color: '#0369A1', fontWeight: 600 }}>
-                      Statutory Government Portal / Department Fee (100% Treasury Remittance)
+            <div className="adcs-table-wrap">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <thead>
+                  <tr style={{ background: '#061A36', color: '#FFFFFF' }}>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', borderRadius: '6px 0 0 0' }}>Description</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'center' }}>SAC / HSN</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right', borderRadius: '0 6px 0 0' }}>Amount (INR)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
+                    <td style={{ padding: '0.75rem 0.85rem', color: '#0F172A', fontWeight: 600 }}>
+                      ADCS Assisted Preparation & Quantum AI Scrutiny Facilitation Fee
                     </td>
-                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>GOVT</td>
-                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 700, color: '#0369A1' }}>
-                      ₹{statutoryFee.toLocaleString('en-IN')}
+                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>998311</td>
+                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 700 }}>
+                      ₹{facilitationFee.toLocaleString('en-IN')}
                     </td>
                   </tr>
-                )}
 
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '0.75rem 0.85rem', color: '#475569' }}>
-                    Goods & Services Tax (GST 18% - CGST 9% + SGST 9%)
-                  </td>
-                  <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>18%</td>
-                  <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 600 }}>
-                    ₹{gstVal.toLocaleString('en-IN')}
-                  </td>
-                </tr>
+                  {statutoryFee > 0 && (
+                    <tr style={{ borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
+                      <td style={{ padding: '0.75rem 0.85rem', color: '#0369A1', fontWeight: 600 }}>
+                        Statutory Government Portal / Department Fee (100% Treasury Remittance)
+                      </td>
+                      <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>GOVT</td>
+                      <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 700, color: '#0369A1' }}>
+                        ₹{statutoryFee.toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  )}
 
-                {discountVal > 0 && (
-                  <tr style={{ borderBottom: '1px solid #A7F3D0', background: '#ECFDF5' }}>
-                    <td style={{ padding: '0.75rem 0.85rem', color: '#065F46', fontWeight: 800 }}>
-                      🎁 Customer Special Discount Applied (कस्टमर विशेष छूट)
+                  <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
+                    <td style={{ padding: '0.75rem 0.85rem', color: '#475569' }}>
+                      Goods & Services Tax (GST 18% - CGST 9% + SGST 9%)
                     </td>
-                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#065F46', fontWeight: 700 }}>DISC</td>
-                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 900, color: '#059669' }}>
-                      -₹{discountVal.toLocaleString('en-IN')}
+                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#64748B' }}>18%</td>
+                    <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 600 }}>
+                      ₹{gstVal.toLocaleString('en-IN')}
                     </td>
                   </tr>
-                )}
 
-                <tr style={{ background: '#F1F5F9' }}>
-                  <td style={{ padding: '0.85rem', fontWeight: 900, color: '#061A36', fontSize: '0.96rem' }}>
-                    TOTAL SETTLED AMOUNT (नेट भुगतान राशि):
-                  </td>
-                  <td style={{ padding: '0.85rem', textAlign: 'center', fontWeight: 700, color: '#059669' }}>PAID</td>
-                  <td style={{ padding: '0.85rem', textAlign: 'right', fontWeight: 900, color: '#075ACB', fontSize: '1.25rem' }}>
-                    ₹{netTotal.toLocaleString('en-IN')}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                  {discountVal > 0 && (
+                    <tr style={{ borderBottom: '1px solid #A7F3D0', background: '#ECFDF5' }}>
+                      <td style={{ padding: '0.75rem 0.85rem', color: '#065F46', fontWeight: 800 }}>
+                        🎁 Customer Special Discount Applied (कस्टमर विशेष छूट)
+                      </td>
+                      <td style={{ padding: '0.75rem 0.85rem', textAlign: 'center', color: '#065F46', fontWeight: 700 }}>DISC</td>
+                      <td style={{ padding: '0.75rem 0.85rem', textAlign: 'right', fontWeight: 900, color: '#059669' }}>
+                        -₹{discountVal.toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  )}
+
+                  <tr style={{ background: '#F1F5F9' }}>
+                    <td style={{ padding: '0.85rem', fontWeight: 900, color: '#061A36', fontSize: '0.96rem' }}>
+                      TOTAL SETTLED AMOUNT (नेट भुगतान राशि):
+                    </td>
+                    <td style={{ padding: '0.85rem', textAlign: 'center', fontWeight: 700, color: '#059669' }}>PAID</td>
+                    <td style={{ padding: '0.85rem', textAlign: 'right', fontWeight: 900, color: '#075ACB', fontSize: '1.25rem' }}>
+                      ₹{netTotal.toLocaleString('en-IN')}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Verified Payment Settlement Proof Details */}
@@ -625,7 +633,9 @@ export const OfficialReceiptPage: React.FC = () => {
                     fontSize: '0.75rem',
                     display: 'flex',
                     justifyContent: 'space-between',
-                    alignItems: 'center'
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.4rem'
                   }}>
                     <span style={{ fontWeight: 600, color: '#061A36' }}>✓ {d.name} ({d.fileName} • {d.size})</span>
                     <span style={{ fontFamily: 'monospace', color: '#059669', fontSize: '0.72rem' }}>

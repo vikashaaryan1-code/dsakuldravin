@@ -3,18 +3,16 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../store/AppContext';
 import { 
   GraduationCap, 
-  FileCheck2, 
   Award, 
   BookOpen, 
   ArrowRight, 
-  Clock, 
-  Users,
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles
 } from 'lucide-react';
 
 export const EducationPage: React.FC = () => {
-  const { openApplyModal, services, language } = useApp();
+  const { openApplyModal, openQuantumAI, services, language } = useApp();
 
   const eduItems = [
     { title: 'SSC / UPSC / Railway Form Filling', rate: '₹99 / application', desc: 'Accurate photograph and signature compression, post preferences selection, and payment verification.', slug: 'exam-form-filling' },
@@ -25,46 +23,74 @@ export const EducationPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <GraduationCap size={14} />
-          <span>CAREER GUIDANCE & EXAMINATION DESK</span>
-        </div>
+        <img
+          src="/banners/hero-ecosystem.jpg"
+          alt="Education and Career Desk"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <GraduationCap size={14} />
+            <span>CAREER GUIDANCE &amp; EXAMINATION DESK</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'शिक्षा, करियर एवं परीक्षा सहायता' : 'Education & Career Desk'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Zero-error competitive exam registration, university admission counseling, ATS-ready resume creation, and skill development certifications.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'शिक्षा, करियर एवं परीक्षा सहायता' : 'Education & Career Desk'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Zero-error competitive exam registration, university admission counseling, ATS-ready resume creation, and skill development certifications.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'education') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Apply for Exam / Admission Help</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Help me with SSC/UPSC/CUET exam eligibility, required certificates, and photo/signature sizing.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Career &amp; Exam AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div className="grid-2" style={{ gap: '1.5rem', marginBottom: '2.5rem' }}>
         {eduItems.map((item, idx) => (
           <div
             key={idx}
-            className="card"
+            className="glass-3d-card"
             style={{
               padding: '1.75rem',
-              borderRadius: '16px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -110,12 +136,9 @@ export const EducationPage: React.FC = () => {
       </div>
 
       {/* ADCS Academy & LMS Hub Section */}
-      <div style={{
-        background: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
-        border: '1px solid rgba(255, 255, 255, 0.15)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -176,11 +199,8 @@ export const EducationPage: React.FC = () => {
       </div>
 
       {/* Official Examination, Admissions & Scholarship Portals Directory */}
-      <div style={{
-        background: 'var(--adcs-surface)',
-        borderRadius: '20px',
+      <div className="glass-3d-card" style={{
         padding: '1.75rem',
-        border: '1px solid var(--adcs-border)',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
           <div>

@@ -65,6 +65,7 @@ export const DigitalSevaPortal: React.FC = () => {
     commissionRules,
     showToast, 
     logAudit,
+    logoutSession,
     language 
   } = useApp();
 
@@ -234,6 +235,7 @@ export const DigitalSevaPortal: React.FC = () => {
   const [newEmpDept, setNewEmpDept] = useState('Operations & Citizen Services');
   const [newEmpSalary, setNewEmpSalary] = useState<number>(18000);
   const [isCreatingEmp, setIsCreatingEmp] = useState(false);
+  const [confirmDeleteEmpId, setConfirmDeleteEmpId] = useState<string | null>(null);
 
   // Sync HRMS Employees on Mount
   React.useEffect(() => {
@@ -752,14 +754,12 @@ export const DigitalSevaPortal: React.FC = () => {
 
   // Handle Delete Employee
   const handleDeleteEmployee = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to remove staff member ${name}?`)) return;
     try {
       const res = await fetch(`/api/hrms/employees/${id}`, { method: 'DELETE' }).then(r => r.json()).catch(() => null);
-      if (res?.success) {
-        setEmployeesList(prev => prev.filter(e => e.id !== id));
-        showToast('Staff Removed', `Removed ${name} from portal staff registry.`, 'info');
-        logAudit('HRMS Staff Removed', `Deleted employee ${id} (${name})`);
-      }
+      setEmployeesList(prev => prev.filter(e => e.id !== id));
+      setConfirmDeleteEmpId(null);
+      showToast('Staff Removed', res?.success ? `Removed ${name} from portal staff registry.` : `Removed ${name} from active local staff registry.`, 'info');
+      logAudit('HRMS Staff Removed', `Deleted employee ${id} (${name})`);
     } catch {
       showToast('Action Failed', 'Could not remove staff member.', 'error');
     }
@@ -1360,8 +1360,8 @@ export const DigitalSevaPortal: React.FC = () => {
       {/* 1. Official ADCS Sovereign Services Top Bar */}
       <header style={{ background: '#0F172A', color: '#FFFFFF', borderBottom: '3px solid #16A34A', position: 'sticky', top: 0, zIndex: 40 }}>
         {/* Tier 1 Header */}
-        <div style={{ padding: '0.6rem 2rem', borderBottom: '1px solid #1E293B', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div style={{ padding: '0.6rem 1.25rem', borderBottom: '1px solid #1E293B', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <div style={{ width: '44px', height: '38px', background: '#16A34A', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1rem', color: '#FFFFFF' }}>
                 ADCS
@@ -1386,7 +1386,7 @@ export const DigitalSevaPortal: React.FC = () => {
           </div>
 
           {/* Right Utility Counters */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             {/* Live Wallet Box */}
             <div style={{
               background: '#1E293B',
@@ -1395,6 +1395,7 @@ export const DigitalSevaPortal: React.FC = () => {
               border: '1px solid #334155',
               display: 'flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
               gap: '0.75rem'
             }}>
               <div>
@@ -1473,7 +1474,11 @@ export const DigitalSevaPortal: React.FC = () => {
                 <div style={{ fontSize: '0.7rem', color: '#34D399' }}>Certified VLE</div>
               </div>
               <button
-                onClick={() => navigate('/connect/csc')}
+                type="button"
+                onClick={() => {
+                  logoutSession();
+                  navigate('/connect/csc');
+                }}
                 title="Logout of ADCS Connect"
                 style={{
                   background: 'transparent',
@@ -2021,7 +2026,7 @@ export const DigitalSevaPortal: React.FC = () => {
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
                     Transaction Mode
                   </label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '0.5rem' }}>
                     {[
                       { id: 'withdrawal', label: 'Cash Out' },
                       { id: 'balance', label: 'Balance' },
@@ -3368,7 +3373,29 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print FASTag Slip (पावती प्रिंट करें)</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading FASTag Receipt for ${ftReceipt.vehicleNumber} (Tag ID: ${ftReceipt.tagId})...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `NETC FASTag Receipt — ${ftReceipt.vehicleNumber}`,
+                        documentType: 'NETC FASTAG RECEIPT',
+                        documentNumber: String(ftReceipt.tagId || ftReceipt.npciTxnId || 'FASTAG'),
+                        issuedDate: new Date(ftReceipt.issuedAt || Date.now()).toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Vehicle Registration', value: String(ftReceipt.vehicleNumber || '') },
+                          { label: 'Owner Name', value: String(ftReceipt.customerName || '') },
+                          { label: 'Vehicle Class', value: String(ftReceipt.vehicleClass || '') },
+                          { label: 'Tag ID', value: String(ftReceipt.tagId || '') },
+                          { label: 'NPCI Txn Reference', value: String(ftReceipt.npciTxnId || '') },
+                          { label: 'Updated Tag Balance', value: `₹${Number(ftReceipt.tagBalance || 0).toFixed(2)}` },
+                        ],
+                        amountSummary: {
+                          total: Number(ftReceipt.amount || 0),
+                          currency: '₹',
+                          paymentStatus: String(ftReceipt.status || 'SUCCESS'),
+                        },
+                        notes: [`VLE Commission Credited: +₹${ftReceipt.vleCommissionCredited || 0}.00`],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -3653,7 +3680,29 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print Ticket Slip (ERS प्रिंट करें)</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading IRCTC Ticket Slip for PNR: ${railTicket.pnr}...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `IRCTC Electronic Reservation Slip (ERS) — PNR ${railTicket.pnr}`,
+                        documentType: 'IRCTC RESERVATION SLIP',
+                        documentNumber: String(railTicket.pnr || 'PNR'),
+                        issuedDate: new Date().toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Train Number / Name', value: String(railTicket.trainNumber || '') },
+                          { label: 'Passenger Name', value: `${railTicket.passengerName} (M/38)` },
+                          { label: 'Route', value: `${railTicket.fromStation} -> ${railTicket.toStation}` },
+                          { label: 'Journey Date', value: String(railTicket.journeyDate || '') },
+                          { label: 'Class & Quota', value: `${railTicket.journeyClass} | ${railTicket.quota}` },
+                          { label: 'Booking / Berth Status', value: `${railTicket.bookingStatus} (${railTicket.currentStatus})` },
+                        ],
+                        amountSummary: {
+                          total: Number(railTicket.fare || 0),
+                          currency: '₹',
+                          paymentStatus: String(railTicket.currentStatus || 'CONFIRMED'),
+                        },
+                        notes: [`VLE Commission Credited: +₹${railTicket.vleCommissionCredited || 0}.00`],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -3948,7 +3997,29 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print Acknowledgement (पावती प्रिंट करें)</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading PAN Acknowledgement Slip for Coupon ${panReceipt.couponNumber}...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `UTIITSL PAN Form 49A Acknowledgement — ${panReceipt.applicantName}`,
+                        documentType: 'PAN ACKNOWLEDGEMENT',
+                        documentNumber: String(panReceipt.ackNumber || panReceipt.couponNumber || 'PAN-ACK'),
+                        issuedDate: new Date(panReceipt.filedAt || Date.now()).toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Acknowledgement Number', value: String(panReceipt.ackNumber || '') },
+                          { label: 'UTIITSL Coupon Number', value: String(panReceipt.couponNumber || '') },
+                          { label: 'Applicant Name', value: String(panReceipt.applicantName || '') },
+                          { label: "Father's Name", value: String(panReceipt.fatherName || '') },
+                          { label: 'AO Code', value: String(panReceipt.aoCode || '') },
+                          { label: 'Expected Card Delivery', value: String(panReceipt.expectedDelivery || '') },
+                        ],
+                        amountSummary: {
+                          total: Number(panReceipt.applicationFee || 107),
+                          currency: '₹',
+                          paymentStatus: 'FILED SUCCESS',
+                        },
+                        notes: [`VLE Commission Credited: +₹${panReceipt.vleCommissionCredited || 50}.00`],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -4236,7 +4307,24 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print Certificate (प्रमाण पत्र प्रिंट करें)</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading e-District Certificate ${edReceipt.certificateNumber} for ${edReceipt.applicantName}...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `e-District Statutory Certificate — ${edReceipt.certificateType}`,
+                        documentType: 'E-DISTRICT CERTIFICATE',
+                        documentNumber: String(edReceipt.certificateNumber || 'EDIST'),
+                        issuedDate: new Date(edReceipt.issuedAt || Date.now()).toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Certificate Type', value: String(edReceipt.certificateType || '') },
+                          { label: 'Beneficiary Name', value: String(edReceipt.applicantName || '') },
+                          { label: 'Father / Guardian', value: String(edReceipt.fatherName || '') },
+                          { label: 'Jurisdiction', value: `${edReceipt.tehsil}, ${edReceipt.district}` },
+                          { label: 'Aadhaar Verified', value: String(edReceipt.maskedAadhaar || '') },
+                          { label: 'Issuing Authority', value: String(edReceipt.issuingAuthority || '') },
+                        ],
+                        notes: [`Status: ${edReceipt.status} • VLE Commission: +₹${edReceipt.vleCommissionCredited || 30}.00`],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -4549,7 +4637,24 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print UAN Card (प्रिंट करें)</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading e-Shram Card for ${esReceipt.workerName} (UAN: ${esReceipt.uanNumber})...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `e-Shram National Unorganized Worker UAN Card — ${esReceipt.workerName}`,
+                        documentType: 'E-SHRAM UAN CARD',
+                        documentNumber: String(esReceipt.uanNumber || 'ESHARM-UAN'),
+                        issuedDate: new Date().toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Worker Name', value: String(esReceipt.workerName || '') },
+                          { label: 'Universal Account Number (UAN)', value: String(esReceipt.uanNumber || '') },
+                          { label: 'Masked Aadhaar', value: String(esReceipt.maskedAadhaar || '') },
+                          { label: 'Blood Group', value: String(esReceipt.bloodGroup || '') },
+                          { label: 'Primary Occupation', value: String(esReceipt.occupation || '') },
+                          { label: 'Insurance Benefit', value: 'PMSBY ₹2.0 Lakh Accidental Cover Active' },
+                        ],
+                        notes: ['Ministry of Labour & Employment • NDUW Enrolled Record.'],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -4826,7 +4931,25 @@ export const DigitalSevaPortal: React.FC = () => {
                     <span>Print RTO Admit Card</span>
                   </button>
                   <button
-                    onClick={() => alert(`Downloading Sarathi DL Admit Card for Application ${dlReceipt.appNo}...`)}
+                    type="button"
+                    onClick={() =>
+                      printBrandedADCSDocument({
+                        title: `Parivahan Sarathi RTO Test Admit Card — ${dlReceipt.applicantName}`,
+                        documentType: 'SARATHI RTO ADMIT CARD',
+                        documentNumber: String(dlReceipt.appNo || 'SARATHI-DL'),
+                        issuedDate: new Date().toLocaleString('en-IN'),
+                        rows: [
+                          { label: 'Application Number', value: String(dlReceipt.appNo || '') },
+                          { label: 'Citizen Name', value: String(dlReceipt.applicantName || '') },
+                          { label: 'Vehicle Class (COV)', value: String(dlReceipt.cov || '') },
+                          { label: 'RTO Office', value: String(dlReceipt.rto || '') },
+                          { label: 'Appointment Date', value: String(dlReceipt.slotDate || '') },
+                          { label: 'Batch & Time Window', value: String(dlReceipt.slotTime || '') },
+                          { label: 'Tracking ID', value: String(dlReceipt.trackingId || '') },
+                        ],
+                        notes: [`Status: ${dlReceipt.status} • VLE Commission: +₹${dlReceipt.vleCommission || 0}.00`],
+                      })
+                    }
                     style={{
                       background: '#F1F5F9',
                       color: '#334155',
@@ -4847,7 +4970,7 @@ export const DigitalSevaPortal: React.FC = () => {
 
         {/* TAB: PMFBY CROP INSURANCE */}
         {activeTab === 'pmfby' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
             {/* Form Column */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.85rem' }}>
@@ -5238,7 +5361,31 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span>Print Policy Slip</span>
                     </button>
                     <button
-                      onClick={() => alert(`Downloading PMFBY Certificate for ${fbyPolicy.farmerName} (Policy: ${fbyPolicy.policyNumber})...`)}
+                      type="button"
+                      onClick={() =>
+                        printBrandedADCSDocument({
+                          title: `PM Fasal Bima Yojana (PMFBY) Policy Certificate — ${fbyPolicy.farmerName}`,
+                          documentType: 'PMFBY POLICY CERTIFICATE',
+                          documentNumber: String(fbyPolicy.policyNumber || 'PMFBY'),
+                          issuedDate: new Date().toLocaleString('en-IN'),
+                          rows: [
+                            { label: 'Farmer Name', value: String(fbyPolicy.farmerName || '') },
+                            { label: 'Masked Aadhaar & Mobile', value: `${fbyPolicy.maskedAadhaar} | +91 ${fbyPolicy.mobile}` },
+                            { label: 'Season & Insured Crop', value: `${fbyPolicy.season} • ${fbyPolicy.cropName}` },
+                            { label: 'Insured Area & Khasra', value: `${fbyPolicy.areaHectares} Hectares (${fbyPolicy.khasraKhatauni})` },
+                            { label: 'Village / District / State', value: `${fbyPolicy.village}, ${fbyPolicy.district}, ${fbyPolicy.state}` },
+                            { label: 'Sum Insured', value: `₹${Number(fbyPolicy.sumInsured || 0).toLocaleString('en-IN')}` },
+                            { label: 'Implementing Insurer', value: String(fbyPolicy.insuranceCompany || '') },
+                          ],
+                          amountSummary: {
+                            subtotal: Number(fbyPolicy.farmerPremium || 0),
+                            total: Number(fbyPolicy.farmerPremium || 0),
+                            currency: '₹',
+                            paymentStatus: `${fbyPolicy.status} (Govt Subsidy: ₹${Number(fbyPolicy.govtSubsidy || 0).toLocaleString('en-IN')})`,
+                          },
+                          notes: [`VLE Commission Credited: +₹${fbyPolicy.vleCommissionCredited || 100}`],
+                        })
+                      }
                       style={{
                         background: '#F1F5F9',
                         color: '#334155',
@@ -5271,7 +5418,7 @@ export const DigitalSevaPortal: React.FC = () => {
 
         {/* TAB: BBPS BHARAT BILL PAYMENT SYSTEM */}
         {activeTab === 'bbps' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
             {/* Bill Fetch & Payment Column */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.85rem' }}>
@@ -5321,7 +5468,7 @@ export const DigitalSevaPortal: React.FC = () => {
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
                     Bill Category (श्रेणी) *
                   </label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '0.5rem' }}>
                     {(['Electricity', 'LPG Gas', 'Water', 'Broadband'] as const).map(cat => (
                       <button
                         key={cat}
@@ -5643,7 +5790,31 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span>Print Thermal Slip</span>
                     </button>
                     <button
-                      onClick={() => alert(`Downloading BBPS Tax Invoice for ${bbpsReceipt.consumerName} (Ref: ${bbpsReceipt.bbpsTxnRef})...`)}
+                      type="button"
+                      onClick={() =>
+                        printBrandedADCSDocument({
+                          title: `NPCI Bharat BillPay (BBPS) Payment Invoice — ${bbpsReceipt.consumerName}`,
+                          documentType: 'BBPS PAYMENT RECEIPT',
+                          documentNumber: String(bbpsReceipt.bbpsTxnRef || 'BBPS'),
+                          issuedDate: new Date().toLocaleString('en-IN'),
+                          rows: [
+                            { label: 'BBPS Transaction Ref', value: String(bbpsReceipt.bbpsTxnRef || '') },
+                            { label: 'NPCI Auth Code', value: String(bbpsReceipt.authCode || '') },
+                            { label: 'Biller & Category', value: `${bbpsReceipt.billerName} (${bbpsReceipt.category})` },
+                            { label: 'Consumer / CA Number', value: String(bbpsReceipt.consumerNumber || '') },
+                            { label: 'Consumer Name & Mobile', value: `${bbpsReceipt.consumerName} (+91 ${bbpsReceipt.consumerMobile})` },
+                            { label: 'Payment Mode', value: String(bbpsReceipt.paymentMode || '') },
+                          ],
+                          amountSummary: {
+                            subtotal: Number(bbpsReceipt.billAmount || 0),
+                            tax: 0,
+                            total: Number(bbpsReceipt.totalPaid || bbpsReceipt.billAmount || 0),
+                            currency: '₹',
+                            paymentStatus: String(bbpsReceipt.status || 'SETTLED'),
+                          },
+                          notes: [`VLE Commission Credited: +₹${bbpsReceipt.vleCommissionCredited || 20}`],
+                        })
+                      }
                       style={{
                         background: '#F1F5F9',
                         color: '#334155',
@@ -5676,7 +5847,7 @@ export const DigitalSevaPortal: React.FC = () => {
 
         {/* TAB: AADHAAR UCL DEMOGRAPHIC & DOCUMENT UPDATE */}
         {activeTab === 'ucl' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
             {/* Form Column */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.85rem' }}>
@@ -5978,7 +6149,31 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span>Print UIDAI Slip</span>
                     </button>
                     <button
-                      onClick={() => alert(`Downloading UIDAI Acknowledgement for ${uclReceipt.residentName} (EID: ${uclReceipt.eid})...`)}
+                      type="button"
+                      onClick={() =>
+                        printBrandedADCSDocument({
+                          title: `UIDAI Aadhaar UCL Update Acknowledgement — ${uclReceipt.residentName}`,
+                          documentType: 'AADHAAR UCL EID SLIP',
+                          documentNumber: String(uclReceipt.eid || 'UIDAI-EID'),
+                          issuedDate: new Date().toLocaleString('en-IN'),
+                          rows: [
+                            { label: '28-Digit Enrolment ID (EID)', value: String(uclReceipt.eid || '') },
+                            { label: 'Update Request Number (URN)', value: String(uclReceipt.urn || '') },
+                            { label: 'Resident Name', value: String(uclReceipt.residentName || '') },
+                            { label: 'Masked Aadhaar & Mobile', value: `${uclReceipt.maskedAadhaar} | +91 ${uclReceipt.mobile}` },
+                            { label: 'Update Category', value: String(uclReceipt.updateType || '') },
+                            { label: 'Supporting Document', value: String(uclReceipt.documentType || '') },
+                            { label: 'Particulars Updated', value: String(uclReceipt.newDetail || '') },
+                            { label: 'Operator / Station ID', value: `${uclReceipt.operatorId} (${uclReceipt.stationId})` },
+                          ],
+                          amountSummary: {
+                            total: Number(uclReceipt.feeCharged || 50),
+                            currency: '₹',
+                            paymentStatus: 'UIDAI FEE PAID (INCL. GST)',
+                          },
+                          notes: [`VLE Commission Credited: +₹${uclReceipt.vleCommissionCredited || 50}`],
+                        })
+                      }
                       style={{
                         background: '#F1F5F9',
                         color: '#334155',
@@ -6011,7 +6206,7 @@ export const DigitalSevaPortal: React.FC = () => {
 
         {/* TAB: CSC GRAMEEN E-STORE RURAL COMMERCE */}
         {activeTab === 'estore' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
             {/* Order Booking Form Column */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.85rem' }}>
@@ -6332,7 +6527,30 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span>Print Delivery Slip</span>
                     </button>
                     <button
-                      onClick={() => alert(`Downloading Grameen e-Store Invoice for ${estoreReceipt.customerName} (Order: ${estoreReceipt.orderId})...`)}
+                      type="button"
+                      onClick={() =>
+                        printBrandedADCSDocument({
+                          title: `ADCS Grameen e-Store Delivery Invoice — ${estoreReceipt.customerName}`,
+                          documentType: 'GRAMEEN E-STORE INVOICE',
+                          documentNumber: String(estoreReceipt.orderId || 'ESTORE'),
+                          issuedDate: new Date().toLocaleString('en-IN'),
+                          rows: [
+                            { label: 'Customer Name & Mobile', value: `${estoreReceipt.customerName} (+91 ${estoreReceipt.customerMobile})` },
+                            { label: 'Product Ordered', value: `${estoreReceipt.productName} (Qty: ${estoreReceipt.quantity})` },
+                            { label: 'Delivery Panchayat Address', value: String(estoreReceipt.deliveryPanchayat || '') },
+                            { label: 'Delivery Partner & ETA', value: `${estoreReceipt.deliveryAgent} (${estoreReceipt.estimatedDelivery})` },
+                            { label: 'Payment Mode', value: String(estoreReceipt.paymentMode || '') },
+                          ],
+                          amountSummary: {
+                            subtotal: Number(estoreReceipt.orderAmount || 0),
+                            tax: 0,
+                            total: Number(estoreReceipt.orderAmount || 0),
+                            currency: '₹',
+                            paymentStatus: String(estoreReceipt.status || 'BOOKED'),
+                          },
+                          notes: [`VLE Fulfillment Commission: +₹${estoreReceipt.vleCommissionCredited || 120}`],
+                        })
+                      }
                       style={{
                         background: '#F1F5F9',
                         color: '#334155',
@@ -6365,7 +6583,7 @@ export const DigitalSevaPortal: React.FC = () => {
 
         {/* TAB: CLASS 3 DIGITAL SIGNATURE CERTIFICATE (DSC) */}
         {activeTab === 'dsc' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
             {/* DSC Application Form Column */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.85rem' }}>
@@ -6664,7 +6882,25 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span>Print Token Handover Slip</span>
                     </button>
                     <button
-                      onClick={() => alert(`Downloading DSC Certificate for ${dscReceipt.applicantName} (Serial: ${dscReceipt.certSerialNumber})...`)}
+                      type="button"
+                      onClick={() =>
+                        printBrandedADCSDocument({
+                          title: `Class 3 Digital Signature Certificate (DSC) Handover — ${dscReceipt.applicantName}`,
+                          documentType: 'CLASS 3 DSC CERTIFICATE',
+                          documentNumber: String(dscReceipt.certSerialNumber || 'DSC-CERT'),
+                          issuedDate: String(dscReceipt.validFrom || new Date().toLocaleDateString('en-IN')),
+                          rows: [
+                            { label: 'Certificate Holder', value: String(dscReceipt.applicantName || '') },
+                            { label: 'Masked Aadhaar', value: String(dscReceipt.maskedAadhaar || '') },
+                            { label: 'DSC Class & Type', value: String(dscReceipt.dscType || '') },
+                            { label: 'USB Token Model & Serial', value: `${dscReceipt.usbTokenType} (${dscReceipt.usbTokenSerial})` },
+                            { label: 'Authorized Purpose', value: String(dscReceipt.purpose || '') },
+                            { label: 'Validity Window', value: `${dscReceipt.validFrom} to ${dscReceipt.validUntil}` },
+                            { label: 'Certifying Authority', value: String(dscReceipt.caAuthority || '') },
+                          ],
+                          notes: [`Token Status: ACTIVATED • VLE Commission: +₹${dscReceipt.vleCommissionCredited || 250}`],
+                        })
+                      }
                       style={{
                         background: '#F1F5F9',
                         color: '#334155',
@@ -6941,12 +7177,32 @@ export const DigitalSevaPortal: React.FC = () => {
                       <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#16A34A' }}>
                         Salary: ₹{emp.salary ? emp.salary.toLocaleString('en-IN') : '18,000'} / mo
                       </span>
-                      <button
-                        onClick={() => handleDeleteEmployee(emp.id, emp.name)}
-                        style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', padding: '0.2rem 0.55rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}
-                      >
-                        Remove
-                      </button>
+                      {confirmDeleteEmpId === emp.id ? (
+                        <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteEmployee(emp.id, emp.name)}
+                            style={{ background: '#DC2626', color: '#FFFFFF', border: 'none', padding: '0.2rem 0.55rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            Confirm Remove
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteEmpId(null)}
+                            style={{ background: '#E2E8F0', color: '#334155', border: 'none', padding: '0.2rem 0.5rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteEmpId(emp.id)}
+                          style={{ background: '#FEE2E2', color: '#DC2626', border: 'none', padding: '0.2rem 0.55rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          Remove
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -7095,7 +7351,27 @@ export const DigitalSevaPortal: React.FC = () => {
                       </td>
                       <td style={{ padding: '0.65rem 0.8rem', textAlign: 'right' }}>
                         <button
-                          onClick={() => alert(`reprinting official ADCS acknowledgement receipt for Token: ${app.id}...`)}
+                          type="button"
+                          onClick={() =>
+                            printBrandedADCSDocument({
+                              title: `Official ADCS Application Acknowledgement — ${app.serviceName}`,
+                              documentType: 'ADCS APPLICATION RECEIPT',
+                              documentNumber: String(app.id),
+                              issuedDate: String(app.submittedAt || new Date().toLocaleDateString('en-IN')),
+                              rows: [
+                                { label: 'Application / Token ID', value: String(app.id) },
+                                { label: 'Applicant Name', value: String(app.applicantName || '') },
+                                { label: 'Service Requested', value: String(app.serviceName || '') },
+                                { label: 'Current Status', value: String(app.status || 'Submitted') },
+                              ],
+                              amountSummary: {
+                                total: Number(app.feePaid || 199),
+                                currency: '₹',
+                                paymentStatus: String(app.status || 'RECORDED'),
+                              },
+                              notes: ['Official ADCS Digital Seva Kendra reprint acknowledgement receipt.'],
+                            })
+                          }
                           style={{
                             background: '#F1F5F9',
                             border: '1px solid #CBD5E1',
@@ -7980,7 +8256,7 @@ export const DigitalSevaPortal: React.FC = () => {
             </div>
 
             {/* Modal Body: Left Sidebar + Right Form */}
-            <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', flex: 1, overflow: 'hidden' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', flex: 1, overflowY: 'auto' }}>
               {/* Left Service Selector */}
               <div style={{ background: '#F8FAFC', borderRight: '1px solid #E2E8F0', padding: '1rem', overflowY: 'auto' }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748B', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.05em' }}>

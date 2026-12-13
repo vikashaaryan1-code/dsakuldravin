@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 export const ConsultingPage: React.FC = () => {
-  const { services, showToast, logAudit, submitApplication, recordJournalEntry, language } = useApp();
+  const { services, showToast, logAudit, submitApplication, recordJournalEntry, language, openApplyModal, openQuantumAI } = useApp();
 
   const advisors = [
     { name: 'CA Arvind Singhal, FCA', title: 'Senior Tax & Corporate Structuring Partner', exp: '18+ Years', feeNum: 1500, rate: '₹1,500 / 30 mins', slots: 'Today, 04:00 PM' },
@@ -151,57 +151,83 @@ export const ConsultingPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Users2 size={14} />
-          <span>VERIFIED CHARTERED ACCOUNTANTS & LEGAL COUNSELS</span>
-        </div>
+        <img
+          src="/banners/business-gst.jpg"
+          alt="Professional Consulting Marketplace"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Users2 size={14} />
+            <span>VERIFIED CHARTERED ACCOUNTANTS &amp; LEGAL COUNSELS</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'पेशेवर एवं कानूनी परामर्श' : 'Professional Consulting Marketplace'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Book 1-on-1 audio/video consultations with certified Chartered Accountants, Company Secretaries, Trademark Attorneys, and Startup Growth Advisors.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'पेशेवर एवं कानूनी परामर्श' : 'Professional Consulting Marketplace'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Book 1-on-1 audio/video consultations with certified Chartered Accountants, Company Secretaries, Trademark Attorneys, and Startup Growth Advisors.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'consulting') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Apply for CA / Legal Filing</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Help me draft a brief for a CA tax notice reply, trademark objection, or startup compliance review.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Legal &amp; Tax AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         {advisors.map((adv, idx) => (
           <div
             key={idx}
+            className="glass-3d-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '16px',
-              padding: '1.75rem',
-              border: '1px solid #E2E8F0',
+              padding: 'clamp(1.25rem, 2.5vw, 1.75rem)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: '1.5rem',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
             }}
           >
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36' }}>{adv.name}</h3>
                 <span className="badge badge-green">Verified Fellow</span>
               </div>
@@ -211,7 +237,7 @@ export const ConsultingPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Consultation Fee</div>
                 <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#061A36' }}>{adv.rate}</div>
@@ -283,7 +309,7 @@ export const ConsultingPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
                     <div>
                       <label className="form-label" style={{ fontSize: '0.8rem' }}>Your Name *</label>
                       <input
@@ -310,7 +336,7 @@ export const ConsultingPage: React.FC = () => {
 
                   <div>
                     <label className="form-label" style={{ fontSize: '0.8rem' }}>Consultation Mode</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem' }}>
                       <button
                         type="button"
                         onClick={() => setChosenMode('video')}
@@ -369,7 +395,7 @@ export const ConsultingPage: React.FC = () => {
                     />
                   </div>
 
-                  <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={() => setBookingAdvisor(null)}
@@ -485,12 +511,9 @@ export const ConsultingPage: React.FC = () => {
       </div>
 
       {/* Authorized Statutory Regulatory Bodies (ICAI / ICSI / BCI / Income Tax) */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

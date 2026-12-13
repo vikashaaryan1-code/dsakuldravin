@@ -91,13 +91,10 @@ export const SupportPortal: React.FC = () => {
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         
         {/* Header */}
-        <div style={{
-          background: 'linear-gradient(135deg, #061A36 0%, #151D33 50%, #B91C1C 100%)',
-          borderRadius: '24px',
-          padding: '2.5rem',
+        <div className="glass-3d-shell" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.25rem)',
           color: '#FFFFFF',
           marginBottom: '2rem',
-          boxShadow: '0 20px 40px rgba(10, 25, 47, 0.15)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -107,20 +104,20 @@ export const SupportPortal: React.FC = () => {
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.1)', padding: '0.35rem 0.8rem', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 700, color: '#FCA5A5', marginBottom: '0.75rem' }}>
               <LifeBuoy size={14} />
-              <span>SLA ESCALATION COMMAND & CITIZEN SUPPORT DESK</span>
+              <span>SLA ESCALATION COMMAND &amp; CITIZEN SUPPORT DESK</span>
             </div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
-              Customer Support & SLA Resolution Desk
+            <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
+              Customer Support &amp; SLA Resolution Desk
             </h1>
             <p style={{ color: '#E2E8F0', fontSize: '0.92rem', maxWidth: '680px', margin: 0, lineHeight: 1.5 }}>
               4-hour statutory SLA guarantee for passport, Aadhaar, company filings, and emergency technical cyber café terminal assistance.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setShowNewTicketModal(true)}
-              className="btn btn-gold"
+              className="glass-3d-btn-gold"
               style={{ fontWeight: 800, padding: '0.75rem 1.4rem' }}
             >
               + Create Incident Ticket
@@ -128,7 +125,7 @@ export const SupportPortal: React.FC = () => {
             <button
               onClick={() => setShowSopModal(true)}
               className="btn"
-              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '12px', padding: '0.7rem 1.15rem' }}
             >
               <BookOpen size={18} /> View SOPs
             </button>
@@ -142,7 +139,7 @@ export const SupportPortal: React.FC = () => {
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>ACTIVE UNRESOLVED TICKETS</span>
               <MessageSquare size={18} color="#075ACB" />
@@ -155,7 +152,7 @@ export const SupportPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>CRITICAL SLA AT-RISK</span>
               <AlertTriangle size={18} color="#DC2626" />
@@ -168,7 +165,7 @@ export const SupportPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>AVERAGE FIRST RESPONSE TIME</span>
               <Clock size={18} color="#D97706" />
@@ -181,7 +178,7 @@ export const SupportPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>CUSTOMER CSAT SCORE</span>
               <CheckCircle2 size={18} color="#059669" />
@@ -198,16 +195,12 @@ export const SupportPortal: React.FC = () => {
         {/* Two-Column Support Workplace */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: '400px 1fr',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: '1.5rem',
           alignItems: 'start'
         }}>
           {/* Left Column: Ticket List & Filter */}
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
+          <div className="glass-3d-card" style={{
             overflow: 'hidden'
           }}>
             <div style={{ padding: '1.25rem', borderBottom: '1px solid #E2E8F0' }}>
@@ -275,15 +268,11 @@ export const SupportPortal: React.FC = () => {
 
           {/* Right Column: Ticket Conversation Thread */}
           {activeTicket ? (
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
+            <div className="glass-3d-card" style={{
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
-              minHeight: '600px'
+              minHeight: '540px'
             }}>
               {/* Ticket Header */}
               <div style={{ padding: '1.5rem', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
@@ -321,7 +310,7 @@ export const SupportPortal: React.FC = () => {
                       key={idx}
                       style={{
                         alignSelf: isAgent ? 'flex-end' : 'flex-start',
-                        maxWidth: '75%',
+                        maxWidth: 'min(85%, 560px)',
                         background: isAgent ? '#075ACB' : '#FFFFFF',
                         color: isAgent ? '#FFFFFF' : '#061A36',
                         borderRadius: '16px',
@@ -342,22 +331,22 @@ export const SupportPortal: React.FC = () => {
               </div>
 
               {/* Reply Input Form */}
-              <form onSubmit={handleSendReply} style={{ padding: '1.25rem', borderTop: '1px solid #E2E8F0', background: '#FFFFFF', display: 'flex', gap: '0.75rem' }}>
+              <form onSubmit={handleSendReply} style={{ padding: '1.25rem', borderTop: '1px solid #E2E8F0', background: '#FFFFFF', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <input
                   type="text"
                   placeholder="Type an official SLA response or status clarification..."
                   className="form-input"
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
-                  style={{ flex: 1 }}
+                  style={{ flex: '1 1 200px' }}
                 />
-                <button type="submit" className="btn btn-primary" style={{ padding: '0.75rem 1.25rem', gap: '0.4rem' }}>
+                <button type="submit" className="glass-3d-btn-primary" style={{ padding: '0.65rem 1.25rem', gap: '0.4rem' }}>
                   <Send size={16} /> Send Response
                 </button>
               </form>
             </div>
           ) : (
-            <div style={{ background: '#FFFFFF', borderRadius: '20px', padding: '3rem', textAlign: 'center', color: '#64748B' }}>
+            <div className="glass-3d-card" style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>
               Select a support ticket from the queue.
             </div>
           )}
@@ -385,7 +374,7 @@ export const SupportPortal: React.FC = () => {
               </p>
 
               <form onSubmit={handleCreateTicket}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Citizen Name *</label>
                     <input
@@ -410,7 +399,7 @@ export const SupportPortal: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Service Category</label>
                     <select className="form-select" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
@@ -455,7 +444,7 @@ export const SupportPortal: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                   <button type="button" onClick={() => setShowNewTicketModal(false)} className="btn btn-outline" style={{ flex: 1 }}>
                     Cancel
                   </button>

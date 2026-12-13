@@ -170,14 +170,14 @@ export const AcademyCertificateVerificationPage: React.FC = () => {
       </div>
 
       {/* Verification Search Bar */}
-      <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', marginBottom: '2rem' }}>
-        <form onSubmit={e => { e.preventDefault(); handleVerify(searchCertId); }} style={{ display: 'flex', gap: '0.75rem' }}>
+      <div className="glass-3d-card" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
+        <form onSubmit={e => { e.preventDefault(); handleVerify(searchCertId); }} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <input
             type="text"
             value={searchCertId}
             onChange={e => setSearchCertId(e.target.value)}
             placeholder="Enter Certificate Serial (e.g. ADCS-ACAD-2026-991204)"
-            style={{ flex: 1, padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', fontWeight: 600 }}
+            style={{ flex: '1 1 220px', minWidth: 0, padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', fontWeight: 600 }}
             required
           />
           <button
@@ -265,7 +265,7 @@ export const AcademyCertificateVerificationPage: React.FC = () => {
             verificationUrl={`https://ad-digital.in/verify-certificate/${certData.certificateId}`}
           />
 
-          <div className="adcs-no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'var(--adcs-surface)', border: '1px solid var(--adcs-border)', borderRadius: '12px', padding: '1rem 1.25rem' }}>
+          <div className="adcs-no-print glass-3d-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.78rem', color: 'var(--adcs-muted)', fontFamily: 'var(--adcs-font-mono)' }}>
               SHA-256 Digest: {certData.sha256Proof.slice(0, 28)}...
             </div>

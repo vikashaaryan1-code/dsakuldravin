@@ -27,7 +27,7 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
-  const { openApplyModal, addToCart, language } = useApp();
+  const { openApplyModal, openQuantumAI, addToCart, language } = useApp();
 
   const statutoryProfile = service.category === 'government' ? resolveStatutoryProfile(service.id || service.slug) : null;
   const docsList = statutoryProfile 
@@ -54,7 +54,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
         borderAccent: '#00BAF2'
       };
     }
-    if (sId.includes('pan') || title.includes('pan')) {
+    if (/\bpan\b/i.test(sId) || /\bpan\b/i.test(title)) {
       return {
         bg: 'linear-gradient(135deg, #061A36 0%, #1E3A8A 50%, #B45309 100%)',
         accent: '#F59E0B',
@@ -84,7 +84,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
         borderAccent: '#10B981'
       };
     }
-    if (sId.includes('dl') || title.includes('driving') || title.includes('sarathi')) {
+    if (/\bdl\b/i.test(sId) || title.includes('driving') || title.includes('sarathi')) {
       return {
         bg: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 60%, #061A36 100%)',
         accent: '#93C5FD',
@@ -344,24 +344,46 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
             })()}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '0.45rem' }}>
             <button
               onClick={() => openApplyModal(service)}
               className="btn-primary"
               style={{
                 width: '100%',
-                fontSize: '0.86rem',
+                fontSize: '0.84rem',
                 borderRadius: '10px',
-                padding: '0.65rem 1rem',
+                padding: '0.62rem 0.85rem',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.45rem',
+                gap: '0.35rem',
                 boxShadow: '0 4px 14px rgba(7, 90, 203, 0.25)'
               }}
             >
-              <span>{language === 'hi' ? 'आवेदन करें (Apply)' : 'Apply Now'}</span>
-              <ArrowRight size={15} />
+              <span>{language === 'hi' ? 'आवेदन करें' : 'Apply Now'}</span>
+              <ArrowRight size={14} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openQuantumAI(language === 'hi' ? `मेरा ${service.titleHi || service.title} आवेदन पूरा कर दो` : `Help me apply for ${service.title}`)}
+              title={language === 'hi' ? 'QUANTUM AI एजेंट से भरवाएं' : 'Automate with QUANTUM AI Agent'}
+              style={{
+                padding: '0.62rem 0.72rem',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #061A36 0%, #075ACB 100%)',
+                border: '1px solid #F3D477',
+                color: '#F3D477',
+                fontSize: '0.76rem',
+                fontWeight: 800,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                cursor: 'pointer'
+              }}
+            >
+              <Sparkles size={14} />
+              <span>AI</span>
             </button>
 
             <button

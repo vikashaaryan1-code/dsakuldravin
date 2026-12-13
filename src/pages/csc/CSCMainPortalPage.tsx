@@ -43,6 +43,43 @@ export const CSCMainPortalPage: React.FC = () => {
   // Center Locator State
   const [searchDistrict, setSearchDistrict] = useState('Patna');
   const [searchPincode, setSearchPincode] = useState('800001');
+  const [appliedDistrict, setAppliedDistrict] = useState('Patna');
+  const [appliedPincode, setAppliedPincode] = useState('800001');
+
+  const KENDRA_DIRECTORY = [
+    { name: 'Akul Dravin Digital Services Kendra', id: '245089123456', vle: 'Rajesh Sharma', addr: 'Shop No. 12, Main Market, Danapur, Patna - 800001', district: 'Patna', pincode: '800001', dist: '0.4 km away', phone: '+91 92882 71791' },
+    { name: 'Shree Balaji ADCS Center', id: '245089998124', vle: 'Anand Verma', addr: 'Opposite Block Office, Bailey Road, Patna - 800014', district: 'Patna', pincode: '800014', dist: '1.8 km away', phone: '+91 98351 00221' },
+    { name: 'Patna Gramin ADCS Kendra', id: '245081124590', vle: 'Pooja Kumari', addr: 'Near State Bank, Saguna More, Patna - 801503', district: 'Patna', pincode: '801503', dist: '3.2 km away', phone: '+91 94310 88771' },
+    { name: 'Mithila ADCS Kendra Hub', id: '245082299101', vle: 'Rameshwar Jha', addr: 'Station Road, Darbhanga - 846004', district: 'Darbhanga', pincode: '846004', dist: 'Hub Center', phone: '+91 98350 11223' },
+    { name: 'Muzaffarpur Smart ADCS Hub', id: '245083399202', vle: 'Kavita Singh', addr: 'Motijheel Market, Muzaffarpur - 842001', district: 'Muzaffarpur', pincode: '842001', dist: 'Hub Center', phone: '+91 98350 44556' }
+  ];
+
+  const matchedKendras = KENDRA_DIRECTORY.filter(c => {
+    const dQuery = appliedDistrict.trim().toLowerCase();
+    const pQuery = appliedPincode.trim();
+    const dMatch = !dQuery || c.district.toLowerCase().includes(dQuery) || c.addr.toLowerCase().includes(dQuery);
+    const pMatch = !pQuery || c.pincode.includes(pQuery);
+    return dMatch && pMatch;
+  });
+
+  const handleFindCenters = () => {
+    setAppliedDistrict(searchDistrict);
+    setAppliedPincode(searchPincode);
+    const count = KENDRA_DIRECTORY.filter(c => {
+      const dQuery = searchDistrict.trim().toLowerCase();
+      const pQuery = searchPincode.trim();
+      const dMatch = !dQuery || c.district.toLowerCase().includes(dQuery) || c.addr.toLowerCase().includes(dQuery);
+      const pMatch = !pQuery || c.pincode.includes(pQuery);
+      return dMatch && pMatch;
+    }).length;
+    showToast(
+      count > 0 ? 'Centers Located' : 'No Exact Match',
+      count > 0
+        ? `Found ${count} authorized ADCS Kendra${count > 1 ? 's' : ''} matching your filter.`
+        : 'No centers matched that district & pincode combination. Clear filters to view all hubs.',
+      count > 0 ? 'success' : 'info'
+    );
+  };
 
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,8 +203,8 @@ export const CSCMainPortalPage: React.FC = () => {
       </header>
 
       {/* 3. Sub-Navigation */}
-      <nav style={{ background: '#061A36', color: '#FFFFFF', padding: '0 2rem' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '1rem' }}>
+      <nav style={{ background: '#061A36', color: '#FFFFFF', padding: '0 1rem' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '1rem', overflowX: 'auto', whiteSpace: 'nowrap', scrollbarWidth: 'none' }}>
           {[
             { id: 'overview', label: 'Ecosystem Overview' },
             { id: 'schemes', label: 'ADCS National Schemes (DigiPay, ABHA, PMFBY)' },
@@ -281,7 +318,7 @@ export const CSCMainPortalPage: React.FC = () => {
               Flagship Citizen Schemes Operational on Akul Dravin Digital Services (ADCS)
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
               {[
                 { title: 'Aadhaar UCL (Update Client Lite)', desc: 'Authorized UIDAI demographic update client for mobile linking, address change, and mandatory 10-year PoI/PoA document renewals with 28-digit EID issuance.', tag: 'UIDAI Registrar 206', comm: '₹50 per update', tabKey: 'ucl' },
                 { title: 'DigiPay (AEPS & Micro-ATM)', desc: 'Biometric Aadhaar Enabled Payment System allowing cash deposit, cash withdrawal, and mini-statements for all 54 commercial banks.', tag: 'Financial Inclusion', comm: 'Up to ₹15 per tx', tabKey: 'digipay' },
@@ -541,6 +578,8 @@ export const CSCMainPortalPage: React.FC = () => {
                 style={{ flex: 1, minWidth: '200px', padding: '0.65rem 0.8rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
               />
               <button
+                type="button"
+                onClick={handleFindCenters}
                 style={{
                   background: '#0F172A',
                   color: '#FFFFFF',
@@ -557,20 +596,26 @@ export const CSCMainPortalPage: React.FC = () => {
             </div>
 
             {/* Center Results */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
-              {[
-                { name: 'Akul Dravin Digital Services Kendra', id: '245089123456', vle: 'Rajesh Sharma', addr: 'Shop No. 12, Main Market, Danapur, Patna - 800001', district: 'Patna', pincode: '800001', dist: '0.4 km away', phone: '+91 98765 43210' },
-                { name: 'Shree Balaji ADCS Center', id: '245089998124', vle: 'Anand Verma', addr: 'Opposite Block Office, Bailey Road, Patna - 800014', district: 'Patna', pincode: '800014', dist: '1.8 km away', phone: '+91 98351 00221' },
-                { name: 'Patna Gramin ADCS Kendra', id: '245081124590', vle: 'Pooja Kumari', addr: 'Near State Bank, Saguna More, Patna - 801503', district: 'Patna', pincode: '801503', dist: '3.2 km away', phone: '+91 94310 88771' },
-                { name: 'Mithila ADCS Kendra Hub', id: '245082299101', vle: 'Rameshwar Jha', addr: 'Station Road, Darbhanga - 846004', district: 'Darbhanga', pincode: '846004', dist: 'Hub Center', phone: '+91 98350 11223' },
-                { name: 'Muzaffarpur Smart ADCS Hub', id: '245083399202', vle: 'Kavita Singh', addr: 'Motijheel Market, Muzaffarpur - 842001', district: 'Muzaffarpur', pincode: '842001', dist: 'Hub Center', phone: '+91 98350 44556' }
-              ]
-              .filter(c => {
-                const dMatch = !searchDistrict.trim() || c.district.toLowerCase().includes(searchDistrict.trim().toLowerCase()) || c.addr.toLowerCase().includes(searchDistrict.trim().toLowerCase());
-                const pMatch = !searchPincode.trim() || c.pincode.includes(searchPincode.trim());
-                return dMatch && pMatch;
-              })
-              .map((c, idx) => (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+              {matchedKendras.length === 0 ? (
+                <div style={{ gridColumn: '1 / -1', background: '#F8FAFC', padding: '1.75rem', borderRadius: '12px', border: '1px dashed #CBD5E1', textAlign: 'center' }}>
+                  <div style={{ fontWeight: 700, color: '#0F172A', marginBottom: '0.4rem' }}>No authorized ADCS Kendra found for "{appliedDistrict}" / "{appliedPincode}"</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchDistrict('');
+                      setSearchPincode('');
+                      setAppliedDistrict('');
+                      setAppliedPincode('');
+                      showToast('Showing All Kendras', 'Displaying all 5 regional ADCS Kendra hubs.', 'info');
+                    }}
+                    style={{ background: '#075ACB', color: '#FFFFFF', border: 'none', padding: '0.45rem 1rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}
+                  >
+                    Show All Authorized Kendras
+                  </button>
+                </div>
+              ) : (
+                matchedKendras.map((c, idx) => (
                 <div key={idx} style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '12px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
@@ -618,7 +663,8 @@ export const CSCMainPortalPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+              ))
+              )}
             </div>
           </div>
         )}

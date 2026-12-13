@@ -182,21 +182,18 @@ export const TechnicianPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #115E59 60%, #0D9488 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '1.5rem',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
             <span style={{ background: '#F59E0B', color: '#000000', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 800 }}>
               ADCS FIELD OPERATIONS
             </span>
@@ -204,7 +201,7 @@ export const TechnicianPortal: React.FC = () => {
               CERTIFIED TECHNICIAN
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
             {technician.name}
           </h1>
           <p style={{ color: '#99F6E4', fontSize: '0.9rem', margin: 0 }}>
@@ -213,11 +210,11 @@ export const TechnicianPortal: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#99F6E4' }}>Active Field Queue</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF' }}>{remainingJobsCount} Pending</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#99F6E4' }}>Lifetime Jobs</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FDE047' }}>{technician.jobsCompleted} Completed</div>
           </div>
@@ -260,11 +257,9 @@ export const TechnicianPortal: React.FC = () => {
       {/* Log Urgent On-Site Work Order */}
       <form
         onSubmit={handleAddFieldJob}
+        className="glass-3d-card"
         style={{
-          background: '#F8FAFC',
-          borderRadius: '18px',
           padding: '1.25rem 1.5rem',
-          border: '1px solid #CBD5E1',
           marginBottom: '2rem',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
@@ -342,7 +337,7 @@ export const TechnicianPortal: React.FC = () => {
       </form>
 
       {/* Assigned Field Jobs */}
-      <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid #E2E8F0', padding: '2rem' }}>
+      <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0F172A', margin: '0 0 1.5rem' }}>
           Assigned Installations & Dispatch Queue
         </h3>
@@ -418,7 +413,7 @@ export const TechnicianPortal: React.FC = () => {
 
               {/* Action Button */}
               {job.status !== 'COMPLETED' ? (
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <a
                     href={`https://maps.google.com/?q=${encodeURIComponent(job.address)}`}
                     target="_blank"

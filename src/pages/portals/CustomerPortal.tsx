@@ -36,7 +36,13 @@ import {
   Mail,
   MapPin,
   ExternalLink,
-  MessageSquare
+  MessageSquare,
+  Mic,
+  MicOff,
+  Video,
+  VideoOff,
+  PhoneOff,
+  Send
 } from 'lucide-react';
 
 export const CustomerPortal: React.FC = () => {
@@ -115,6 +121,46 @@ export const CustomerPortal: React.FC = () => {
   const [ticketCategory, setTicketCategory] = useState<'Application Issue' | 'Payment Query' | 'Document Clarification' | 'Appointment' | 'General'>('Application Issue');
   const [ticketMessage, setTicketMessage] = useState('');
   const [ticketReplyInput, setTicketReplyInput] = useState<Record<string, string>>({});
+
+  // Virtual Consultation Live Room Modal state
+  const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
+  const [consultAudioOn, setConsultAudioOn] = useState(true);
+  const [consultVideoOn, setConsultVideoOn] = useState(true);
+  const [consultSeconds, setConsultSeconds] = useState(0);
+  const [consultNoteInput, setConsultNoteInput] = useState('');
+  const [consultMessages, setConsultMessages] = useState<Array<{ id: string; sender: string; text: string; time: string }>>([
+    {
+      id: 'cm-1',
+      sender: 'Acharya Devendra Shastri',
+      text: 'Namaste Rahul ji! Your Janma Kundli & career dasha chart is loaded. You can enable audio/video or share your questions here.',
+      time: '05:00 PM',
+    },
+  ]);
+
+  useEffect(() => {
+    if (!isConsultModalOpen) return;
+    const timer = window.setInterval(() => {
+      setConsultSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isConsultModalOpen]);
+
+  const formatConsultDuration = (totalSeconds: number) => {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
+  const handleSendConsultMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!consultNoteInput.trim()) return;
+    const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    setConsultMessages((prev) => [
+      ...prev,
+      { id: `cm-${Date.now()}`, sender: 'Rahul Verma (You)', text: consultNoteInput.trim(), time: timeStr },
+    ]);
+    setConsultNoteInput('');
+  };
 
   useEffect(() => {
     apiClient.getPaymentHistory().then(res => {
@@ -370,12 +416,8 @@ export const CustomerPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Customer Profile Banner */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '1.75rem 2rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 1.85rem)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -520,7 +562,7 @@ export const CustomerPortal: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {/* Top Quick Stats */}
           <div className="grid-4" style={{ gap: '1.25rem' }}>
-            <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+            <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Active Applications</div>
               <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#075ACB', marginTop: '0.25rem' }}>
                 {applications.filter(a => a.status !== 'DELIVERED' && a.status !== 'CLOSED' && a.status !== 'Completed').length}
@@ -528,7 +570,7 @@ export const CustomerPortal: React.FC = () => {
               <div style={{ fontSize: '0.75rem', color: '#059669', marginTop: '0.2rem' }}>In Live Processing Queue</div>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+            <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Action Required (Corrections)</div>
               <div style={{ fontSize: '1.8rem', fontWeight: 900, color: pendingCorrectionsCount > 0 ? '#DC2626' : '#059669', marginTop: '0.25rem' }}>
                 {pendingCorrectionsCount}
@@ -538,7 +580,7 @@ export const CustomerPortal: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+            <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Documents in Private Vault</div>
               <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#061A36', marginTop: '0.25rem' }}>
                 {documents.length}
@@ -546,7 +588,7 @@ export const CustomerPortal: React.FC = () => {
               <div style={{ fontSize: '0.75rem', color: '#059669', marginTop: '0.2rem' }}>SHA-256 Checksummed</div>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+            <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Wallet Cash Balance</div>
               <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#059669', marginTop: '0.25rem' }}>
                 ₹{walletBalance.toLocaleString('en-IN')}
@@ -598,11 +640,8 @@ export const CustomerPortal: React.FC = () => {
           )}
 
           {/* Recent Applications Feed */}
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
+          <div className="glass-3d-card" style={{
             padding: '1.75rem',
-            border: '1px solid #E2E8F0',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
@@ -692,11 +731,8 @@ export const CustomerPortal: React.FC = () => {
       {activeTab === 'applications' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Filters Bar */}
-          <div style={{
-            background: '#FFFFFF',
+          <div className="glass-3d-card" style={{
             padding: '1rem 1.25rem',
-            borderRadius: '16px',
-            border: '1px solid #E2E8F0',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -741,15 +777,12 @@ export const CustomerPortal: React.FC = () => {
               return (
                 <div
                   key={app.id}
+                  className="glass-3d-card"
                   style={{
-                    background: '#FFFFFF',
-                    borderRadius: '18px',
                     padding: '1.5rem',
-                    border: '1px solid #E2E8F0',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '1rem',
-                    transition: 'border-color 0.2s',
                   }}
                 >
                   {/* Card Header */}
@@ -965,7 +998,7 @@ export const CustomerPortal: React.FC = () => {
                 borderRadius: '14px',
                 padding: '1rem',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, 1fr)',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                 gap: '0.85rem',
                 fontSize: '0.8rem'
               }}>
@@ -1003,7 +1036,7 @@ export const CustomerPortal: React.FC = () => {
                 borderRadius: '14px',
                 padding: '1rem',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                 gap: '0.75rem',
                 fontSize: '0.8rem'
               }}>
@@ -1051,6 +1084,8 @@ export const CustomerPortal: React.FC = () => {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.5rem',
                         fontSize: '0.78rem'
                       }}>
                         <div>
@@ -1115,16 +1150,18 @@ export const CustomerPortal: React.FC = () => {
             <div style={{
               background: '#F8FAFC',
               borderTop: '1px solid #E2E8F0',
-              padding: '1rem 1.75rem',
+              padding: '1rem 1.5rem',
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.75rem'
             }}>
               <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
                 Protected under DPDP Act 2025 • Zero OTP / CAPTCHA Bypass
               </div>
 
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => handleDownloadApplicationSlip(selectedAppDetail)}
                   className="btn-primary btn-sm"
@@ -1147,11 +1184,8 @@ export const CustomerPortal: React.FC = () => {
       {/* TAB 3: CORRECTION REQUESTS QUEUE */}
       {activeTab === 'corrections' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '18px',
+          <div className="glass-3d-card" style={{
             padding: '1.5rem',
-            border: '1px solid #E2E8F0',
           }}>
             <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#061A36', marginBottom: '0.25rem' }}>
               Action Required: Reviewer Correction Queue
@@ -1319,11 +1353,8 @@ export const CustomerPortal: React.FC = () => {
 
       {/* TAB 4: PRIVATE DOCUMENT VAULT */}
       {activeTab === 'vault' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
@@ -1344,7 +1375,7 @@ export const CustomerPortal: React.FC = () => {
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.25rem' }}>
             {documents.map(doc => (
               <div
                 key={doc.id}
@@ -1500,11 +1531,8 @@ export const CustomerPortal: React.FC = () => {
 
       {/* TAB 5: PAYMENTS & INVOICES */}
       {activeTab === 'invoices' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.25rem' }}>
             Official GST Tax Invoices & Payment Ledger
@@ -1567,11 +1595,8 @@ export const CustomerPortal: React.FC = () => {
 
       {/* TAB 6: UNIFIED DOWNLOAD CENTER */}
       {activeTab === 'downloads' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.25rem' }}>
             Unified Download Center (दस्तावेज़ डाउनलोड केंद्र)
@@ -1654,11 +1679,8 @@ export const CustomerPortal: React.FC = () => {
       {/* TAB 7: APPOINTMENTS SCHEDULE */}
       {activeTab === 'appointments' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
+          <div className="glass-3d-card" style={{
             padding: '1.75rem',
-            border: '1px solid #E2E8F0',
           }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.25rem' }}>
               Statutory Appointments & Kendra Consultations
@@ -1668,11 +1690,9 @@ export const CustomerPortal: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.25rem' }}>
             {/* Appointment 1 */}
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '16px',
+            <div className="glass-3d-card" style={{
               padding: '1.5rem',
               border: '1.5px solid #93C5FD',
               display: 'flex',
@@ -1728,9 +1748,7 @@ export const CustomerPortal: React.FC = () => {
             </div>
 
             {/* Appointment 2 */}
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '16px',
+            <div className="glass-3d-card" style={{
               padding: '1.5rem',
               border: '1.5px solid #FCD34D',
               display: 'flex',
@@ -1753,7 +1771,7 @@ export const CustomerPortal: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <MapPin size={14} color="#D6A12B" />
-                  <span>ADCS Kendra VIP Suite • Online Google Meet Link</span>
+                  <span>ADCS Kendra VIP Suite • Encrypted Live Room</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <Sparkles size={14} color="#D97706" />
@@ -1762,27 +1780,284 @@ export const CustomerPortal: React.FC = () => {
               </div>
 
               <button
+                type="button"
                 onClick={() => {
-                  showToast('Meet Link Opened', 'Redirecting to your secured Vedic Consultation room.', 'success');
+                  setConsultSeconds(0);
+                  setConsultAudioOn(true);
+                  setConsultVideoOn(true);
+                  setIsConsultModalOpen(true);
+                  showToast('Live Consultation Room Ready', 'Connected to ADCS Encrypted Consultation Room.', 'success');
                 }}
-                className="btn-gold btn-sm"
-                style={{ width: '100%', justifyContent: 'center' }}
+                className="glass-3d-btn-gold"
+                style={{ width: '100%', justifyContent: 'center', minHeight: '40px', padding: '0.5rem 1rem' }}
               >
-                <ExternalLink size={13} />
+                <Video size={15} />
                 <span>Join Virtual Consultation</span>
               </button>
             </div>
           </div>
+
+          {/* 3D GLASS LIVE CONSULTATION ROOM MODAL */}
+          {isConsultModalOpen && (
+            <div style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(3, 17, 38, 0.82)',
+              backdropFilter: 'blur(10px)',
+              zIndex: 9999,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1rem',
+            }}>
+              <div className="glass-3d-shell" style={{
+                width: '100%',
+                maxWidth: '900px',
+                maxHeight: '92vh',
+                overflowY: 'auto',
+                padding: 'clamp(1rem, 2.5vw, 1.75rem)',
+                color: '#FFFFFF',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.25rem',
+              }}>
+                {/* Modal Top Bar */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.14)', paddingBottom: '0.9rem' }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(16, 185, 129, 0.2)', border: '1px solid rgba(52, 211, 153, 0.5)', color: '#6EE7B7', padding: '0.2rem 0.6rem', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 800 }}>
+                        <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#34D399' }} />
+                        LIVE ENCRYPTED ROOM
+                      </span>
+                      <span style={{ fontSize: '0.76rem', color: '#94A3B8', fontFamily: 'monospace' }}>
+                        Session #ADCS-VLC-2026-884
+                      </span>
+                    </div>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+                      1-on-1 Kundli &amp; Career Guidance Session
+                    </h3>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <div style={{ background: 'rgba(255,255,255,0.1)', padding: '0.4rem 0.8rem', borderRadius: '10px', fontFamily: 'monospace', fontWeight: 800, fontSize: '0.92rem', color: '#F3D477' }}>
+                      ⏱ {formatConsultDuration(consultSeconds)}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsConsultModalOpen(false)}
+                      style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      aria-label="Close consultation modal"
+                    >
+                      <X size={18} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Responsive Room Grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', alignItems: 'stretch' }}>
+                  {/* Video & Audio Preview Stage */}
+                  <div className="glass-3d-panel" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                      {/* Consultant Feed */}
+                      <div style={{
+                        borderRadius: '16px',
+                        padding: '1.25rem',
+                        background: 'linear-gradient(135deg, rgba(7, 90, 203, 0.35), rgba(6, 26, 54, 0.85))',
+                        border: '1px solid rgba(0, 186, 242, 0.35)',
+                        minHeight: '165px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                          <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>Vedic Acharya Online</span>
+                          <span style={{ fontSize: '0.72rem', color: '#6EE7B7', fontWeight: 700 }}>HD Audio • 1080p</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginTop: '0.75rem' }}>
+                          <div style={{ width: '54px', height: '54px', borderRadius: '50%', background: 'linear-gradient(135deg, #F3D477, #D6A12B)', color: '#061A36', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '1.1rem', flexShrink: 0 }}>
+                            AS
+                          </div>
+                          <div>
+                            <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#FFFFFF' }}>Acharya Devendra Shastri</div>
+                            <div style={{ fontSize: '0.76rem', color: '#CBD5E1' }}>Senior Jyotish &amp; Career Counselor • ADCS VIP Desk</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Citizen Self Preview */}
+                      <div style={{
+                        borderRadius: '14px',
+                        padding: '0.9rem 1rem',
+                        background: 'rgba(255,255,255,0.06)',
+                        border: '1px solid rgba(255,255,255,0.16)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.75rem',
+                      }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                          <div style={{
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '10px',
+                            background: consultVideoOn ? 'linear-gradient(135deg, #00BAF2, #075ACB)' : '#1E293B',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontWeight: 800,
+                            fontSize: '0.85rem',
+                          }}>
+                            {consultVideoOn ? 'RV' : <VideoOff size={16} />}
+                          </div>
+                          <div>
+                            <div style={{ fontWeight: 700, fontSize: '0.86rem' }}>Rahul Verma (You)</div>
+                            <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>
+                              Camera: {consultVideoOn ? 'Preview Active' : 'Paused'} • Mic: {consultAudioOn ? 'Unmuted' : 'Muted'}
+                            </div>
+                          </div>
+                        </div>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: consultAudioOn ? '#6EE7B7' : '#FCA5A5' }}>
+                          {consultAudioOn ? '🎙 Audio Ready' : '🔇 Muted'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Consultation Media Controls */}
+                    <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center', paddingTop: '0.35rem' }}>
+                      <button
+                        type="button"
+                        onClick={() => setConsultAudioOn((v) => !v)}
+                        style={{
+                          flex: '1 1 110px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.4rem',
+                          padding: '0.65rem 0.9rem',
+                          borderRadius: '12px',
+                          background: consultAudioOn ? 'rgba(255,255,255,0.14)' : 'rgba(239, 68, 68, 0.28)',
+                          border: '1px solid rgba(255,255,255,0.24)',
+                          color: '#FFFFFF',
+                          fontWeight: 700,
+                          fontSize: '0.82rem',
+                        }}
+                      >
+                        {consultAudioOn ? <Mic size={16} /> : <MicOff size={16} />}
+                        <span>{consultAudioOn ? 'Mute Mic' : 'Unmute Mic'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setConsultVideoOn((v) => !v)}
+                        style={{
+                          flex: '1 1 110px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.4rem',
+                          padding: '0.65rem 0.9rem',
+                          borderRadius: '12px',
+                          background: consultVideoOn ? 'rgba(255,255,255,0.14)' : 'rgba(239, 68, 68, 0.28)',
+                          border: '1px solid rgba(255,255,255,0.24)',
+                          color: '#FFFFFF',
+                          fontWeight: 700,
+                          fontSize: '0.82rem',
+                        }}
+                      >
+                        {consultVideoOn ? <Video size={16} /> : <VideoOff size={16} />}
+                        <span>{consultVideoOn ? 'Stop Video' : 'Start Video'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsConsultModalOpen(false);
+                          showToast('Consultation Ended', `Session ended after ${formatConsultDuration(consultSeconds)}. Summary saved to notes.`, 'info');
+                        }}
+                        style={{
+                          flex: '1 1 120px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.4rem',
+                          padding: '0.65rem 0.9rem',
+                          borderRadius: '12px',
+                          background: 'linear-gradient(135deg, #EF4444, #B91C1C)',
+                          border: '1px solid rgba(255,255,255,0.28)',
+                          color: '#FFFFFF',
+                          fontWeight: 800,
+                          fontSize: '0.82rem',
+                        }}
+                      >
+                        <PhoneOff size={16} />
+                        <span>End Call</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Live Session Notes & Chat */}
+                  <div className="glass-3d-panel" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+                    <div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#F3D477', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <MessageSquare size={15} /> Consultation Chat &amp; Live Notes
+                      </div>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', maxHeight: '220px', overflowY: 'auto', paddingRight: '0.25rem' }}>
+                        {consultMessages.map((m) => (
+                          <div key={m.id} style={{
+                            background: m.sender.includes('(You)') ? 'rgba(0, 186, 242, 0.18)' : 'rgba(255,255,255,0.08)',
+                            border: '1px solid rgba(255,255,255,0.14)',
+                            borderRadius: '10px',
+                            padding: '0.6rem 0.75rem',
+                            fontSize: '0.78rem',
+                          }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#94A3B8', marginBottom: '0.2rem' }}>
+                              <strong style={{ color: '#E2E8F0' }}>{m.sender}</strong>
+                              <span>{m.time}</span>
+                            </div>
+                            <div style={{ color: '#F8FAFC', lineHeight: 1.45 }}>{m.text}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleSendConsultMessage} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <input
+                        type="text"
+                        value={consultNoteInput}
+                        onChange={(e) => setConsultNoteInput(e.target.value)}
+                        placeholder="Type a question or session note..."
+                        style={{
+                          flex: '1 1 180px',
+                          padding: '0.6rem 0.8rem',
+                          borderRadius: '10px',
+                          border: '1px solid rgba(255,255,255,0.24)',
+                          background: 'rgba(6, 26, 54, 0.75)',
+                          color: '#FFFFFF',
+                          fontSize: '0.82rem',
+                        }}
+                      />
+                      <button
+                        type="submit"
+                        className="glass-3d-btn-primary"
+                        style={{ minHeight: '38px', padding: '0.5rem 0.9rem' }}
+                      >
+                        <Send size={14} /> Send
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
       {/* TAB 8: SAVED FAMILY PROFILES */}
       {activeTab === 'family' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
@@ -1820,7 +2095,7 @@ export const CustomerPortal: React.FC = () => {
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
             {savedApplicants.map(profile => (
               <div
                 key={profile.id}
@@ -1934,7 +2209,7 @@ export const CustomerPortal: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">Relationship *</label>
                     <select
@@ -1966,7 +2241,7 @@ export const CustomerPortal: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">Phone Number *</label>
                     <input
@@ -1989,7 +2264,7 @@ export const CustomerPortal: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">Aadhaar (Masked / Last 4)</label>
                     <input
@@ -2013,7 +2288,7 @@ export const CustomerPortal: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">City</label>
                     <input
@@ -2061,11 +2336,8 @@ export const CustomerPortal: React.FC = () => {
 
       {/* TAB 9: SUPPORT & GRIEVANCE TICKETS */}
       {activeTab === 'support' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
@@ -2141,11 +2413,11 @@ export const CustomerPortal: React.FC = () => {
                 </div>
 
                 {ticket.status !== 'Resolved' && (
-                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                     <input
                       type="text"
                       className="form-input"
-                      style={{ flex: 1, padding: '0.45rem 0.75rem', fontSize: '0.8rem' }}
+                      style={{ flex: '1 1 200px', padding: '0.45rem 0.75rem', fontSize: '0.8rem' }}
                       placeholder="Type reply to support desk..."
                       value={ticketReplyInput[ticket.id] || ''}
                       onChange={(e) => setTicketReplyInput({ ...ticketReplyInput, [ticket.id]: e.target.value })}

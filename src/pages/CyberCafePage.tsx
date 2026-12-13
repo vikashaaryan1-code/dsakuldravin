@@ -36,6 +36,9 @@ export const CyberCafePage: React.FC = () => {
     recordJournalEntry,
     showToast,
     language,
+    services,
+    openApplyModal,
+    openQuantumAI,
     isAuthenticated,
     setRequestedAuthPanel,
     setIsAuthModalOpen
@@ -160,19 +163,19 @@ export const CyberCafePage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Hero Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #061A36 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '2rem',
       }}>
+        <img
+          src="/banners/qr-auto-print.jpg"
+          alt="Cyber Cafe Super System"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem' }}>
         <div>
           <div style={{
             display: 'inline-flex',
@@ -188,31 +191,60 @@ export const CyberCafePage: React.FC = () => {
             marginBottom: '1rem',
           }}>
             <Monitor size={14} />
-            <span>INTELLIGENT CYBER CAFÉ & WORKSTATION OPERATING SYSTEM</span>
+            <span>INTELLIGENT CYBER CAFÉ &amp; WORKSTATION OPERATING SYSTEM</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
             {language === 'hi' ? 'साइबर कैफ़े एवं ऑनलाइन वर्कस्टेशन' : 'Cyber Café Super System'}
           </h1>
-          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-            High-spec internet computer booths, high-DPI laser printing, dual-sided color photocopy, spiral binding, passport photo studio & assisted exam form filling.
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            High-spec internet computer booths, high-DPI laser printing, dual-sided color photocopy, spiral binding, passport photo studio &amp; assisted exam form filling.
           </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const cafeSvc = services.find((s) => s.category === 'cyber-cafe') || services[0];
+                if (cafeSvc) openApplyModal(cafeSvc);
+              }}
+              className="glass-3d-btn-primary"
+            >
+              <span>Book Assisted Exam / Typing</span>
+              <ArrowRight size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Help me with SSC/UPSC exam photo sizing, online form checklist, or bulk printing options.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={16} />
+              <span>Ask Cyber AI</span>
+            </button>
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <Link to="/cyber-cafe/operator" className="btn-gold btn-lg" style={{ fontWeight: 800 }}>
+          <Link to="/cyber-cafe/operator" className="glass-3d-btn-gold">
             <span>Open Operator Console</span>
             <ArrowRight size={18} />
           </Link>
           <div style={{ fontSize: '0.75rem', color: '#94A3B8', textAlign: 'center' }}>
-            For Counter Staff & PC Seat Billing
+            For Counter Staff &amp; PC Seat Billing
           </div>
+        </div>
         </div>
       </div>
 
       {/* 3D GLASS QR SE PRINT CLOUD AUTO-PRINT BANNER */}
       <div className="glass-3d-shell" style={{ padding: '2rem', color: '#FFFFFF', marginBottom: '2.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.75rem' }}>
+        <img
+          src="/banners/csc-photo-pvc.jpg"
+          alt="QR se PRINT Cloud Auto Printing"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.18, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.75rem' }}>
           <div style={{ maxWidth: '680px' }}>
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
               <span className="badge-gold">
@@ -241,6 +273,10 @@ export const CyberCafePage: React.FC = () => {
                 <Printer size={16} />
                 <span>{language === 'hi' ? 'शॉप QR पोस्टर व प्रिंट एजेंट' : 'Counter QR & Print Agent'}</span>
               </Link>
+              <Link to="/csc-print-studio" className="glass-3d-btn-primary" style={{ borderColor: '#F3D477' }}>
+                <Sparkles size={16} />
+                <span>{language === 'hi' ? 'पासपोर्ट फोटो, BG रिमूवर व PVC स्टूडियो' : 'CSC Photo, BG Remover & PVC Studio'}</span>
+              </Link>
             </div>
           </div>
 
@@ -257,7 +293,7 @@ export const CyberCafePage: React.FC = () => {
       {/* Cyber Cafe Services Grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
         gap: '1.25rem',
         marginBottom: '3rem',
       }}>
@@ -267,7 +303,7 @@ export const CyberCafePage: React.FC = () => {
           { title: 'Competitive Exam Filling', rate: '₹99 / form', desc: 'SSC, UPSC, Railway, Bank PO, admit card download & photo resizing.', icon: <FileText size={22} color="#D97706" /> },
           { title: 'Lamination & Binding', rate: '₹25 / doc', desc: 'Glossy thermal lamination and plastic spiral comb binding for booklets.', icon: <CheckCircle2 size={22} color="#7C3AED" /> },
         ].map((item, idx) => (
-          <div key={idx} className="card" style={{ padding: '1.5rem', borderRadius: '16px' }}>
+          <div key={idx} className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {item.icon}
@@ -320,17 +356,13 @@ export const CyberCafePage: React.FC = () => {
       ) : (
         <>
       {/* LIVE WORKSTATION MATRIX SECTION */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.05)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 2.5vw, 2rem)',
         marginBottom: '3rem',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#061A36' }}>
                 Live Workstation Terminal Grid
               </h2>
@@ -341,7 +373,7 @@ export const CyberCafePage: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', fontWeight: 600 }}>
+          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', fontWeight: 600, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10B981' }} />
               <span>Available ({workstations.filter(w => w.status === 'available').length})</span>
@@ -461,11 +493,8 @@ export const CyberCafePage: React.FC = () => {
         gap: '2rem',
       }} className="hero-grid">
         {/* Left: Print Dispatch Form */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 2.5vw, 2rem)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
             <Printer size={22} color="#075ACB" />
@@ -474,7 +503,7 @@ export const CyberCafePage: React.FC = () => {
             </h3>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
             <div className="form-group">
               <label className="form-label">Job Type</label>
               <select
@@ -502,7 +531,7 @@ export const CyberCafePage: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div className="form-group">
               <label className="form-label">Total Pages / Sheets</label>
               <input
@@ -534,6 +563,8 @@ export const CyberCafePage: React.FC = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
             marginBottom: '1.25rem',
           }}>
             <div>
@@ -555,11 +586,8 @@ export const CyberCafePage: React.FC = () => {
         </div>
 
         {/* Right: Active Print Queue */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 2.5vw, 2rem)',
         }}>
           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', marginBottom: '1rem' }}>
             Active Print & Scan Queue

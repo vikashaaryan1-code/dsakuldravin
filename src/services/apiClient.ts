@@ -205,6 +205,38 @@ export const apiClient = {
     });
   },
 
+  async extractDocumentOcr(payload: {
+    fileName: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    rawText: string;
+    consentGranted: boolean;
+  }) {
+    return fetchJSON<{
+      success: boolean;
+      fileName: string;
+      mimeType: string;
+      securityScan: string;
+      extractedFields: Record<string, any>;
+      fieldCount: number;
+      analyzedAt: string;
+    }>(`${API_BASE}/ai/ocr-extract`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
+  async getAiWorkflows() {
+    return fetchJSON<{ success: boolean; count: number; workflows: any[] }>(`${API_BASE}/ai/workflows`);
+  },
+
+  async saveAiWorkflow(payload: any) {
+    return fetchJSON<{ success: boolean; workflow: any }>(`${API_BASE}/ai/workflows`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
   /**
    * Super Admin Enterprise Stats
    */
@@ -243,6 +275,51 @@ export const apiClient = {
 
   async getPaymentHistory() {
     return fetchJSON<{ success: boolean; count: number; transactions: any[] }>(`${API_BASE}/payments/history`);
+  },
+
+  async createPaymentIntent(payload: {
+    serviceId: string;
+    serviceName: string;
+    serviceFee: number;
+    govtFee: number;
+    discountAmount?: number;
+    customerName?: string;
+    customerPhone?: string;
+    idempotencyKey?: string;
+  }) {
+    return fetchJSON<{ success: boolean; deduplicated?: boolean; intent: any }>(`${API_BASE}/payments/intent`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
+  async getWalletLedger() {
+    return fetchJSON<{ success: boolean; balance: number; ledger: any[] }>(`${API_BASE}/wallet/ledger`);
+  },
+
+  async transactWallet(payload: {
+    type: 'CR' | 'DR';
+    amount: number;
+    description: string;
+    reference?: string;
+    idempotencyKey?: string;
+  }) {
+    return fetchJSON<{ success: boolean; deduplicated?: boolean; balance: number; entry: any }>(`${API_BASE}/wallet/transact`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
+  async requestRefund(payload: {
+    transactionId?: string;
+    applicationId?: string;
+    amount: number;
+    reason: string;
+  }) {
+    return fetchJSON<{ success: boolean; refundId: string; amount: number; walletBalance: number }>(`${API_BASE}/payments/refund`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
   },
 
   /**

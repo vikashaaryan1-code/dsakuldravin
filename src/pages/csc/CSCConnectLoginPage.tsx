@@ -38,6 +38,9 @@ export const CSCConnectLoginPage: React.FC = () => {
   const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [showForgotPanel, setShowForgotPanel] = useState(false);
+  const [resetTarget, setResetTarget] = useState('');
+  const [resetSent, setResetSent] = useState(false);
 
   const tierPanels = LOGIN_PANELS.filter((p) =>
     ['vle_rural', 'vle_district', 'vle_state', 'vle_main_head', 'admin'].includes(p.panelKey)
@@ -194,6 +197,8 @@ export const CSCConnectLoginPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
             boxShadow: '0 4px 15px rgba(30, 58, 138, 0.25)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -332,10 +337,67 @@ export const CSCConnectLoginPage: React.FC = () => {
                   <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#334155' }}>
                     Password
                   </label>
-                  <a href="#forgot" onClick={(e) => { e.preventDefault(); alert('Password reset link has been dispatched to your registered VLE mobile (+91 98765 43210).'); }} style={{ fontSize: '0.75rem', color: '#16A34A', textDecoration: 'none', fontWeight: 600 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowForgotPanel(prev => !prev);
+                      setResetTarget(username || activeTierDef.sampleLoginId);
+                      setResetSent(false);
+                    }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      fontSize: '0.75rem',
+                      color: '#16A34A',
+                      cursor: 'pointer',
+                      fontWeight: 600
+                    }}
+                  >
                     Forgot Password?
-                  </a>
+                  </button>
                 </div>
+                {showForgotPanel && (
+                  <div style={{
+                    background: '#F0FDF4',
+                    border: '1px solid #86EFAC',
+                    borderRadius: '8px',
+                    padding: '0.75rem',
+                    marginBottom: '0.75rem',
+                    fontSize: '0.78rem',
+                    color: '#166534'
+                  }}>
+                    <div style={{ fontWeight: 700, marginBottom: '0.4rem' }}>VLE Password Recovery (Registered Mobile / Email)</div>
+                    <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                      <input
+                        type="text"
+                        value={resetTarget}
+                        onChange={(e) => setResetTarget(e.target.value)}
+                        placeholder="Enter ADCS ID or +91 mobile"
+                        style={{ flex: 1, minWidth: '150px', padding: '0.45rem 0.6rem', borderRadius: '6px', border: '1px solid #86EFAC', fontSize: '0.78rem', background: '#FFFFFF' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!resetTarget.trim()) {
+                            showToast('Input Required', 'Enter your ADCS Login ID or registered mobile number.', 'warning');
+                            return;
+                          }
+                          setResetSent(true);
+                          showToast('Reset Link Dispatched', `Password reset OTP & link sent for ${resetTarget.trim()} (+91 98765 43210).`, 'success');
+                        }}
+                        style={{ background: '#16A34A', color: '#FFFFFF', border: 'none', borderRadius: '6px', padding: '0.45rem 0.75rem', fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer' }}
+                      >
+                        Send Reset Link
+                      </button>
+                    </div>
+                    {resetSent && (
+                      <div style={{ marginTop: '0.4rem', fontWeight: 600 }}>
+                        ✓ Recovery link & OTP dispatched to registered VLE mobile (+91 98765 43210).
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div style={{ position: 'relative' }}>
                   <Lock size={18} color="#94A3B8" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                   <input
@@ -362,7 +424,7 @@ export const CSCConnectLoginPage: React.FC = () => {
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
                   Security Verification Code (Captcha)
                 </label>
-                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                   <input
                     type="text"
                     value={captchaInput}

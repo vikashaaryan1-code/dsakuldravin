@@ -19,7 +19,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const RentalManagementPage: React.FC = () => {
-  const { showToast, logAudit, recordJournalEntry, uploadDocument, language } = useApp();
+  const { showToast, logAudit, recordJournalEntry, uploadDocument, language, services, openApplyModal, openQuantumAI } = useApp();
   const [agreements, setAgreements] = useState(initialRentalAgreements);
   const [activeTab, setActiveTab] = useState<'agreements' | 'new-agreement' | 'maintenance'>('agreements');
 
@@ -48,7 +48,7 @@ export const RentalManagementPage: React.FC = () => {
     }).catch(() => ({ success: false, order: { id: 'order_rent_' + Date.now() } }));
 
     await apiClient.verifyPayment({
-      orderId: orderRes?.order?.id || 'order_rent_' + Date.now(),
+      orderId: orderRes?.order?.orderId || orderRes?.order?.id || 'order_rent_' + Date.now(),
       paymentId: 'pay_rent_' + Math.floor(100000 + Math.random() * 900000),
       paymentMethod: 'ADCS Rent Escrow / UPI',
       amount: rent,
@@ -192,41 +192,69 @@ export const RentalManagementPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Key size={14} />
-          <span>OWNER & TENANT LIFECYCLE MANAGEMENT</span>
-        </div>
+        <img
+          src="/banners/property-real-estate.jpg"
+          alt="Rental and Lease Management"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Key size={14} />
+            <span>OWNER &amp; TENANT LIFECYCLE MANAGEMENT</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'किराया एवं किरायेदार जीवनचक्र प्रबंधन' : 'Rental & Lease Management'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Legally binding online rent agreements, police verification assistance, automated monthly rent collection, security deposit escrow & maintenance tickets.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'किराया एवं किरायेदार जीवनचक्र प्रबंधन' : 'Rental & Lease Management'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Legally binding online rent agreements, police verification assistance, automated monthly rent collection, security deposit escrow &amp; maintenance tickets.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'rental') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Assisted e-Stamp &amp; Police KYC</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Explain 11-month rent agreement stamp duty rules, tenant police verification, and Section 10(13A) HRA receipt requirements.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Rental AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2.5rem' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
         {[
           { id: 'agreements', label: 'Active Leases & Rent Collection', icon: <FileText size={16} /> },
           { id: 'new-agreement', label: 'Draft Online Rent Agreement', icon: <Sparkles size={16} /> },
@@ -263,12 +291,9 @@ export const RentalManagementPage: React.FC = () => {
           {agreements.map(agr => (
             <div
               key={agr.id}
+              className="glass-3d-card"
               style={{
-                background: '#FFFFFF',
-                borderRadius: '20px',
-                padding: '1.75rem',
-                border: '1px solid #E2E8F0',
-                boxShadow: '0 4px 16px rgba(10, 25, 47, 0.04)',
+                padding: 'clamp(1.25rem, 2.5vw, 1.75rem)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -292,7 +317,7 @@ export const RentalManagementPage: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Monthly Rent</div>
                   <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#061A36' }}>
@@ -348,13 +373,9 @@ export const RentalManagementPage: React.FC = () => {
 
       {/* Tab 2: Online Rent Agreement Generator */}
       {activeTab === 'new-agreement' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '24px',
-          padding: '2.5rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.5rem)',
           maxWidth: '720px',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.04)',
         }}>
           <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#061A36', marginBottom: '0.5rem' }}>
             Draft Verified Online Rent Agreement
@@ -374,7 +395,7 @@ export const RentalManagementPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div className="form-group">
                 <label className="form-label">Landlord / Owner Name *</label>
                 <input
@@ -408,7 +429,7 @@ export const RentalManagementPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div className="form-group">
                 <label className="form-label">Monthly Rent (₹) *</label>
                 <input
@@ -455,11 +476,8 @@ export const RentalManagementPage: React.FC = () => {
 
       {/* Tab 3: Maintenance & Repairs */}
       {activeTab === 'maintenance' && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '24px',
-          padding: '2.5rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.5rem)',
           maxWidth: '680px',
         }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.5rem' }}>
@@ -538,12 +556,9 @@ export const RentalManagementPage: React.FC = () => {
       )}
 
       {/* Official e-Stamp & Lease Registration Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

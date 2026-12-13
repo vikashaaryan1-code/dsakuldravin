@@ -67,14 +67,16 @@ export const PricingPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
-        color: '#FFFFFF',
-        marginBottom: '2.5rem',
-        textAlign: 'center',
-      }}>
+      <div
+        className="glass-3d-shell"
+        style={{
+          borderRadius: '24px',
+          padding: '3rem 2.5rem',
+          color: '#FFFFFF',
+          marginBottom: '2.5rem',
+          textAlign: 'center',
+        }}
+      >
         <span className="badge badge-gold" style={{ marginBottom: '0.75rem' }}>100% TRANSPARENCY</span>
         <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
           {language === 'hi' ? 'पारदर्शी सेवा शुल्क सूचकांक' : 'Transparent Pricing & Tariff Index'}
@@ -92,7 +94,7 @@ export const PricingPage: React.FC = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div>
             <span className="badge badge-gold" style={{ marginBottom: '0.35rem' }}>MULTI-ROLE &amp; HIERARCHY SUBSCRIPTION MATRIX</span>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
               Plans Tailored for Every Ecosystem Role &amp; Digital Seva Tier
             </h2>
           </div>
@@ -133,7 +135,7 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Role / Tier Group Selector Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem', marginBottom: '1.25rem' }}>
+        <div className="adcs-scroll-tabs" style={{ paddingBottom: '0.5rem', marginBottom: '1.25rem' }}>
           {PLAN_GROUP_TABS.map((t) => {
             const active = planGroup === t.key;
             return (
@@ -168,16 +170,15 @@ export const PricingPage: React.FC = () => {
             return (
               <div
                 key={plan.id}
+                className={plan.highlight ? 'glass-3d-shell' : 'glass-3d-card'}
                 style={{
-                  background: plan.highlight ? 'linear-gradient(180deg, #061A36 0%, #0A254D 100%)' : '#FFFFFF',
-                  color: plan.highlight ? '#FFFFFF' : '#061A36',
+                  color: plan.highlight ? '#FFFFFF' : 'var(--adcs-text)',
                   borderRadius: '18px',
                   padding: '1.5rem',
-                  border: plan.highlight ? '2px solid #D6A12B' : '1px solid #DCE4EF',
+                  border: plan.highlight ? '2px solid #D6A12B' : undefined,
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  boxShadow: plan.highlight ? '0 14px 32px rgba(6,26,54,0.18)' : '0 4px 16px rgba(6,26,54,0.04)',
                 }}
               >
                 <div>
@@ -198,15 +199,15 @@ export const PricingPage: React.FC = () => {
                       <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#10B981' }}>ACTIVE PLAN</span>
                     )}
                   </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: plan.highlight ? '#FFFFFF' : '#061A36', margin: '0 0 0.2rem' }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: plan.highlight ? '#FFFFFF' : 'var(--adcs-text)', margin: '0 0 0.2rem' }}>
                     {plan.name}
                   </h3>
-                  <div style={{ fontSize: '0.76rem', color: plan.highlight ? '#CBD5E1' : '#64748B', marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.76rem', color: plan.highlight ? '#CBD5E1' : 'var(--adcs-muted)', marginBottom: '1rem' }}>
                     {plan.maxApplications}
                   </div>
                   <div style={{ fontSize: '2rem', fontWeight: 900, color: plan.highlight ? '#F3D477' : '#075ACB', marginBottom: '1rem' }}>
                     {price === 0 ? '₹0' : `₹${price.toLocaleString('en-IN')}`}
-                    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: plan.highlight ? '#CBD5E1' : '#64748B' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: plan.highlight ? '#CBD5E1' : 'var(--adcs-muted)' }}>
                       /{billingCycle === 'annual' ? 'year' : 'month'}
                     </span>
                   </div>
@@ -235,17 +236,17 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Read-Only Admin-Set Commission Slab Summary */}
-        <div style={{ marginTop: '1.5rem', background: '#FFFFFF', borderRadius: '16px', padding: '1.25rem', border: '1px solid #DCE4EF' }}>
+        <div className="glass-3d-card" style={{ marginTop: '1.5rem', padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
-            <div style={{ fontWeight: 800, color: '#061A36', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <div style={{ fontWeight: 800, color: 'var(--adcs-text)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Lock size={15} color="#075ACB" /> Live Network Commission Entitlements (Configured Exclusively by Super Admin)
             </div>
             <span className="badge badge-blue">Read-Only Rate Schedule</span>
           </div>
-          <div style={{ overflowX: 'auto' }}>
+          <div className="adcs-table-wrap">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
               <thead>
-                <tr style={{ background: '#F8FAFC', color: '#475569', textAlign: 'left', borderBottom: '1px solid #E2E8F0' }}>
+                <tr style={{ background: 'var(--adcs-surface-subtle)', color: 'var(--adcs-muted)', textAlign: 'left', borderBottom: '1px solid var(--adcs-border)' }}>
                   <th style={{ padding: '0.5rem 0.7rem' }}>Sector Vertical</th>
                   <th style={{ padding: '0.5rem 0.7rem' }}>Rural VLE</th>
                   <th style={{ padding: '0.5rem 0.7rem' }}>District Mgr</th>
@@ -258,8 +259,8 @@ export const PricingPage: React.FC = () => {
               </thead>
               <tbody>
                 {commissionRules.map((c) => (
-                  <tr key={c.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                    <td style={{ padding: '0.5rem 0.7rem', fontWeight: 700, color: '#061A36' }}>{c.serviceTitle}</td>
+                  <tr key={c.id} style={{ borderBottom: '1px solid var(--adcs-border)' }}>
+                    <td style={{ padding: '0.5rem 0.7rem', fontWeight: 700, color: 'var(--adcs-text)' }}>{c.serviceTitle}</td>
                     <td style={{ padding: '0.5rem 0.7rem', color: '#047857', fontWeight: 700 }}>{c.ruralVlePct}%</td>
                     <td style={{ padding: '0.5rem 0.7rem' }}>{c.districtMgrPct}%</td>
                     <td style={{ padding: '0.5rem 0.7rem' }}>{c.stateHeadPct}%</td>
@@ -343,23 +344,24 @@ export const PricingPage: React.FC = () => {
         gap: '1rem',
         marginBottom: '2rem',
       }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          background: '#FFFFFF',
-          padding: '0.55rem 1rem',
-          borderRadius: '10px',
-          border: '1px solid #CBD5E1',
-          width: '320px',
-        }}>
-          <Search size={16} color="#64748B" />
+        <div
+          className="glass-3d-card"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.55rem 1rem',
+            borderRadius: '12px',
+            width: 'min(100%, 340px)',
+          }}
+        >
+          <Search size={16} color="var(--adcs-muted)" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search price for any service..."
-            style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.85rem' }}
+            style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.85rem', color: 'var(--adcs-text)' }}
           />
         </div>
 
@@ -385,21 +387,17 @@ export const PricingPage: React.FC = () => {
           <option value="insurance">Insurance POSP</option>
           <option value="website-it">IT &amp; Software</option>
           <option value="consulting">Consulting &amp; Advisory</option>
+          <option value="education">Education, Career &amp; Jobs</option>
+          <option value="astrology">Vedic Astrology &amp; Kundli</option>
         </select>
       </div>
 
       {/* Pricing Data Table */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        border: '1px solid #E2E8F0',
-        overflow: 'hidden',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
-      }}>
-        <div style={{ overflowX: 'auto' }}>
+      <div className="glass-3d-card" style={{ overflow: 'hidden' }}>
+        <div className="adcs-table-wrap" style={{ border: 'none' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
             <thead>
-              <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#475569', fontSize: '0.78rem', textTransform: 'uppercase' }}>
+              <tr style={{ background: 'var(--adcs-surface-subtle)', borderBottom: '1px solid var(--adcs-border)', color: 'var(--adcs-muted)', fontSize: '0.78rem', textTransform: 'uppercase' }}>
                 <th style={{ padding: '1rem 1.5rem' }}>Service Offering</th>
                 <th style={{ padding: '1rem' }}>Category</th>
                 <th style={{ padding: '1rem' }}>Govt / Portal Fee</th>
@@ -413,29 +411,29 @@ export const PricingPage: React.FC = () => {
               {filtered.map(s => (
                 <tr
                   key={s.id}
-                  style={{ borderBottom: '1px solid #F1F5F9', transition: 'background 0.1s' }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = '#F8FAFC'}
+                  style={{ borderBottom: '1px solid var(--adcs-border)', transition: 'background 0.1s' }}
+                  onMouseEnter={(e) => e.currentTarget.style.background = 'var(--adcs-surface-subtle)'}
                   onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                 >
                   <td style={{ padding: '1rem 1.5rem' }}>
-                    <div style={{ fontWeight: 700, color: '#061A36' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{s.requiredDocs.length} Verification Documents</div>
+                    <div style={{ fontWeight: 700, color: 'var(--adcs-text)' }}>{s.title}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--adcs-muted)' }}>{s.requiredDocs.length} Verification Documents</div>
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <span className="badge badge-gray" style={{ textTransform: 'capitalize' }}>
                       {s.category.replace('-', ' ')}
                     </span>
                   </td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>
+                  <td style={{ padding: '1rem', color: 'var(--adcs-muted)' }}>
                     {s.govtFee && s.govtFee > 0 ? `₹${s.govtFee}` : '₹0 (Included)'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>
+                  <td style={{ padding: '1rem', color: 'var(--adcs-muted)' }}>
                     ₹{s.professionalFee || s.basePrice}
                   </td>
-                  <td style={{ padding: '1rem', fontWeight: 800, color: '#061A36', fontSize: '0.98rem' }}>
+                  <td style={{ padding: '1rem', fontWeight: 800, color: 'var(--adcs-text)', fontSize: '0.98rem' }}>
                     {s.basePrice === 0 ? 'Free Consultation' : `₹${s.basePrice.toLocaleString('en-IN')}`}
                   </td>
-                  <td style={{ padding: '1rem', color: '#475569', fontSize: '0.82rem' }}>
+                  <td style={{ padding: '1rem', color: 'var(--adcs-text-secondary)', fontSize: '0.82rem' }}>
                     <Clock size={13} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'middle', color: '#D97706' }} />
                     {s.timeline}
                   </td>
@@ -472,21 +470,19 @@ export const PricingPage: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
+            className="glass-3d-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
               maxWidth: '520px',
               width: '100%',
               maxHeight: '92vh',
               overflowY: 'auto',
               padding: '1.5rem',
-              border: '1px solid #DCE4EF',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#075ACB' }}>PLAN ACTIVATION &amp; UTR PROOF</div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#061A36', margin: 0 }}>{activatingPlan.name}</h3>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>{activatingPlan.name}</h3>
               </div>
               <button type="button" onClick={() => setActivatingPlan(null)} style={{ background: '#F1F5F9', border: 'none', borderRadius: '999px', padding: '0.4rem', cursor: 'pointer' }}>
                 <X size={18} />

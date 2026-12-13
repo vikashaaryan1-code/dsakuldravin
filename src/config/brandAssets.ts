@@ -13,7 +13,7 @@ export const ADCS_BRAND_IDENTITY = {
   divisionTag: 'AKUL DRAVIN GROUP OF ENTERPRISES',
   websiteUrl: 'https://ds.akuldravin.com',
   supportEmail: 'contact@akuldravin.com',
-  supportPhone: '+91 98765 43210',
+  supportPhone: '+91 92882 71791',
   registeredAddress: 'Corporate Digital Tower, Sector 62, Noida / Delhi NCR, India - 201309',
   gstinPlaceholder: '07AAAAA0000A1Z5',
   cinPlaceholder: 'U72900DL2024PTC000001',

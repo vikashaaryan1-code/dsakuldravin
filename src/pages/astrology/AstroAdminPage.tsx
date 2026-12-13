@@ -89,11 +89,40 @@ export const AstroAdminPage: React.FC = () => {
     }
   ]);
 
-  // CMS new post state
+  // CMS new post state (persisted to localStorage)
+  const ASTRO_CMS_STORAGE_KEY = 'adcs_astro_cms_articles';
+  const [cmsArticles, setCmsArticles] = useState<Array<{
+    id: string;
+    title: string;
+    category: string;
+    excerpt: string;
+    publishedAt: string;
+  }>>(() => {
+    try {
+      const saved = localStorage.getItem(ASTRO_CMS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {}
+    return ASTRO_BLOG_POSTS.map((p) => ({
+      id: p.id,
+      title: p.titleHi,
+      category: p.category,
+      excerpt: p.excerptHi,
+      publishedAt: p.date,
+    }));
+  });
   const [newBlogTitle, setNewBlogTitle] = useState('');
   const [newBlogCategory, setNewBlogCategory] = useState('Planetary Transits');
   const [newBlogExcerpt, setNewBlogExcerpt] = useState('');
   const [cmsMessage, setCmsMessage] = useState('');
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(ASTRO_CMS_STORAGE_KEY, JSON.stringify(cmsArticles));
+    } catch {}
+  }, [cmsArticles]);
 
   const handleToggleOnline = (id: string) => {
     setAstrologersList(prev => 
@@ -110,10 +139,22 @@ export const AstroAdminPage: React.FC = () => {
   const handleCreateBlogPost = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBlogTitle.trim()) return;
-    setCmsMessage('नया ज्योतिषीय आलेख सफलतापूर्वक प्रकाशित कर दिया गया है!');
+    const entry = {
+      id: `cms-${Date.now()}`,
+      title: newBlogTitle.trim(),
+      category: newBlogCategory,
+      excerpt: newBlogExcerpt.trim(),
+      publishedAt: new Date().toLocaleDateString('hi-IN', { day: '2-digit', month: 'long', year: 'numeric' }),
+    };
+    setCmsArticles(prev => [entry, ...prev]);
+    setCmsMessage('नया ज्योतिषीय आलेख सफलतापूर्वक प्रकाशित एवं सुरक्षित कर दिया गया है!');
     setNewBlogTitle('');
     setNewBlogExcerpt('');
     setTimeout(() => setCmsMessage(''), 4000);
+  };
+
+  const handleDeleteCmsArticle = (id: string) => {
+    setCmsArticles(prev => prev.filter(a => a.id !== id));
   };
 
   return (
@@ -537,6 +578,65 @@ export const AstroAdminPage: React.FC = () => {
                 आलेख प्रकाशित करें
               </button>
             </form>
+
+            {/* Persisted CMS Articles List */}
+            <div style={{ marginTop: '24px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '20px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+                <h4 style={{ margin: 0, fontSize: '15px', color: '#FDE68A', fontWeight: 700 }}>
+                  प्रकाशित आलेख संग्रह ({cmsArticles.length}) • LocalStorage Sync
+                </h4>
+                <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 600 }}>● Auto-Persisted</span>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {cmsArticles.map((art) => (
+                  <div
+                    key={art.id}
+                    style={{
+                      background: '#0F172A',
+                      borderRadius: '10px',
+                      padding: '12px 14px',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'flex-start',
+                      gap: '12px',
+                      flexWrap: 'wrap'
+                    }}
+                  >
+                    <div style={{ flex: '1 1 240px' }}>
+                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '4px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 700, background: 'rgba(245, 158, 11, 0.15)', color: '#FDE68A', padding: '2px 8px', borderRadius: '999px' }}>
+                          {art.category}
+                        </span>
+                        <span style={{ fontSize: '11px', color: '#94A3B8' }}>{art.publishedAt}</span>
+                      </div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>{art.title}</div>
+                      <div style={{ fontSize: '12px', color: '#94A3B8', lineHeight: 1.4 }}>{art.excerpt}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCmsArticle(art.id)}
+                      title="हटाएं"
+                      style={{
+                        background: 'rgba(239, 68, 68, 0.15)',
+                        color: '#FCA5A5',
+                        border: '1px solid rgba(239, 68, 68, 0.35)',
+                        borderRadius: '6px',
+                        padding: '6px 10px',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                    >
+                      <Trash2 size={13} /> हटाएं
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>

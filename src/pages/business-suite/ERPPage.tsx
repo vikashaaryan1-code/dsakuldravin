@@ -159,7 +159,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button 
               onClick={() => setActiveTab('invoicing')}
               className="btn btn-outline"
@@ -182,7 +182,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>MONTHLY GROSS REVENUE</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
               ₹38,42,950
@@ -192,7 +192,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
             </div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>INVENTORY ASSET VALUE</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-blue)' }}>
               ₹{totalInventoryValue.toLocaleString('en-IN')}
@@ -200,7 +200,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>Across critical SKUs</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>LOW STOCK ALERTS</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: lowStockItems.length > 0 ? '#EF4444' : '#10B981' }}>
               {lowStockItems.length} SKUs Critical
@@ -208,7 +208,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>Requires PO replenishment</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>GST TAX COMPLIANCE</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10B981', marginTop: '6px' }}>
               GSTR-1 & 3B Reconciled
@@ -218,7 +218,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', marginBottom: '1.5rem', overflowX: 'auto', whiteSpace: 'nowrap' }}>
           {[
             { id: 'inventory', label: 'Consumables & Hardware Stock', icon: Boxes },
             { id: 'finance', label: 'Financial Income & Expense Ledger', icon: DollarSign },
@@ -253,7 +253,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
 
         {/* TAB 1: INVENTORY & HARDWARE */}
         {activeTab === 'inventory' && (
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>Warehouse Inventory & Consumables Roster</h3>
@@ -340,10 +340,10 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
 
         {/* TAB 2: FINANCIAL INCOME & EXPENSE LEDGER */}
         {activeTab === 'finance' && (
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: '0 0 1rem' }}>Double-Entry General Ledger</h3>
             
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
               <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
                 <h4 style={{ color: '#10B981', display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 1rem' }}>
                   <TrendingUp size={16} /> Recent Operating Inflows
@@ -407,7 +407,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
 
         {/* TAB 3: GST INVOICING */}
         {activeTab === 'invoicing' && (
-          <div className="glass-card" style={{ padding: '2rem' }}>
+          <div className="glass-3d-card" style={{ padding: '2rem' }}>
             <div style={{ marginBottom: '1.5rem' }}>
               <span className="badge badge-gold" style={{ fontSize: '0.75rem', marginBottom: '0.5rem' }}>
                 STATUTORY B2B / B2C TAX INVOICE ENGINE
@@ -501,7 +501,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
             zIndex: 1000,
             padding: '1rem'
           }}>
-            <div className="glass-card" style={{ maxWidth: '480px', width: '100%', padding: '2rem', background: '#fff' }}>
+            <div className="glass-3d-card" style={{ maxWidth: '480px', width: '100%', padding: '2rem', background: '#fff' }}>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 1rem', color: 'var(--primary-navy)' }}>
                 Raise Procurement Purchase Order
               </h3>
@@ -529,7 +529,7 @@ PO Hash        : SHA256-${poId.replace(/[^A-Z0-9]/gi, '').toUpperCase()}-PO-APPR
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <button type="button" onClick={() => setShowPOModal(null)} className="btn btn-outline">Cancel</button>
                   <button type="submit" className="btn btn-primary">Dispatch Purchase Order</button>
                 </div>

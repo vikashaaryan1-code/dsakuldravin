@@ -246,8 +246,8 @@ export const HomePage: React.FC = () => {
             {/* Right Column: Official Master Logo Display + Digital Ecosystem Pulse (Live Store State Only) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
               <div
+                className="glass-3d-panel"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.06)',
                   border: '1px solid rgba(214, 161, 43, 0.38)',
                   borderRadius: '18px',
                   padding: '1.5rem',
@@ -261,16 +261,13 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div
+                className="glass-3d-card"
                 style={{
-                  background: 'var(--adcs-surface)',
                   color: 'var(--adcs-text)',
-                  borderRadius: '16px',
                   padding: '1.35rem',
-                  border: '1px solid var(--adcs-border)',
-                  boxShadow: 'var(--adcs-shadow-lg)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.9rem' }}>
                   <div style={{ fontWeight: 800, fontSize: '0.88rem', color: 'var(--adcs-text)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <Layers size={16} color="#075ACB" />
                     <span>DIGITAL ECOSYSTEM PULSE</span>
@@ -278,7 +275,7 @@ export const HomePage: React.FC = () => {
                   <span className="badge-green">LIVE WORKSPACE</span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
                   <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'var(--adcs-background)', border: '1px solid var(--adcs-border)' }}>
                     <div style={{ fontSize: '0.72rem', color: 'var(--adcs-muted)', fontWeight: 700 }}>MASTER SECTORS</div>
                     <div style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--adcs-blue-light)' }}>
@@ -333,10 +330,10 @@ export const HomePage: React.FC = () => {
               UNIFIED SERVICE ARCHITECTURE
             </span>
             <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 900 }}>
-              16 Master Service Sectors
+              {serviceCategories.length} Master Service Sectors
             </h2>
             <p style={{ color: 'var(--adcs-muted)', fontSize: '0.96rem', marginTop: '0.25rem' }}>
-              Every citizen, business, real-estate, and technical workflow organized clearly across 16 dedicated vertical portals.
+              Every citizen, business, real-estate, and technical workflow organized clearly across {serviceCategories.length} dedicated vertical portals.
             </p>
           </div>
           <Link to="/services" className="btn-secondary">
@@ -350,7 +347,7 @@ export const HomePage: React.FC = () => {
             <Link
               key={cat.id}
               to={cat.route || `/services?category=${cat.id}`}
-              className="card adcs-card-interactive"
+              className="glass-3d-card"
               style={{
                 padding: '1.25rem',
                 display: 'flex',
@@ -413,7 +410,7 @@ export const HomePage: React.FC = () => {
       <section className="container-wide">
         <div className="grid-2">
           {/* Document Assistance */}
-          <div className="card" style={{ padding: '2rem', borderTop: '4px solid #075ACB' }}>
+          <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #075ACB' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#075ACB', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
               <FileCheck2 size={18} />
               <span>ASSISTED DOCUMENTATION & VAULT</span>
@@ -436,12 +433,12 @@ export const HomePage: React.FC = () => {
 
           {/* QUANTUM AI */}
           <div
+            className="glass-3d-shell"
             style={{
-              background: 'linear-gradient(135deg, #061A36 0%, #031126 100%)',
               color: '#FFFFFF',
-              borderRadius: '16px',
+              borderRadius: '22px',
               padding: '2rem',
-              border: '1px solid rgba(214, 161, 43, 0.45)',
+              border: '1.5px solid rgba(214, 161, 43, 0.45)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#F3D477', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
@@ -485,7 +482,7 @@ export const HomePage: React.FC = () => {
       {/* 5. ACADEMY OF EXCELLENCE & ASTROLOGY SUITE */}
       <section className="container-wide">
         <div className="grid-2">
-          <div className="card" style={{ padding: '2rem', borderTop: '4px solid #D6A12B' }}>
+          <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #D6A12B' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#946809', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
               <Award size={18} color="#D6A12B" />
               <span>ADCS ACADEMY OF EXCELLENCE</span>
@@ -506,7 +503,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '2rem', borderTop: '4px solid #061A36' }}>
+          <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #061A36' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#075ACB', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
               <Compass size={18} />
               <span>VEDIC ASTROLOGY & CONSULTATION</span>
@@ -532,7 +529,7 @@ export const HomePage: React.FC = () => {
       {/* 6. FRANCHISE SUPER NETWORK & PARTNER ECOSYSTEM */}
       <section className="container-wide">
         <div
-          className="card hero-grid"
+          className="glass-3d-card hero-grid"
           style={{
             padding: '2.25rem',
             gap: '2rem',
@@ -595,12 +592,12 @@ export const HomePage: React.FC = () => {
       {/* 7. VERIFIED ENTERPRISE INTEGRITY PILLARS (Zero fabricated testimonials) */}
       <section className="container-wide">
         <div
+          className="glass-3d-shell"
           style={{
-            background: '#061A36',
             color: '#FFFFFF',
-            borderRadius: '16px',
+            borderRadius: '22px',
             padding: '2rem',
-            border: '1px solid rgba(214, 161, 43, 0.35)',
+            border: '1.5px solid rgba(214, 161, 43, 0.35)',
           }}
         >
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
@@ -631,10 +628,9 @@ export const HomePage: React.FC = () => {
             ].map((card) => (
               <div
                 key={card.title}
+                className="glass-3d-panel"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: '12px',
+                  borderRadius: '14px',
                   padding: '1.25rem',
                 }}
               >

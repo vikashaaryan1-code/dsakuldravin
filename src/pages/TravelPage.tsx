@@ -15,7 +15,8 @@ import {
   Clock, 
   ShieldCheck,
   Ticket,
-  Download
+  Download,
+  Sparkles
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -52,13 +53,12 @@ const ITINERARIES_BY_MODE: Record<'flights' | 'trains' | 'buses' | 'hotels', Arr
 };
 
 export const TravelPage: React.FC = () => {
-  const { showToast, logAudit, recordJournalEntry, language } = useApp();
+  const { showToast, logAudit, recordJournalEntry, language, services, openApplyModal, openQuantumAI } = useApp();
   const [activeMode, setActiveMode] = useState<'flights' | 'trains' | 'buses' | 'hotels'>('flights');
   const [fromCity, setFromCity] = useState('Patna (PAT)');
   const [toCity, setToCity] = useState('New Delhi (DEL)');
   const [travelDate, setTravelDate] = useState('2026-09-25');
   const [passengers, setPassengers] = useState(1);
-  const [isSearching, setIsSearching] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState<any | null>(null);
 
   const activeItineraries = ITINERARIES_BY_MODE[activeMode];
@@ -118,46 +118,70 @@ export const TravelPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Plane size={14} />
-          <span>TRAVEL SUPER APP & TICKETING ASSISTANCE</span>
-        </div>
+        <img
+          src="/banners/travel-irctc.jpg"
+          alt="Travel Super App and IRCTC Assistance"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Plane size={14} />
+            <span>TRAVEL SUPER APP &amp; TICKETING ASSISTANCE</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'यात्रा एवं टिकट बुकिंग सुपर-ऐप' : 'Travel Super App'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Domestic & international flights, IRCTC Tatkal train assistance, Volvo intercity buses, hotel reservations, and travel documentation.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'यात्रा एवं टिकट बुकिंग सुपर-ऐप' : 'Travel Super App'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Domestic &amp; international flights, IRCTC Tatkal train assistance, Volvo intercity buses, hotel reservations, and travel documentation.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const travelSvc = services.find((s) => s.category === 'travel') || services[0];
+                if (travelSvc) openApplyModal(travelSvc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <Ticket size={16} />
+              <span>Assisted Tatkal / Group Booking</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Plan my ${activeMode} journey from ${fromCity} to ${toCity} on ${travelDate} and check IRCTC / ID requirements.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={16} />
+              <span>Ask Travel AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Mode Selector & Search Widget */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2rem',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.06)',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
         marginBottom: '3rem',
       }}>
         {/* Mode Selector & Search Widget */}
@@ -246,7 +270,7 @@ export const TravelPage: React.FC = () => {
         {/* Search Inputs */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr)) 140px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
           gap: '1rem',
           alignItems: 'flex-end',
         }}>
@@ -296,12 +320,11 @@ export const TravelPage: React.FC = () => {
 
           <button
             onClick={() => {
-              setIsSearching(true);
               setBookingConfirmed(null);
-              setTimeout(() => setIsSearching(false), 500);
+              showToast('Schedules Refreshed', `Showing ${activeItineraries.length} ${activeMode} options for ${fromCity} → ${toCity}.`, 'info');
             }}
             className="btn-primary"
-            style={{ height: '42px' }}
+            style={{ height: '42px', width: '100%' }}
           >
             <Search size={16} />
             <span>Search</span>
@@ -402,17 +425,14 @@ export const TravelPage: React.FC = () => {
             {activeItineraries.map(itn => (
               <div
                 key={itn.id}
+                className="glass-3d-card"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
                   padding: '1.5rem',
-                  border: '1px solid #E2E8F0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   flexWrap: 'wrap',
                   gap: '1.5rem',
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
                 }}
               >
                 <div>
@@ -424,7 +444,7 @@ export const TravelPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#061A36' }}>{itn.departure}</div>
                     <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Depart</div>
@@ -441,7 +461,7 @@ export const TravelPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#061A36' }}>
                       ₹{itn.price.toLocaleString('en-IN')}

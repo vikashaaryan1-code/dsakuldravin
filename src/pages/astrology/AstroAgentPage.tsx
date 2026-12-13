@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AstroHeaderNav } from '../../components/astrology/AstroHeaderNav';
+import { printBrandedADCSDocument } from '../../utils/documentBranding';
+import { printCounterQRStandee } from '../../utils/qrPrintEngine';
 import { 
   Users, 
   Wallet, 
@@ -305,7 +307,7 @@ export const AstroAgentPage: React.FC = () => {
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 16px' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
             gap: '24px'
           }}>
             {/* Quick Counter Service Launcher */}
@@ -537,7 +539,7 @@ export const AstroAgentPage: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                 <span style={{ fontSize: '12px', color: '#94A3B8' }}>भुगतान चक्र: प्रत्येक सोमवार स्वचालित पेआउट</span>
                 <Link
                   to="/astrology/certificate"
@@ -573,7 +575,9 @@ export const AstroAgentPage: React.FC = () => {
               borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px'
             }}>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#FFFFFF' }}>
                 हालिया जारी सेवाएं एवं कमीशन लेज़र
@@ -633,7 +637,7 @@ export const AstroAgentPage: React.FC = () => {
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 16px' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
             gap: '20px'
           }}>
             <div style={{
@@ -662,7 +666,27 @@ export const AstroAgentPage: React.FC = () => {
                 "यहाँ वेदोक्त जन्म पत्रिका, कुंडली मिलान एवं ज्योतिष परामर्श उपलब्ध है" - 6x3 फ़ीट एचडी प्रिंटेबल फ्लेक्स डिज़ाइन।
               </p>
               <button
-                onClick={() => alert('केंद्र बैनर पीडीएफ डाउनलोड प्रारंभ हो रहा है...')}
+                type="button"
+                onClick={() =>
+                  printBrandedADCSDocument({
+                    title: `ADCS Vedic Astrology Kendra Flex Banner — ${agentProfile.centerName}`,
+                    documentType: 'SHOP FLEX BANNER (6x3 FT)',
+                    documentNumber: agentProfile.vleId,
+                    orientation: 'landscape',
+                    rows: [
+                      { label: 'Authorized Center Name', value: agentProfile.centerName },
+                      { label: 'VLE Operator & Partner ID', value: `${agentProfile.operatorName} (${agentProfile.vleId})` },
+                      { label: 'Display Headline', value: 'यहाँ वेदोक्त जन्म पत्रिका, 36 गुण कुंडली मिलान एवं ज्योतिष परामर्श उपलब्ध है' },
+                      { label: 'Offered Services', value: 'Janam Kundli PDF, 36 Guna Ashtakoot Match, Panchang, Gemstone Lab Report' },
+                      { label: 'Partner Referral URL', value: `https://ad-digital.in/astrology?ref=${agentProfile.vleId}` },
+                    ],
+                    notes: [
+                      'Print at 6x3 ft HD vinyl flex resolution via local print press or export as PDF.',
+                      `Commission Tier Active: ${agentProfile.commissionTier}`,
+                    ],
+                    verificationUrl: `https://ad-digital.in/astrology?ref=${agentProfile.vleId}`,
+                  })
+                }
                 style={{
                   background: '#F59E0B',
                   color: '#000000',
@@ -707,7 +731,40 @@ export const AstroAgentPage: React.FC = () => {
                 अपने काउंटर पर रखने योग्य स्टैंडी क्यूआर कोड। ग्राहक स्कैन करके स्वतः आपके रेफरल से सेवा प्राप्त कर सकेंगे।
               </p>
               <button
-                onClick={() => alert('काउंटर स्टैंडी QR कोड डाउनलोड हो रहा है...')}
+                type="button"
+                onClick={() =>
+                  printCounterQRStandee(
+                    {
+                      shopCode: agentProfile.vleId,
+                      shopName: agentProfile.centerName,
+                      shopTagline: 'Vedic Kundli, Matchmaking & Assisted Reports Counter',
+                      operatorName: agentProfile.centerName,
+                      upiVpa: 'adcs.astro@okhdfcbank',
+                      upiMerchantName: agentProfile.centerName,
+                      phone: '+91 92882 71791',
+                      address: 'New Delhi / Pan-India Astro Desk',
+                      autoPrintEnabled: true,
+                      requireCounterApproval: false,
+                      autoDeleteAfterPrint: true,
+                      autoDeleteDelaySeconds: 15,
+                      soundboxAlertsEnabled: true,
+                      zeroCommissionMode: true,
+                      rates: {
+                        bwSingle: 100,
+                        bwDuplex: 180,
+                        colorSingle: 150,
+                        colorDuplex: 260,
+                        photo4x6: 250,
+                        a3Multiplier: 2,
+                        lamination: 40,
+                        spiralBinding: 50,
+                        priorityQueue: 10,
+                      },
+                      printers: [],
+                    },
+                    `https://ds.akuldravin.com/astrology?ref=${agentProfile.vleId}`
+                  )
+                }
                 style={{
                   background: '#3B82F6',
                   color: '#FFFFFF',

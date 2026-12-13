@@ -81,6 +81,37 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoEntry> = {
       { name: 'Instant Print & Receipt', text: 'Queue dispatches automatically to the verified operator printer with receipt.' },
     ],
   },
+  '/csc-print-studio': {
+    title: 'CSC Print & Photo Studio — Passport Photo Sheet, BG Remover & CR80 PVC Print | ds.akuldravin.com',
+    description:
+      'Browser-native Passport Photo Maker (4x6 / A4), Smart Background Remover & 20KB-50KB Exam Resizer, Zero-Forgery CR80 PVC Front/Back Slicer, and Epson/HP Auto-Print.',
+    keywords:
+      'CSC Print Portal India, Passport Photo Sheet Maker 4x6 A4, Photo Background Remover 50KB Exam Resizer, CR80 PVC Card Print Slicer, ADCS CSC Studio',
+    breadcrumbName: 'CSC Print & Photo Studio',
+    faqs: [
+      {
+        q: 'Can I make passport photo sheets and remove photo background online without Photoshop?',
+        a: 'Yes. /csc-print-studio provides instant 4x6 (8 photos) and A4 (35 photos) Passport Photo generators, background replacement, 20KB/50KB SSC/UPSC JPEG compression, and Pay-First Epson Color auto-printing.',
+      },
+      {
+        q: 'How does CR80 PVC Card Print Slicer ensure security?',
+        a: 'ADCS enforces a Zero-Forgery Policy: operators upload ONLY legitimate customer-downloaded Front/Back IDs to align cut marks for Epson Color PVC/A4 printing.',
+      },
+    ],
+  },
+  '/login': {
+    title: 'Portal Login & Free Retailer Registration | ds.akuldravin.com',
+    description:
+      'Role-isolated 2FA secured gateway for Free CSC Retailers, Cyber Cafe Operators, VLEs, Distributors, Franchisees, and Admin consoles.',
+    keywords: 'ADCS Login, CSC Print Retailer Registration, Cyber Cafe Operator Login, 2FA Portal Gateway',
+    breadcrumbName: 'Portal Login & Registration',
+    faqs: [
+      {
+        q: 'Can new retailers register a Free CSC Print ID?',
+        a: 'Yes. Open /login or /register, select Free Retailer / Cyber Cafe / VLE / Distributor tier, verify 2FA OTP, and launch the CSC Print Studio immediately.',
+      },
+    ],
+  },
   '/services': {
     title: 'All A-to-Z Digital & Citizen Services (59+ Automated Workflows) | ds.akuldravin.com',
     description:
@@ -200,22 +231,22 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoEntry> = {
     ],
   },
   '/sectors': {
-    title: '16 Digital Governance & Citizen Sectors Directory | ds.akuldravin.com',
+    title: '17 Digital Governance & Citizen Sectors Directory | ds.akuldravin.com',
     description:
-      'Explore all 16 specialized Indian citizen, FinTech, Cyber Cafe, AgriTech, LegalTech, HealthTech, and Enterprise SaaS sectors on ds.akuldravin.com.',
-    keywords: '16 Sectors ADCS, Citizen Services Directory, FinTech, AgriTech, LegalTech, HealthTech India',
-    breadcrumbName: '16 Sectors',
+      'Explore all 17 specialized Indian citizen, FinTech, Cyber Cafe, AgriTech, LegalTech, HealthTech, and Enterprise SaaS sectors on ds.akuldravin.com.',
+    keywords: '17 Sectors ADCS, Citizen Services Directory, FinTech, AgriTech, LegalTech, HealthTech India',
+    breadcrumbName: '17 Sectors',
     faqs: [
       {
-        q: 'What are the 16 sectors powered by ADCS?',
-        a: 'They span e-Governance, FinTech, Cyber Cafe & QR Print, Business/Tax, Travel/IRCTC, Education, Loans/Insurance, AgriTech, Health, Legal, Real Estate, Solar/EV, and Digital Commerce.',
+        q: 'What are the 17 sectors powered by ADCS?',
+        a: 'They span e-Governance, Cyber Cafe & QR Print, Business/Tax, Documents, Utility Bills, Travel/IRCTC, Property, Rental, Construction, CCTV Security, Courier, Loans, Insurance, IT/SaaS, Legal Consulting, Education, and Vedic Astrology.',
       },
     ],
   },
   '/search': {
     title: 'Universal Smart Search — Find Any Service, Form or Portal | ds.akuldravin.com',
     description:
-      'Instant AI-assisted search across 59+ government, FinTech, QR print, travel, business, and utility workflows.',
+      'Instant AI-assisted search across 17 sectors of citizen, FinTech, QR print, travel, business, and utility workflows.',
     keywords: 'ADCS Search, Find Government Form, Cyber Cafe Service Search',
     breadcrumbName: 'Smart Search',
     faqs: [
@@ -252,12 +283,13 @@ export const AutoSeoAeoHead: React.FC = () => {
 
   useEffect(() => {
     const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const readableSlug = cleanPath.replace(/^\/+/, '').replace(/\//g, ' · ').trim() || 'Portal';
     const seo = ROUTE_SEO_MAP[cleanPath] || {
-      title: `${cleanPath.replace(/\//g, ' · ').trim()} | Akul Dravin Digital Services (ds.akuldravin.com)`,
+      title: `${readableSlug.toUpperCase()} | Akul Dravin Digital Services (ds.akuldravin.com)`,
       description:
         'Akul Dravin Digital Services (ADCS) — Pay-First secured A-to-Z Citizen, FinTech, IRCTC, GST, and QR se PRINT platform.',
       keywords: 'Akul Dravin Digital Services, ADCS, ds.akuldravin.com, QR se PRINT',
-      breadcrumbName: cleanPath.replace(/\//g, ' ').trim() || 'Portal',
+      breadcrumbName: readableSlug,
       faqs: ROUTE_SEO_MAP['/'].faqs,
     };
 

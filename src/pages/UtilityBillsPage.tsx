@@ -20,7 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const UtilityBillsPage: React.FC = () => {
-  const { walletBalance, setWalletBalance, showToast, logAudit, recordJournalEntry, language } = useApp();
+  const { walletBalance, setWalletBalance, showToast, logAudit, recordJournalEntry, language, services, openApplyModal, openQuantumAI } = useApp();
   const [activeBiller, setActiveBiller] = useState<'electricity' | 'mobile' | 'dth' | 'fastag' | 'gas'>('electricity');
 
   const billerConfig: Record<'electricity' | 'mobile' | 'dth' | 'fastag' | 'gas', {
@@ -176,9 +176,10 @@ export const UtilityBillsPage: React.FC = () => {
         customerName: fetchedBill.consumerName,
         items: [{ title: `${activeBiller.toUpperCase()} BBPS Bill (${operator})`, price: fetchedBill.amount }]
       });
-      if (orderRes?.order?.id) {
+      const resolvedOrderId = orderRes?.order?.orderId || orderRes?.order?.id;
+      if (resolvedOrderId) {
         await apiClient.verifyPayment({
-          orderId: orderRes.order.id,
+          orderId: resolvedOrderId,
           paymentMethod: 'ADCS Wallet / BBPS',
           amount: fetchedBill.amount,
         });
@@ -244,53 +245,77 @@ export const UtilityBillsPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Zap size={14} />
-          <span>BHARAT BILL PAYMENT SYSTEM (BBPS) ASSISTED DESK • SIMULATION DEMO</span>
-        </div>
+        <img
+          src="/banners/fintech-superapp.jpg"
+          alt="Recharge and Utility Bill Pay"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Zap size={14} />
+            <span>BHARAT BILL PAYMENT SYSTEM (BBPS) ASSISTED DESK</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'उपयोगिता बिल भुगतान एवं फास्टैग' : 'Recharge & Utility Bill Pay'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Demonstration of bill lookup and simulated payment settlement across electricity boards, mobile operators, DTH, FASTag, and piped gas with sample GST-compliant receipts.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'उपयोगिता बिल भुगतान एवं फास्टैग' : 'Recharge & Utility Bill Pay'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Instant bill lookup and settlement across electricity boards, mobile operators, DTH, FASTag, and piped gas with GST-compliant ADCS receipts.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const billSvc = services.find((s) => s.category === 'bills') || services[0];
+                if (billSvc) openApplyModal(billSvc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Assisted New Connection / KYC</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Help me troubleshoot or verify my ${activeBiller} biller operator and consumer number via NPCI BBPS.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask QUANTUM AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Operator Selectors & Bill Fetcher */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.05)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         maxWidth: '780px',
         margin: '0 auto 3rem',
       }}>
         {/* Category Icons */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
           gap: '0.75rem',
           marginBottom: '2rem',
         }}>
@@ -344,13 +369,14 @@ export const UtilityBillsPage: React.FC = () => {
             <label className="form-label">
               {billerConfig[activeBiller].label}
             </label>
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <input
                 type="text"
                 className="form-input"
                 value={consumerNumber}
                 onChange={(e) => setConsumerNumber(e.target.value)}
                 placeholder={billerConfig[activeBiller].placeholder}
+                style={{ flex: '1 1 200px' }}
               />
               <button
                 onClick={handleFetchBill}
@@ -380,7 +406,7 @@ export const UtilityBillsPage: React.FC = () => {
                 <span style={{ fontSize: '0.75rem', color: '#047857', fontWeight: 600 }}>Due Date: {fetchedBill.dueDate}</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
                 <div>
                   <div style={{ color: '#64748B' }}>Consumer Name:</div>
                   <div style={{ fontWeight: 700, color: '#061A36' }}>{fetchedBill.consumerName}</div>
@@ -399,6 +425,8 @@ export const UtilityBillsPage: React.FC = () => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1rem',
                 paddingTop: '1rem',
                 borderTop: '1px solid #BBF7D0',
               }}>
@@ -492,11 +520,8 @@ export const UtilityBillsPage: React.FC = () => {
       </div>
 
       {/* Authorized National Utility & Payment Portals Strip */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '2rem',
-        background: '#F8FAFC',
-        border: '1px solid #E2E8F0',
-        borderRadius: '16px',
         padding: '1.25rem 1.5rem',
         display: 'flex',
         justifyContent: 'space-between',

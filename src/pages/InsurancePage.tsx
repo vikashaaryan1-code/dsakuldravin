@@ -20,7 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const InsurancePage: React.FC = () => {
-  const { services, showToast, logAudit, recordJournalEntry, uploadDocument, language } = useApp();
+  const { services, showToast, logAudit, recordJournalEntry, uploadDocument, language, openApplyModal, openQuantumAI } = useApp();
   const [activeType, setActiveType] = useState<'health' | 'term' | 'motor' | 'shop'>('health');
   const [proposerName, setProposerName] = useState('Vikram Malhotra');
   const [proposerPhone, setProposerPhone] = useState('9835012345');
@@ -158,60 +158,88 @@ export const InsurancePage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Shield size={14} />
-          <span>IRDAI AUTHORIZED PARTNER NETWORK & POLICY VAULT</span>
-        </div>
+        <img
+          src="/banners/fintech-superapp.jpg"
+          alt="Insurance Super Hub"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Shield size={14} />
+            <span>IRDAI AUTHORIZED PARTNER NETWORK &amp; POLICY VAULT</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'बीमा एवं मेडिक्लेम बाज़ार' : 'Insurance Super Hub'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-          Compare comprehensive family health mediclaim, term life, vehicle insurance, and shop/business coverage with cashless hospital networks.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'बीमा एवं मेडिक्लेम बाज़ार' : 'Insurance Super Hub'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Compare comprehensive family health mediclaim, term life, vehicle insurance, and shop/business coverage with cashless hospital networks.
+          </p>
 
-        {/* Regulatory Disclaimer */}
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.08)',
-          borderRadius: '10px',
-          padding: '0.75rem 1rem',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.65rem',
-          fontSize: '0.78rem',
-          color: '#E2E8F0',
-          maxWidth: '720px',
-        }}>
-          <AlertTriangle size={16} color="#F59E0B" style={{ flexShrink: 0 }} />
-          <span>
-            <strong>Insurance Solicitation Disclosure:</strong> Insurance products are solicited and serviced exclusively through IRDAI-licensed corporate agent / broker partners. Insurance is the subject matter of solicitation.
-          </span>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'insurance') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Assisted Policy / Claim Filing</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Compare ${activeType} insurance plans for age ${proposerAge} with ${sumInsured} cover, waiting periods, and cashless claim network.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Insurance AI</span>
+            </button>
+          </div>
+
+          {/* Regulatory Disclaimer */}
+          <div style={{
+            background: 'rgba(255, 255, 255, 0.08)',
+            borderRadius: '10px',
+            padding: '0.75rem 1rem',
+            border: '1px solid rgba(255, 255, 255, 0.15)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.65rem',
+            fontSize: '0.78rem',
+            color: '#E2E8F0',
+            maxWidth: '720px',
+          }}>
+            <AlertTriangle size={16} color="#F59E0B" style={{ flexShrink: 0 }} />
+            <span>
+              <strong>Insurance Solicitation Disclosure:</strong> Insurance products are solicited and serviced exclusively through IRDAI-licensed corporate agent / broker partners. Insurance is the subject matter of solicitation.
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Category Tabs */}
-      <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2.5rem', overflowX: 'auto' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
         {[
           { id: 'health', label: 'Health Mediclaim', icon: <Heart size={18} /> },
           { id: 'term', label: 'Term Life Insurance', icon: <Shield size={18} /> },
@@ -247,11 +275,8 @@ export const InsurancePage: React.FC = () => {
 
       {/* Proposer Intake Bar */}
       {!issuedPolicy && (
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '16px',
+        <div className="glass-3d-card" style={{
           padding: '1.25rem 1.5rem',
-          border: '1px solid #E2E8F0',
           marginBottom: '2rem',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -407,21 +432,18 @@ export const InsurancePage: React.FC = () => {
             {currentCategoryData.quotes.map((q, idx) => (
               <div
                 key={idx}
+                className="glass-3d-card"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
                   padding: '1.5rem',
-                  border: '1px solid #E2E8F0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   flexWrap: 'wrap',
                   gap: '1.5rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: 800, fontSize: '1.1rem', color: '#061A36' }}>{q.insurer}</span>
                     <span className="badge badge-gold">{q.tag}</span>
                   </div>
@@ -433,7 +455,7 @@ export const InsurancePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Annual Premium</div>
                     <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#061A36' }}>
@@ -475,12 +497,9 @@ export const InsurancePage: React.FC = () => {
       )}
 
       {/* Official IRDAI & Regulatory Insurance Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

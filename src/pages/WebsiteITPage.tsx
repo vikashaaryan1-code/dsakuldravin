@@ -19,7 +19,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const WebsiteITPage: React.FC = () => {
-  const { services, addToCart, showToast, logAudit, language } = useApp();
+  const { services, addToCart, showToast, logAudit, language, openApplyModal, openQuantumAI } = useApp();
   const [domainSearch, setDomainSearch] = useState('');
   const [domainTld, setDomainTld] = useState<'.in' | '.co.in' | '.com' | '.org'>('.in');
   const [checkedDomain, setCheckedDomain] = useState<string | null>(null);
@@ -106,46 +106,70 @@ export const WebsiteITPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Code2 size={14} />
-          <span>FULL-STACK WEB, CLOUD HOSTING & ENTERPRISE SAAS</span>
-        </div>
+        <img
+          src="/banners/business-gst.jpg"
+          alt="Web, Cloud and Software Marketplace"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Code2 size={14} />
+            <span>FULL-STACK WEB, CLOUD HOSTING &amp; ENTERPRISE SAAS</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'वेबसाइट, सॉफ्टवेयर एवं क्लाउड आईटी' : 'Web, Cloud & Software Marketplace'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Custom mobile-responsive websites, business domain registration, cloud VPS hosting, corporate email suites, and modular CRM/HRMS/ERP SaaS platforms.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'वेबसाइट, सॉफ्टवेयर एवं क्लाउड आईटी' : 'Web, Cloud & Software Marketplace'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Custom mobile-responsive websites, business domain registration, cloud VPS hosting, corporate email suites, and modular CRM/HRMS/ERP SaaS platforms.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'website-it') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Request Custom Website / SaaS</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Recommend the right website, domain, payment gateway, and cloud hosting stack for my business.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Tech Architect AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Domain Lookup Bar */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '1.75rem 2rem',
-        boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem)',
         marginBottom: '3rem',
       }}>
         <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', marginBottom: '0.75rem' }}>
@@ -154,9 +178,10 @@ export const WebsiteITPage: React.FC = () => {
         <div style={{ display: 'flex', gap: '0.75rem', maxWidth: '680px', flexWrap: 'wrap' }}>
           <div style={{
             flex: 1,
-            minWidth: '240px',
+            minWidth: 'min(100%, 240px)',
             display: 'flex',
             alignItems: 'center',
+            flexWrap: 'wrap',
             gap: '0.5rem',
             background: '#F8FAFC',
             padding: '0.6rem 1rem',
@@ -228,12 +253,10 @@ export const WebsiteITPage: React.FC = () => {
         {itPackages.map((pkg, idx) => (
           <div
             key={idx}
+            className="glass-3d-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
               padding: '2rem',
-              border: pkg.isPopular ? '2px solid #075ACB' : '1px solid #E2E8F0',
-              boxShadow: pkg.isPopular ? '0 12px 30px rgba(29, 78, 216, 0.12)' : '0 4px 16px rgba(0,0,0,0.04)',
+              border: pkg.isPopular ? '2px solid #075ACB' : undefined,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -269,14 +292,35 @@ export const WebsiteITPage: React.FC = () => {
               </div>
             </div>
 
-            <button
-              onClick={() => handleSelectPackage(pkg)}
-              className={pkg.isPopular ? 'btn-gold' : 'btn-primary'}
-              style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
-            >
-              <span>Add Package to Cart</span>
-              <ArrowRight size={15} />
-            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <button
+                onClick={() => handleSelectPackage(pkg)}
+                className={pkg.isPopular ? 'btn-gold' : 'btn-primary'}
+                style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
+              >
+                <span>Add Package to Cart</span>
+                <ArrowRight size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const baseSvc = services.find((s) => s.category === 'website-it') || services[0];
+                  if (baseSvc) {
+                    openApplyModal({
+                      ...baseSvc,
+                      title: pkg.title,
+                      basePrice: pkg.price,
+                      professionalFee: pkg.price,
+                      description: pkg.features.join(', '),
+                    });
+                  }
+                }}
+                className="btn-secondary btn-sm"
+                style={{ width: '100%', justifyContent: 'center' }}
+              >
+                Book Assisted Onboarding
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -298,12 +342,9 @@ export const WebsiteITPage: React.FC = () => {
       </div>
 
       {/* Authorized Registry & Cybersecurity Compliance Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

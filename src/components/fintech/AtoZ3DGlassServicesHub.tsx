@@ -779,7 +779,7 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
                 {selectedCategory === 'bbps' && 'NPCI BHARAT BILLPAY CERTIFIED'}
                 {selectedCategory === 'business' && 'MCA & GSTN AUTHORIZED CORPORATE SUITE'}
                 {selectedCategory === 'astrology' && 'VEDIC JYOTISH & KUNDLI RESEARCH KENDRA'}
-                {selectedCategory === 'loans-insurance' && 'PRE-APPROVED MUDRA & CASHLESS MEDICLAIM'}
+                {selectedCategory === 'loans-insurance' && 'MUDRA & HEALTH INSURANCE DESK (SUBJECT TO ELIGIBILITY)'}
                 {selectedCategory === 'travel' && 'IRCTC AUTHORIZED TRAVEL & AIRPORT DESK'}
                 {selectedCategory === 'cyber-education' && 'ONLINE EXAM FORMS & DOCUMENT REPOSITORIES'}
               </span>
@@ -808,16 +808,16 @@ export const AtoZ3DGlassServicesHub: React.FC<AtoZ3DGlassServicesHubProps> = ({
               {selectedCategory === 'bbps' && (language === 'hi' ? 'भारत बिल पे • बिजली बिल, मोबाइल रिचार्ज, गैस व फास्टैग' : 'BBPS Utility Hub • Electricity Bills, Recharges, LPG & FASTag')}
               {selectedCategory === 'business' && (language === 'hi' ? 'कंपनी रजिस्ट्रेशन, 15-अंकों का GSTIN व MSME उद्यम' : 'Corporate Suite • Pvt Ltd Company, 15-Digit GSTIN & MSME Udyam')}
               {selectedCategory === 'astrology' && (language === 'hi' ? 'वैदिक जन्म कुंडली, 36 गुण मिलान व नवग्रह शांति' : 'Vedic Astrology • 12-Bhava Janam Kundli, 36-Guna Match & Vastu')}
-              {selectedCategory === 'loans-insurance' && (language === 'hi' ? 'मुद्रा बिजनेस लोन व कैशलेस हेल्थ मेडिक्लेम पॉलिसी' : 'Pre-Approved Mudra Loans & ₹5L Cashless Health Insurance')}
+              {selectedCategory === 'loans-insurance' && (language === 'hi' ? 'मुद्रा बिजनेस लोन व हेल्थ मेडिक्लेम सहायता' : 'Mudra Loan Assistance & Health Insurance Desk')}
               {selectedCategory === 'travel' && (language === 'hi' ? 'आईआरसीटीसी तत्काल ट्रेन टिकट, फ्लाइट व वोल्वो बस' : 'Fast-Track IRCTC Tatkal Tickets, Flights & Volvo Luxury Buses')}
               {selectedCategory === 'cyber-education' && (language === 'hi' ? 'सरकारी नौकरी ऑनलाइन फॉर्म, एडमिट कार्ड व कलर प्रिंट' : 'Sarkari Job Forms, Admit Cards & High-Resolution Cyber Center')}
             </h2>
 
             <p style={{ fontSize: '0.86rem', color: '#CBD5E1', margin: 0, maxWidth: '780px', lineHeight: 1.55 }}>
-              {selectedCategory === 'all' && 'Akul Dravin Digital Services connects 59+ enterprise citizen and commercial facilities. Pick any service below to open the instant assisted workflow with customer special discount and official statutory invoice.'}
+              {selectedCategory === 'all' && `Akul Dravin Digital Services connects ${services.length}+ guided citizen and commercial facilities. Pick any service below to launch QUANTUM AI or guided workflow with itemized statutory fee separation and official ADCS invoice.`}
               {selectedCategory === 'government' && 'Instant assisted filing for Aadhaar updates, Form 49A PAN, Passport Tatkaal appointments, Driving Licenses, Ration cards, and direct benefit transfer welfare schemes.'}
               {selectedCategory === 'banking' && 'Instant bank transfers via IMPS, cash withdrawal via biometric Aadhaar ATM (AEPS), live voice alerts on UPI soundbox, and Brinks vault insured 24K digital gold.'}
-              {selectedCategory === 'bbps' && 'Pay electricity bills across 100+ state power boards, recharge mobile and DTH cards, book LPG cooking gas cylinders, and top-up NETC FASTag with zero convenience surcharge.'}
+              {selectedCategory === 'bbps' && 'Pay electricity bills across state power boards, recharge mobile and DTH cards, book LPG cooking gas cylinders, and top-up NETC FASTag with transparent statutory & convenience fee separation.'}
               {selectedCategory === 'business' && 'Launch your startup with MCA SPICe+ incorporation, obtain 15-digit GSTIN with first month return filing, secure Government MSME Udyam gold seal, and Class 3 DSC tokens.'}
               {selectedCategory === 'astrology' && 'Computerized 25-year predictive life horoscope, authentic 36-guna marriage compatibility, Kundli Dosha remedies, and certified laboratory energized Vedic gemstones.'}
               {selectedCategory === 'loans-insurance' && 'Paperless collateral-free business loans under PMMY Mudra scheme, comprehensive ₹5 Lakh family health insurance, and two-wheeler/car zero-depreciation coverage.'}

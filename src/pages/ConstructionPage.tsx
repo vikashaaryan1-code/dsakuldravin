@@ -20,7 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const ConstructionPage: React.FC = () => {
-  const { showToast, logAudit, submitApplication, addLead, language } = useApp();
+  const { showToast, logAudit, submitApplication, addLead, language, services, openApplyModal, openQuantumAI } = useApp();
 
   // Calculator State
   const [builtUpArea, setBuiltUpArea] = useState(1500); // in sq.ft
@@ -113,46 +113,70 @@ export const ConstructionPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Hammer size={14} />
-          <span>CIVIL INFRASTRUCTURE & 3D ARCHITECTURAL DESIGN</span>
-        </div>
+        <img
+          src="/banners/construction-boq.jpg"
+          alt="Construction and Architectural Design"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Hammer size={14} />
+            <span>CIVIL INFRASTRUCTURE &amp; 3D ARCHITECTURAL DESIGN</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'भवन निर्माण एवं वास्तु डिज़ाइन' : 'Construction Super Platform'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Turnkey residential & commercial construction, 2D/3D architectural house plans, municipal sanction drawings, milestone QA inspections, and structural engineering.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'भवन निर्माण एवं वास्तु डिज़ाइन' : 'Construction Super Platform'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Turnkey residential &amp; commercial construction, 2D/3D architectural house plans, municipal sanction drawings, milestone QA inspections, and structural engineering.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'construction') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Apply for 2D/3D Plan &amp; Sanction</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Estimate material quantities, municipal sanction checklist, and structural milestones for a ${builtUpArea} sq.ft (${floors} floors, ${grade} grade) project in ${projectCity}.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Architect AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* INTERACTIVE TURNKEY BOQ COST ESTIMATOR (Section 19) */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.06)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         marginBottom: '3.5rem',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -228,7 +252,7 @@ export const ConstructionPage: React.FC = () => {
 
             <div>
               <label className="form-label">Number of Floors (Storeys)</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.5rem' }}>
                 {[
                   { count: 1, label: 'G (Ground)' },
                   { count: 2, label: 'G + 1 (2 Floors)' },
@@ -255,8 +279,8 @@ export const ConstructionPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="form-label">Material & Finishing Specification Grade</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+              <label className="form-label">Material &amp; Finishing Specification Grade</label>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
                 {[
                   { grade: 'Standard', rate: '₹1,650/sq.ft', desc: 'Ultratech/ACC, Tata Tiscon, Kajaria standard' },
                   { grade: 'Premium', rate: '₹1,950/sq.ft', desc: 'Granite flooring, Jaquar bath, Teak doors' },
@@ -286,13 +310,9 @@ export const ConstructionPage: React.FC = () => {
           </div>
 
           {/* Results Box */}
-          <div style={{
-            background: 'linear-gradient(135deg, #061A36 0%, #031126 100%)',
-            borderRadius: '20px',
-            padding: '2rem',
+          <div className="glass-3d-shell" style={{
+            padding: 'clamp(1.25rem, 2.5vw, 2rem)',
             color: '#FFFFFF',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
-            boxShadow: '0 12px 40px rgba(10, 25, 47, 0.25)',
           }}>
             <div style={{ fontSize: '0.78rem', color: '#F59E0B', fontWeight: 700, textTransform: 'uppercase' }}>
               TOTAL ESTIMATED PROJECT COST:
@@ -303,7 +323,7 @@ export const ConstructionPage: React.FC = () => {
 
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
               gap: '1rem',
               padding: '1rem 0',
               borderTop: '1px solid rgba(255, 255, 255, 0.1)',
@@ -371,14 +391,11 @@ export const ConstructionPage: React.FC = () => {
       </div>
 
       {/* MILESTONE INSPECTION LIFECYCLE */}
-      <div style={{
-        background: '#F8FAFC',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 2.5vw, 2.5rem)',
       }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#061A36', marginBottom: '1.5rem', textAlign: 'center' }}>
-          Milestone Escrow & Quality Assurance Workflow
+          Milestone Escrow &amp; Quality Assurance Workflow
         </h3>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
@@ -390,7 +407,7 @@ export const ConstructionPage: React.FC = () => {
             { step: '05', title: 'Plaster, Flooring & Paint', pct: '15%' },
             { step: '06', title: 'Final QA & Handover', pct: '10%' },
           ].map(m => (
-            <div key={m.step} style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+            <div key={m.step} className="glass-3d-card" style={{ padding: '1.25rem' }}>
               <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#075ACB', marginBottom: '0.25rem' }}>{m.step}</div>
               <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#061A36' }}>{m.title}</div>
               <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '0.2rem' }}>Milestone Payout: {m.pct}</div>
@@ -400,12 +417,9 @@ export const ConstructionPage: React.FC = () => {
       </div>
 
       {/* Authorized Municipal Plan Approval & Building Code Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '2.5rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

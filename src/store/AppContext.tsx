@@ -32,6 +32,7 @@ import {
   ServiceBannerItem,
   LoginPanelKey,
   PermissionFlag,
+  DepartmentName,
   DigitalSevaTier,
   FamilyApplicantProfile,
   CorrectionRequest,
@@ -164,6 +165,8 @@ interface AppContextType {
   setIsApplyModalOpen: (open: boolean) => void;
   selectedServiceForApply: ServiceItem | null;
   openApplyModal: (service: ServiceItem) => void;
+  isTopPortalBarVisible: boolean;
+  toggleTopPortalBar: () => void;
 
   // Toast Notifications
   toasts: NotificationItem[];
@@ -222,6 +225,14 @@ interface AppContextType {
   hasPermission: (perm: PermissionFlag) => boolean;
   updateUserAccountAccess: (accountId: string, patch: Partial<AuthUserAccount>) => void;
   createManagedAccount: (account: Omit<AuthUserAccount, 'id'>) => void;
+  registerRetailerAccount: (payload: {
+    fullName: string;
+    shopName?: string;
+    phone: string;
+    email?: string;
+    password: string;
+    accountType?: 'customer' | 'cafe_operator' | 'vle_rural' | 'distributor';
+  }) => Promise<{ ok: boolean; message: string; user?: AuthUserAccount }>;
 
   // Mandatory Payment -> UTR + Transaction ID Gate & Verification
   utrPayments: UTRPaymentProof[];
@@ -290,7 +301,7 @@ export const defaultAppContextValue: AppContextType = {
     operatorName: 'Vikash Kumar',
     upiVpa: 'vikashaaryan@ptaxis',
     upiMerchantName: 'Vikash Kumar',
-    phone: '+91 98765 43210',
+    phone: '+91 92882 71791',
     address: 'ADCS Digital Seva & Cyber Cafe Counter, Patna',
     autoPrintEnabled: true,
     requireCounterApproval: false,
@@ -378,6 +389,8 @@ export const defaultAppContextValue: AppContextType = {
   setIsApplyModalOpen: () => {},
   selectedServiceForApply: null,
   openApplyModal: () => {},
+  isTopPortalBarVisible: false,
+  toggleTopPortalBar: () => {},
   toasts: [],
   showToast: () => {},
   doubleEntryJournals: initialDoubleEntryJournals,
@@ -414,6 +427,7 @@ export const defaultAppContextValue: AppContextType = {
   hasPermission: () => false,
   updateUserAccountAccess: () => {},
   createManagedAccount: () => {},
+  registerRetailerAccount: async () => ({ ok: false, message: 'Unavailable' }),
   utrPayments: [],
   submitUtrPayment: (p) => ({
     ...p,
@@ -563,7 +577,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     operatorName: 'Vikash Kumar',
     upiVpa: 'vikashaaryan@ptaxis',
     upiMerchantName: 'Vikash Kumar',
-    phone: '+91 98765 43210',
+    phone: '+91 92882 71791',
     address: 'ADCS Digital Seva & Cyber Cafe Counter, Patna',
     autoPrintEnabled: true,
     requireCounterApproval: false,
@@ -591,7 +605,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [qrShopConfig, setQrShopConfig] = useState<QRPrintShopConfig>(() => {
     try {
       const saved = localStorage.getItem('adcs_qr_print_shop');
-      return saved ? { ...DEFAULT_QR_SHOP_CONFIG, ...JSON.parse(saved) } : DEFAULT_QR_SHOP_CONFIG;
+      if (!saved) return DEFAULT_QR_SHOP_CONFIG;
+      const merged = { ...DEFAULT_QR_SHOP_CONFIG, ...JSON.parse(saved) };
+      if (!merged.phone || merged.phone === '+91 98765 43210') {
+        merged.phone = '+91 92882 71791';
+      }
+      return merged;
     } catch {
       return DEFAULT_QR_SHOP_CONFIG;
     }
@@ -760,7 +779,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [whiteLabelConfig, setWhiteLabelConfig] = useState<WhiteLabelConfig>(() => {
     try {
       const saved = localStorage.getItem('ad_whitelabel_config');
-      return saved ? { ...initialWhiteLabelConfig, ...JSON.parse(saved) } : initialWhiteLabelConfig;
+      if (!saved) return initialWhiteLabelConfig;
+      const merged = { ...initialWhiteLabelConfig, ...JSON.parse(saved) };
+      if (!merged.supportPhone || merged.supportPhone === '+91 98765 43210') {
+        merged.supportPhone = '+91 92882 71791';
+      }
+      return merged;
     } catch (e) {
       return initialWhiteLabelConfig;
     }
@@ -806,6 +830,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [selectedServiceForApply, setSelectedServiceForApply] = useState<ServiceItem | null>(null);
+  const [isTopPortalBarVisible, setIsTopPortalBarVisible] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('adcs_portals_bar_visible') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const toggleTopPortalBar = () => {
+    setIsTopPortalBarVisible(prev => {
+      const next = !prev;
+      try {
+        localStorage.setItem('adcs_portals_bar_visible', next ? 'true' : 'false');
+      } catch {}
+      return next;
+    });
+  };
   const [toasts, setToasts] = useState<NotificationItem[]>([]);
 
   // Sync to LocalStorage
@@ -865,7 +905,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let isMounted = true;
     const hydrateFromServer = async () => {
       try {
-        const [servicesRes, appsRes, stationsRes, leadsRes, empRes, invRes, qrShopRes, qrJobsRes] = await Promise.allSettled([
+        const [servicesRes, appsRes, stationsRes, leadsRes, empRes, invRes, qrShopRes, qrJobsRes, walletRes] = await Promise.allSettled([
           apiClient.getServices(),
           apiClient.getApplications(),
           apiClient.getWorkstations(),
@@ -873,7 +913,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           apiClient.getEmployees(),
           apiClient.getInventory(),
           apiClient.getQrPrintShop(),
-          apiClient.getQrPrintJobs()
+          apiClient.getQrPrintJobs(),
+          apiClient.getWalletLedger()
         ]);
 
         if (!isMounted) return;
@@ -924,7 +965,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
 
         if (qrShopRes.status === 'fulfilled' && qrShopRes.value?.shop) {
-          setQrShopConfig(prev => ({ ...prev, ...qrShopRes.value!.shop }));
+          const serverShop = qrShopRes.value!.shop;
+          setQrShopConfig(prev => ({
+            ...prev,
+            ...serverShop,
+            phone: (!serverShop.phone || serverShop.phone === '+91 98765 43210') ? '+91 92882 71791' : serverShop.phone,
+          }));
         }
 
         if (qrJobsRes.status === 'fulfilled' && qrJobsRes.value?.jobs?.length) {
@@ -933,6 +979,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const uniqueLocal = prev.filter(j => !seen.has(j.id));
             return [...qrJobsRes.value!.jobs, ...uniqueLocal];
           });
+        }
+
+        if (walletRes.status === 'fulfilled' && typeof walletRes.value?.balance === 'number') {
+          setWalletBalance(walletRes.value.balance);
         }
       } catch (err) {
         console.info('[AppContext] Server hydration skipped, running in sovereign local mode');
@@ -1990,16 +2040,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loginId: string,
     password: string
   ): Promise<{ ok: boolean; message: string; redirectTo?: string; user?: AuthUserAccount }> => {
-    const normalizedId = loginId.trim().toUpperCase();
+    const rawInput = loginId.trim();
+    const normalizedId = rawInput.toUpperCase();
+    const digitsOnly = rawInput.replace(/\D/g, '').slice(-10);
     const targetPanel = LOGIN_PANELS.find((p) => p.panelKey === panelKey);
 
     if (!normalizedId || !password) {
-      return { ok: false, message: 'Login ID and Password are required.' };
+      return { ok: false, message: 'Login ID / Mobile / Email and Password are required.' };
     }
 
-    const foundAccount = userAccounts.find(
-      (acc) => acc.loginId.toUpperCase() === normalizedId
-    );
+    const foundAccount = userAccounts.find((acc) => {
+      const idMatch = acc.loginId.toUpperCase() === normalizedId;
+      const phoneMatch = digitsOnly.length === 10 && String(acc.phone || '').replace(/\D/g, '').slice(-10) === digitsOnly;
+      const emailMatch = acc.email && String(acc.email).toLowerCase() === rawInput.toLowerCase();
+      return idMatch || phoneMatch || emailMatch;
+    });
 
     if (!foundAccount || foundAccount.password !== password) {
       logAudit(`Failed Panel Login Attempt (${normalizedId})`, `Panel: ${panelKey}`, 'Blocked');
@@ -2098,6 +2153,82 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     logAudit(`Provisioned Credentials (${created.loginId})`, `Panel: ${created.panelKey} • Dept: ${created.department}`);
     showToast('Account Provisioned', `${created.loginId} created and strictly locked to ${created.designation}.`, 'success');
+  };
+
+  const registerRetailerAccount = async (payload: {
+    fullName: string;
+    shopName?: string;
+    phone: string;
+    email?: string;
+    password: string;
+    accountType?: 'customer' | 'cafe_operator' | 'vle_rural' | 'distributor';
+  }): Promise<{ ok: boolean; message: string; user?: AuthUserAccount }> => {
+    const cleanPhone = String(payload.phone || '').replace(/\D/g, '').slice(-10);
+    if (cleanPhone.length !== 10 || payload.password.length < 6) {
+      return { ok: false, message: 'Enter valid 10-digit mobile number and 6+ character password.' };
+    }
+
+    let backendAccount: any = null;
+    try {
+      const res = await fetch('/api/auth/register-retailer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        return { ok: false, message: json?.message || 'Registration failed.' };
+      }
+      backendAccount = json.account;
+    } catch {
+      // Offline fallback creation cleanly below
+    }
+
+    const tierMap: Record<string, { role: UserRole; panelKey: LoginPanelKey; tier: DigitalSevaTier; prefix: string; desig: string; dept: DepartmentName }> = {
+      customer: { role: 'customer', panelKey: 'customer', tier: 'none', prefix: 'RET', desig: 'Free CSC Print Retailer / Citizen', dept: 'Retail & Citizen Services' },
+      cafe_operator: { role: 'cafe_operator', panelKey: 'cafe_operator', tier: 'none', prefix: 'CAFE', desig: 'Cyber Café Print Operator', dept: 'Kiosk & Print Operations' },
+      vle_rural: { role: 'vle', panelKey: 'vle_rural', tier: 'rural', prefix: 'VLE', desig: 'Rural CSC / VLE Print Operator', dept: 'Rural Digital Seva Kendra' },
+      distributor: { role: 'distributor', panelKey: 'distributor', tier: 'none', prefix: 'DIST', desig: 'Territory Distributor', dept: 'Distribution & Sub-VLE Network' },
+    };
+    const cfg = tierMap[payload.accountType || 'customer'] || tierMap.customer;
+    const generatedId = backendAccount?.loginId || `${cfg.prefix}-2026-${Math.floor(1000 + Math.random() * 8999)}`;
+
+    const newAcc: AuthUserAccount = backendAccount || {
+      id: `acc-${Date.now()}`,
+      loginId: generatedId,
+      password: payload.password,
+      name: payload.fullName,
+      fullName: payload.fullName,
+      phone: `+91 ${cleanPhone}`,
+      email: payload.email || `${generatedId.toLowerCase()}@ds.akuldravin.com`,
+      role: cfg.role,
+      panelKey: cfg.panelKey,
+      digitalSevaTier: cfg.tier,
+      designation: cfg.desig,
+      department: cfg.dept,
+      regionCode: 'ALL-IN',
+      status: 'Active',
+      walletBalance: 500,
+      permissions: ['view_services', 'process_applications', 'export_reports'],
+    };
+
+    setUserAccounts((prev) => {
+      const next = [newAcc, ...prev.filter((u) => u.loginId !== newAcc.loginId)];
+      try { localStorage.setItem('adcs_user_accounts', JSON.stringify(next)); } catch {}
+      return next;
+    });
+    setAuthenticatedUser(newAcc);
+    setCurrentRole(newAcc.role);
+    setActiveDigitalSevaTier(newAcc.digitalSevaTier);
+    setWalletBalance(newAcc.walletBalance);
+    try {
+      localStorage.setItem('adcs_auth_user', JSON.stringify(newAcc));
+      localStorage.setItem('adcs_seva_tier', newAcc.digitalSevaTier);
+    } catch {}
+
+    logAudit(`Retailer Self-Registered (${newAcc.loginId})`, `Role: ${newAcc.designation}`);
+    showToast('Free Retailer ID Activated!', `Login ID: ${newAcc.loginId} • Signed in cleanly.`, 'success');
+    return { ok: true, message: 'Registered and signed in.', user: newAcc };
   };
 
   const submitUtrPayment = (
@@ -2314,6 +2445,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsApplyModalOpen,
         selectedServiceForApply,
         openApplyModal,
+        isTopPortalBarVisible,
+        toggleTopPortalBar,
         toasts,
         showToast,
         doubleEntryJournals,
@@ -2350,6 +2483,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         hasPermission,
         updateUserAccountAccess,
         createManagedAccount,
+        registerRetailerAccount,
         utrPayments,
         submitUtrPayment,
         verifyUtrPayment,

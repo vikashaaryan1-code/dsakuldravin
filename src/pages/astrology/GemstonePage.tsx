@@ -164,7 +164,7 @@ export const GemstonePage: React.FC = () => {
         {/* Gemstone Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
           gap: '24px'
         }}>
           {gemstonesList.map((gem, idx) => (
@@ -201,7 +201,7 @@ export const GemstonePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', background: '#0F172A', padding: '12px', borderRadius: '10px', fontSize: '12px', marginBottom: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px', background: '#0F172A', padding: '12px', borderRadius: '10px', fontSize: '12px', marginBottom: '14px' }}>
                   <div>
                     <span style={{ color: '#94A3B8' }}>धारण उंगली:</span>
                     <div style={{ fontWeight: 600, color: '#FFFFFF' }}>{gem.fingerHi}</div>

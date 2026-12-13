@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../store/AppContext';
+import { ScannableQRImage } from '../common/ScannableQRImage';
 import { 
   Smartphone, 
   Zap, 
@@ -1111,11 +1112,11 @@ export const FintechSuperAppGrid: React.FC = () => {
           <div>
             <div style={{ fontWeight: 900, fontSize: '0.98rem', color: '#78350F' }}>
               {language === 'hi' 
-                ? '🎉 हर बिल भुगतान एवं सरकारी सेवा पर ₹50 - ₹500 तक का कैशबैक रिवॉर्ड!'
-                : '🎉 Guaranteed ₹50 to ₹500 Cashback Scratch Cards on every bill payment & citizen service!'}
+                ? '🎉 योग्य डिजिटल सेवाओं व बिल भुगतान पर ₹25–₹50 या 10% तक ग्राहक छूट उपलब्ध (नियम व शर्तें लागू)!'
+                : '🎉 Eligible ADCS Customer Discounts (₹25, ₹50, or up to 10%) available per service fee structure.'}
             </div>
             <div style={{ fontSize: '0.78rem', color: '#92400E', marginTop: '0.2rem' }}>
-              Directly credited to your ADCS Kendra Wallet • Zero transaction charges on RuPay UPI.
+              Transparent ledger-backed settlement • Service fee & statutory govt fees billed separately.
             </div>
           </div>
         </div>
@@ -1197,7 +1198,7 @@ export const FintechSuperAppGrid: React.FC = () => {
               gap: '0.35rem'
             }}>
               <QrCode size={14} />
-              <span>OFFICIAL PAYTM & BHARAT UPI STAND</span>
+              <span>ADCS VERIFIED BHARAT UPI QR</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
@@ -1264,48 +1265,12 @@ export const FintechSuperAppGrid: React.FC = () => {
                 />
               </div>
             ) : (
-              <div style={{
-                display: 'inline-block',
-                padding: '1.25rem',
-                background: '#FFFFFF',
-                borderRadius: '20px',
-                border: '2px solid #075ACB',
-                boxShadow: '0 8px 24px rgba(7, 90, 203, 0.15)',
-                marginBottom: '1.25rem'
-              }}>
-                <svg width="200" height="200" viewBox="0 0 200 200">
-                  <rect width="200" height="200" fill="#FFFFFF" />
-                  {/* QR corner blocks */}
-                  <rect x="15" y="15" width="55" height="55" rx="8" fill="#061A36" />
-                  <rect x="25" y="25" width="35" height="35" rx="4" fill="#FFFFFF" />
-                  <rect x="33" y="33" width="19" height="19" rx="2" fill="#075ACB" />
-
-                  <rect x="130" y="15" width="55" height="55" rx="8" fill="#061A36" />
-                  <rect x="140" y="25" width="35" height="35" rx="4" fill="#FFFFFF" />
-                  <rect x="148" y="33" width="19" height="19" rx="2" fill="#075ACB" />
-
-                  <rect x="15" y="130" width="55" height="55" rx="8" fill="#061A36" />
-                  <rect x="25" y="140" width="35" height="35" rx="4" fill="#FFFFFF" />
-                  <rect x="33" y="148" width="19" height="19" rx="2" fill="#075ACB" />
-
-                  {/* Central brand emblem */}
-                  <circle cx="100" cy="100" r="22" fill="#075ACB" />
-                  <text x="100" y="106" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900" fontFamily="sans-serif">AD</text>
-
-                  {/* Data Matrix Dots */}
-                  <rect x="80" y="20" width="10" height="10" fill="#061A36" />
-                  <rect x="100" y="25" width="10" height="10" fill="#075ACB" />
-                  <rect x="85" y="45" width="10" height="10" fill="#061A36" />
-                  <rect x="105" y="55" width="10" height="10" fill="#075ACB" />
-                  <rect x="25" y="85" width="10" height="10" fill="#061A36" />
-                  <rect x="45" y="100" width="10" height="10" fill="#075ACB" />
-                  <rect x="140" y="85" width="10" height="10" fill="#061A36" />
-                  <rect x="160" y="100" width="10" height="10" fill="#075ACB" />
-                  <rect x="85" y="140" width="10" height="10" fill="#061A36" />
-                  <rect x="105" y="155" width="10" height="10" fill="#075ACB" />
-                  <rect x="140" y="140" width="10" height="10" fill="#061A36" />
-                  <rect x="160" y="155" width="10" height="10" fill="#075ACB" />
-                </svg>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
+                <ScannableQRImage
+                  value={`upi://pay?pa=${encodeURIComponent(merchantVpa)}&pn=${encodeURIComponent(merchantName)}&cu=INR`}
+                  size={200}
+                  caption={`UPI ID: ${merchantVpa}`}
+                />
               </div>
             )}
 

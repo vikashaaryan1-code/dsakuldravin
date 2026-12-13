@@ -21,9 +21,13 @@ import {
   Coins,
   Code2,
   QrCode,
+  Layers,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { ADCSLogo } from '../branding';
 import { ADCS_BRAND_IDENTITY } from '../../config/brandAssets';
+import { serviceCategories } from '../../data/servicesData';
 
 export const GlassNavbar: React.FC = () => {
   const {
@@ -33,6 +37,8 @@ export const GlassNavbar: React.FC = () => {
     setIsQuantumAIOpen,
     setIsTrackerOpen,
     setIsAuthModalOpen,
+    isTopPortalBarVisible,
+    toggleTopPortalBar,
     currentRole,
     language,
     setLanguage,
@@ -68,6 +74,7 @@ export const GlassNavbar: React.FC = () => {
     { name: 'Government & Citizen Docs', path: '/government', desc: 'PAN, Passport, Birth/Domicile & Assisted Filing' },
     { name: 'Cyber Café Station', path: '/cyber-cafe', desc: 'PC Booking, Online Forms, Scanning & Printing' },
     { name: 'QR se PRINT (Auto Cloud Print)', path: '/qr-print', desc: 'Scan QR, Upload Docs, Pay UPI & Instant Auto-Print' },
+    { name: 'CSC Print & Photo Studio (PVC / BG Remover)', path: '/csc-print-studio', desc: 'Passport Photo Sheet, BG Remover, 20-50KB Exam Resizer & CR80 PVC Slicer' },
     { name: 'Business Setup & Compliance', path: '/business', desc: 'Pvt Ltd, LLP, GST, MSME, DSC & Accounting' },
     { name: 'Document Vault & Studio', path: '/documents', desc: 'Certificates, Official Letterheads & Verified PDFs' },
     { name: 'Recharge & Utility Bills', path: '/bills', desc: 'Electricity, FASTag, Gas & Mobile BBPS Receipts' },
@@ -185,7 +192,7 @@ export const GlassNavbar: React.FC = () => {
                 whiteSpace: 'nowrap',
               }}
             >
-              <span>{language === 'en' ? '16 Sectors' : '16 सेक्टर'}</span>
+              <span>{language === 'en' ? `${serviceCategories.length} Sectors` : `${serviceCategories.length} सेक्टर`}</span>
               <ChevronDown size={14} style={{ transform: servicesDropdownOpen ? 'rotate(180deg)' : 'none', transition: '0.18s' }} />
             </button>
 
@@ -490,6 +497,39 @@ export const GlassNavbar: React.FC = () => {
             {language === 'hi' ? 'लॉगिन' : 'Login'}
           </button>
 
+          {/* 3D Glass Toggle Button to Show/Hide Top Portals Bar */}
+          <button
+            type="button"
+            onClick={toggleTopPortalBar}
+            aria-pressed={isTopPortalBarVisible}
+            title={isTopPortalBarVisible ? (language === 'hi' ? 'ऊपरी पोर्टल बार छिपाएँ' : 'Hide Top Portals Bar') : (language === 'hi' ? 'ऊपरी ADCS पोर्टल्स बार दिखाएँ' : 'Show ADCS Portals Bar')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.32rem',
+              padding: '0.42rem 0.72rem',
+              borderRadius: '10px',
+              background: isTopPortalBarVisible
+                ? 'linear-gradient(135deg, rgba(214, 161, 43, 0.92) 0%, rgba(243, 212, 119, 0.95) 100%)'
+                : 'linear-gradient(135deg, rgba(6, 26, 54, 0.9) 0%, rgba(7, 90, 203, 0.85) 100%)',
+              color: isTopPortalBarVisible ? '#061A36' : '#F3D477',
+              border: '1px solid rgba(243, 212, 119, 0.55)',
+              boxShadow: isTopPortalBarVisible
+                ? '0 6px 18px rgba(214, 161, 43, 0.35), inset 0 1px 1px rgba(255,255,255,0.6)'
+                : '0 6px 18px rgba(7, 90, 203, 0.28), inset 0 1px 1px rgba(255,255,255,0.28)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              fontWeight: 800,
+              fontSize: '0.76rem',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <Layers size={14} />
+            <span className="hide-mobile">{language === 'hi' ? (isTopPortalBarVisible ? 'छिपाएँ' : 'पोर्टल्स') : (isTopPortalBarVisible ? 'Hide Bar' : 'Portals')}</span>
+            {isTopPortalBarVisible ? <EyeOff size={13} /> : <Eye size={13} />}
+          </button>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -519,6 +559,29 @@ export const GlassNavbar: React.FC = () => {
             gap: '0.45rem',
           }}
         >
+          {/* Mobile 3D Glass Top Portals Bar Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              toggleTopPortalBar();
+              setMobileMenuOpen(false);
+            }}
+            className="glass-3d-btn-primary"
+            style={{
+              width: '100%',
+              justifyContent: 'space-between',
+              padding: '0.62rem 0.9rem',
+              borderRadius: '12px',
+              marginBottom: '0.25rem',
+            }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+              <Layers size={15} />
+              <span>{language === 'hi' ? (isTopPortalBarVisible ? 'ऊपरी ADCS पोर्टल्स बार छिपाएँ' : 'ऊपरी ADCS पोर्टल्स बार दिखाएँ') : (isTopPortalBarVisible ? 'Hide Top ADCS Portals Bar' : 'Show Top ADCS Portals Bar')}</span>
+            </span>
+            {isTopPortalBarVisible ? <EyeOff size={15} /> : <Eye size={15} />}
+          </button>
+
           {/* Mobile Language Switcher Strip */}
           <div
             style={{

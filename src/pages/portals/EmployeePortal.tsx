@@ -164,12 +164,10 @@ export const EmployeePortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '2.25rem 2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -177,8 +175,8 @@ export const EmployeePortal: React.FC = () => {
         gap: '1.5rem',
       }}>
         <div>
-          <span className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>OPERATIONS & REVIEWER DESK</span>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
+          <span className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>OPERATIONS &amp; REVIEWER DESK</span>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
             Officer Queue: Rahul Sharma
           </h1>
           <p style={{ fontSize: '0.92rem', color: '#CBD5E1', margin: 0 }}>
@@ -187,19 +185,19 @@ export const EmployeePortal: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '0.85rem 1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+          <div className="glass-3d-panel" style={{ padding: '0.85rem 1.25rem', textAlign: 'center' }}>
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#F59E0B' }}>
               {applications.filter(a => a.status !== 'DELIVERED' && a.status !== 'CLOSED' && a.status !== 'Completed').length}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>Active in Queue</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '0.85rem 1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+          <div className="glass-3d-panel" style={{ padding: '0.85rem 1.25rem', textAlign: 'center' }}>
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#EF4444' }}>
               {applications.filter(a => a.status === 'CORRECTION_REQUIRED').length}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>Under Correction</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '0.85rem 1.25rem', borderRadius: '14px', textAlign: 'center' }}>
+          <div className="glass-3d-panel" style={{ padding: '0.85rem 1.25rem', textAlign: 'center' }}>
             <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#10B981' }}>100%</div>
             <div style={{ fontSize: '0.72rem', color: '#CBD5E1' }}>SLA Target</div>
           </div>
@@ -213,11 +211,8 @@ export const EmployeePortal: React.FC = () => {
         gap: '2rem',
       }} className="hero-grid">
         {/* Left: Assigned Application Queue */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '1.75rem',
-          border: '1px solid #E2E8F0',
+        <div className="glass-3d-card" style={{
+          padding: '1.5rem',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
@@ -291,11 +286,8 @@ export const EmployeePortal: React.FC = () => {
 
         {/* Right: Selected Application Scrutiny Workspace */}
         {selectedApp ? (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
-            padding: '2rem',
-            border: '1px solid #E2E8F0',
+          <div className="glass-3d-card" style={{
+            padding: 'clamp(1.25rem, 3vw, 2rem)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.5rem',
@@ -331,7 +323,7 @@ export const EmployeePortal: React.FC = () => {
               {/* The 4 Enterprise Identifiers */}
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, 1fr)',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                 gap: '0.75rem',
                 background: '#F8FAFC',
                 borderRadius: '12px',
@@ -366,7 +358,7 @@ export const EmployeePortal: React.FC = () => {
 
             {/* Uploaded Documents Scrutiny List */}
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.6rem' }}>
                 <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
                   Attached Documents & Digests:
                 </h4>
@@ -408,6 +400,8 @@ export const EmployeePortal: React.FC = () => {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.5rem',
                         fontSize: '0.8rem',
                       }}
                     >
@@ -436,6 +430,8 @@ export const EmployeePortal: React.FC = () => {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.5rem',
                         fontSize: '0.82rem',
                       }}
                     >
@@ -659,7 +655,7 @@ export const EmployeePortal: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
               <button type="button" onClick={() => setIsCorrectionModalOpen(false)} className="btn-outline btn-sm">
                 Cancel
               </button>
@@ -739,7 +735,7 @@ export const EmployeePortal: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
               <button type="button" onClick={() => setIsExternalRefModalOpen(false)} className="btn-outline btn-sm">
                 Cancel
               </button>
@@ -810,7 +806,7 @@ export const EmployeePortal: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
               <button type="button" onClick={() => setIsDeliveryModalOpen(false)} className="btn-outline btn-sm">
                 Cancel
               </button>

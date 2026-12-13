@@ -120,21 +120,18 @@ export const InstructorPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #312E81 60%, #4338CA 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '1.5rem',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
             <span style={{ background: '#F59E0B', color: '#000000', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 800 }}>
               ADCS ACADEMY
             </span>
@@ -142,7 +139,7 @@ export const InstructorPortal: React.FC = () => {
               MASTER INSTRUCTOR
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
             Dr. Alok Nath Verma • Academy Dean
           </h1>
           <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
@@ -152,23 +149,23 @@ export const InstructorPortal: React.FC = () => {
 
         {/* Stats */}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.08)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Total Enrolled</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#38BDF8' }}>{totalEnrolled.toLocaleString('en-IN')} Students</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.08)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Certificates Issued</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#10B981' }}>{totalCertified.toLocaleString('en-IN')} Validated</div>
           </div>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '2rem' }}>
         {/* Left: Published Courses Catalogue */}
-        <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid #E2E8F0', padding: '2rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+        <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-              Curriculum & Course Tracks
+              Curriculum &amp; Course Tracks
             </h3>
             <span style={{ fontSize: '0.8rem', color: '#4338CA', background: '#EEF2FF', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: 700 }}>
               {courses.length} Active Tracks
@@ -178,7 +175,7 @@ export const InstructorPortal: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {courses.map(crs => (
               <div key={crs.id} style={{ border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1rem', background: '#F8FAFC' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
                   <div style={{ fontWeight: 800, color: '#0F172A', fontSize: '0.95rem' }}>
                     {crs.title}
                   </div>
@@ -191,7 +188,7 @@ export const InstructorPortal: React.FC = () => {
                   <span>📚 {crs.modules} Modules</span>
                   <span>🎯 Pass: {crs.passingGrade}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: '#334155', borderTop: '1px dashed #CBD5E1', paddingTop: '0.4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.76rem', color: '#334155', borderTop: '1px dashed #CBD5E1', paddingTop: '0.4rem' }}>
                   <span>Enrolled: <strong>{crs.enrolled}</strong></span>
                   <span>Certified: <strong style={{ color: '#059669' }}>{crs.certified}</strong></span>
                 </div>
@@ -201,7 +198,7 @@ export const InstructorPortal: React.FC = () => {
         </div>
 
         {/* Right: Question Bank & Exam Config */}
-        <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid #E2E8F0', padding: '2rem' }}>
+        <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem' }}>
             Examination Question Bank Manager
           </h3>
@@ -239,7 +236,7 @@ export const InstructorPortal: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.75rem' }}>
               <div>
                 <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '0.2rem' }}>Option A:</label>
                 <input
@@ -316,7 +313,7 @@ export const InstructorPortal: React.FC = () => {
                     fontSize: '0.78rem',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#4338CA', marginBottom: '0.2rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', fontWeight: 700, color: '#4338CA', marginBottom: '0.2rem' }}>
                     <span>{q.id} • {q.courseId}</span>
                     <span style={{ color: '#059669' }}>Answer: Option {q.correct}</span>
                   </div>

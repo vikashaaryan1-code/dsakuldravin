@@ -1,4 +1,5 @@
 import { AtoZ3DGlassServicesHub } from '../components/fintech/AtoZ3DGlassServicesHub';
+import { LandingQRPrintWidget } from '../components/fintech/LandingQRPrintWidget';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../store/AppContext';
@@ -64,6 +65,7 @@ export const FintechSuperAppPage: React.FC = () => {
     recordJournalEntry, 
     language,
     services,
+    openApplyModal,
     openQuantumAI,
     setIsQuantumAIOpen,
     setIsTrackerOpen,
@@ -268,7 +270,7 @@ export const FintechSuperAppPage: React.FC = () => {
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
   const [qrViewMode, setQrViewMode] = useState<'standee' | 'code'>('standee');
   const [copiedUpi, setCopiedUpi] = useState<boolean>(false);
-  const [scratchRevealed, setScratchRevealed] = useState<boolean>(false);
+  const [savingsServiceFee, setSavingsServiceFee] = useState<number>(299);
 
   const handleCopyUpi = () => {
     navigator.clipboard?.writeText('vikashaaryan@ptaxis');
@@ -280,7 +282,7 @@ export const FintechSuperAppPage: React.FC = () => {
   const merchantName = 'Vikash Kumar';
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC', paddingBottom: '5rem' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--adcs-background)', paddingBottom: '5rem' }}>
       {/* 1. SIGNATURE PHONEPE & PAYTM APP HEADER */}
       <div style={{
         background: 'linear-gradient(135deg, #061A36 0%, #075ACB 50%, #5B21B6 100%)',
@@ -555,27 +557,29 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* ========================================================= */}
         {activeTab === 'superapp' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {/* Promo Banner Card */}
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '1.75rem 2rem',
-              boxShadow: '0 8px 24px rgba(3, 17, 38, 0.06)',
-              border: '1px solid #E2E8F0',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1.25rem'
-            }}>
+            {/* Direct QR Scan • Upload • Customize • Pay & Auto-Print Widget */}
+            <LandingQRPrintWidget />
+
+            {/* Unified Indian FinTech Ecosystem Card */}
+            <div
+              className="glass-3d-card"
+              style={{
+                padding: '1.75rem 2rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1.25rem'
+              }}
+            >
               <div>
-                <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#075ACB', background: '#EFF6FF', padding: '0.25rem 0.75rem', borderRadius: '999px' }}>
-                  {language === 'hi' ? 'त्वरित निपटान • 0% सुविधा शुल्क' : 'INSTANT SETTLEMENT • 0% CONVENIENCE FEE'}
+                <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#075ACB', background: 'var(--adcs-info-bg)', padding: '0.25rem 0.75rem', borderRadius: '999px' }}>
+                  {language === 'hi' ? 'सत्यापित लेज़र • पारदर्शी शुल्क विवरण' : 'VERIFIED LEDGER • TRANSPARENT FEE BREAKDOWN'}
                 </span>
-                <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#061A36', marginTop: '0.45rem', marginBottom: '0.35rem' }}>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--adcs-text)', marginTop: '0.45rem', marginBottom: '0.35rem' }}>
                   {language === 'hi' ? 'एकीकृत भारतीय फिनटेक व डिजिटल सेवा केंद्र' : 'Unified Indian FinTech Ecosystem'}
                 </h2>
-                <p style={{ color: '#64748B', fontSize: '0.92rem', maxWidth: '580px', margin: 0 }}>
+                <p style={{ color: 'var(--adcs-muted)', fontSize: '0.92rem', maxWidth: '580px', margin: 0 }}>
                   {language === 'hi' ? 'मनी ट्रांसफर (DMT), आधार एटीएम (AEPS) निकासी, भारत बिल पे (BBPS), लाइव साउंडबॉक्स वॉइस अलर्ट एवं डेवलपर API गेटवे।' : 'Manage Money Transfers (DMT), Aadhaar Cashout (AEPS), Bharat Bill Payments (BBPS), Live Soundbox Voice Notifications, and Plug-and-Play API Keys.'}
                 </p>
               </div>
@@ -598,104 +602,147 @@ export const FintechSuperAppPage: React.FC = () => {
               </div>
             </div>
 
-                        {/* Paytm Cashback & Scratch Cards Section */}
-            <div style={{
-              background: 'linear-gradient(135deg, #002E6E 0%, #075ACB 50%, #00BAF2 100%)',
-              borderRadius: '24px',
-              padding: '1.75rem 2rem',
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1.5rem',
-              boxShadow: '0 12px 30px rgba(0, 46, 110, 0.25)',
-              border: '2px solid rgba(0, 186, 242, 0.4)'
-            }}>
-              <div style={{ maxWidth: '520px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                  <span style={{ background: '#F3D477', color: '#002E6E', fontWeight: 900, padding: '2px 8px', borderRadius: '999px', fontSize: '0.72rem' }}>
-                    PAYTM CASHBACK & OFFERS
+            {/* ADCS Ledger Discount & Customer Savings Desk */}
+            <div
+              className="glass-3d-shell"
+              style={{
+                padding: '1.75rem 2rem',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '1.5rem',
+                border: '1.5px solid rgba(0, 186, 242, 0.42)'
+              }}
+            >
+              <div style={{ flex: '1 1 320px', maxWidth: '540px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
+                  <span style={{ background: '#F3D477', color: '#061A36', fontWeight: 900, padding: '2px 10px', borderRadius: '999px', fontSize: '0.72rem' }}>
+                    ADCS LEDGER TRANSPARENCY
                   </span>
-                  <span style={{ fontSize: '0.76rem', color: '#E2E8F0' }}>🎉 Guaranteed Win</span>
+                  <span style={{ fontSize: '0.76rem', color: '#BAE6FD', fontWeight: 700 }}>
+                    Itemized GST &amp; 0% Statutory Markup
+                  </span>
                 </div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 900, margin: '0 0 0.35rem 0', color: '#FFFFFF' }}>
-                  {language === 'hi' ? 'पेटीएम स्क्रैच कार्ड • फ्लैट ₹50 तक की छूट जीतें!' : 'Paytm Scratch Card • Win up to ₹50 Customer Discount!'}
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 0.4rem 0', color: '#FFFFFF' }}>
+                  {language === 'hi'
+                    ? 'ADCS लेज़र छूट एवं ग्राहक बचत डेस्क'
+                    : 'ADCS Ledger Discount & Customer Savings Desk'}
                 </h3>
-                <p style={{ fontSize: '0.86rem', color: '#E0F2FE', margin: 0, lineHeight: 1.5 }}>
-                  {language === 'hi' 
-                    ? 'स्क्रैच कार्ड पर क्लिक करके अपना डिस्काउंट कोड रिवील करें और किसी भी सरकारी या नागरिक सेवा में तुरंत छूट प्राप्त करें।' 
-                    : 'Click to scratch and reveal your special concession code. Apply instantly for flat discount on any citizen service.'}
+                <p style={{ fontSize: '0.86rem', color: '#E0F2FE', margin: '0 0 0.9rem 0', lineHeight: 1.55 }}>
+                  {language === 'hi'
+                    ? 'सरकारी पोर्टल शुल्क पर 0% अतिरिक्त मार्कअप। वैध नागरिकों और रिटेलरों को पारदर्शी सेवा-शुल्क में ₹50 तक लेज़र छूट व 18% GST इनवॉइस प्राप्त होता है।'
+                    : 'Zero hidden markup on statutory government fees. Verified citizens and Kendra users see itemized facilitation fees, 18% ITC-eligible GST, and eligible ledger rebates directly on receipts.'}
                 </p>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  <Link
+                    to="/pricing"
+                    className="glass-3d-btn-gold"
+                    style={{ minHeight: '38px', padding: '0.48rem 1rem', fontSize: '0.8rem', textDecoration: 'none' }}
+                  >
+                    <span>{language === 'hi' ? 'पारदर्शी शुल्क सूची देखें' : 'View Verified Tariff Index'}</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => openQuantumAI('Show me the itemized fee breakdown, statutory govt fee, GST and eligible ledger savings for PAN, GST or Passport.')}
+                    className="glass-3d-panel"
+                    style={{
+                      padding: '0.48rem 0.95rem',
+                      borderRadius: '12px',
+                      color: '#FFFFFF',
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                    }}
+                  >
+                    <Sparkles size={14} color="#F3D477" />
+                    <span>{language === 'hi' ? 'AI से शुल्क जांचें' : 'Ask AI Fee Breakdown'}</span>
+                  </button>
+                </div>
               </div>
 
-              {/* Scratch Card Box */}
+              {/* Interactive Eligible Fee-Breakdown Calculator Panel */}
               <div
-                onClick={() => {
-                  if (!scratchRevealed) {
-                    setScratchRevealed(true);
-                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-                    showToast('🎉 You Won Discount!', 'Code PAYTM50 unlocked! Flat ₹50 off on next application.', 'success');
-                  }
-                }}
+                className="glass-3d-panel"
                 style={{
-                  width: '180px',
-                  height: '110px',
-                  borderRadius: '16px',
-                  background: scratchRevealed 
-                    ? 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)' 
-                    : 'linear-gradient(135deg, #F3D477 0%, #F59E0B 100%)',
-                  color: scratchRevealed ? '#065F46' : '#002E6E',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: scratchRevealed ? 'default' : 'pointer',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-                  border: scratchRevealed ? '2px dashed #059669' : '2px dashed #B45309',
-                  textAlign: 'center',
-                  padding: '0.75rem',
-                  userSelect: 'none',
-                  transition: 'transform 0.18s ease'
+                  flex: '1 1 280px',
+                  maxWidth: '370px',
+                  padding: '1.1rem 1.25rem',
+                  color: '#FFFFFF',
                 }}
-                title={scratchRevealed ? 'Code Unlocked!' : 'Click to Scratch & Win'}
               >
-                {scratchRevealed ? (
-                  <>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800 }}>🎉 CONGRATULATIONS!</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 900, letterSpacing: '0.06em', margin: '0.2rem 0' }}>PAYTM50</div>
-                    <div style={{ fontSize: '0.68rem' }}>Flat ₹50 Instant Discount</div>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles size={24} color="#002E6E" />
-                    <div style={{ fontSize: '0.84rem', fontWeight: 900, marginTop: '0.3rem' }}>SCRATCH HERE</div>
-                    <div style={{ fontSize: '0.66rem', opacity: 0.9 }}>👉 Click to Reveal</div>
-                  </>
-                )}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#F3D477' }}>LIVE FEE BREAKDOWN PREVIEW</span>
+                  <div style={{ display: 'flex', gap: '0.3rem' }}>
+                    {[199, 299, 999].map((amt) => (
+                      <button
+                        key={amt}
+                        type="button"
+                        onClick={() => setSavingsServiceFee(amt)}
+                        style={{
+                          padding: '0.18rem 0.5rem',
+                          borderRadius: '6px',
+                          fontSize: '0.68rem',
+                          fontWeight: 800,
+                          background: savingsServiceFee === amt ? '#F3D477' : 'rgba(255,255,255,0.12)',
+                          color: savingsServiceFee === amt ? '#061A36' : '#E2E8F0',
+                        }}
+                      >
+                        ₹{amt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {(() => {
+                  const eligibleRebate = savingsServiceFee >= 999 ? 50 : savingsServiceFee >= 299 ? 25 : 15;
+                  const netService = Math.max(0, savingsServiceFee - eligibleRebate);
+                  const gstPart = Math.round(netService * 0.18);
+                  return (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', fontSize: '0.78rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#CBD5E1' }}>
+                        <span>ADCS Facilitation Fee:</span>
+                        <strong>₹{savingsServiceFee}</strong>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#BAE6FD' }}>
+                        <span>Govt Portal Fee (Pass-Through):</span>
+                        <strong>0% Markup</strong>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#34D399' }}>
+                        <span>Eligible Ledger Savings:</span>
+                        <strong>-₹{eligibleRebate}</strong>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#CBD5E1' }}>
+                        <span>GST (18% ITC Eligible):</span>
+                        <strong>₹{gstPart}</strong>
+                      </div>
+                      <div style={{ borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '0.4rem', marginTop: '0.15rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', fontWeight: 900, color: '#F3D477' }}>
+                        <span>Net Transparent Payable:</span>
+                        <span>₹{netService + gstPart}</span>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 
             {/* Quick 8-Grid BBPS Categories */}
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '2rem',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 8px 24px rgba(3, 17, 38, 0.06)'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <div className="glass-3d-card" style={{ padding: '2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.5rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                     {language === 'hi' ? 'रिचार्ज एवं उपयोगिता बिल भुगतान (भारत बिल पे)' : 'Recharges & Bill Payments (BBPS)'}
                   </h3>
-                  <div style={{ fontSize: '0.8rem', color: '#64748B' }}>{language === 'hi' ? 'NPCI द्वारा अधिकृत भारत बिलपे नेटवर्क' : 'NPCI Authorized Bharat BillPay Network'}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>{language === 'hi' ? 'NPCI द्वारा अधिकृत भारत बिलपे नेटवर्क' : 'NPCI Authorized Bharat BillPay Network'}</div>
                 </div>
                 <button
                   onClick={() => setActiveTab('bbps')}
                   style={{ background: 'none', border: 'none', color: '#075ACB', fontWeight: 800, fontSize: '0.85rem', cursor: 'pointer' }}
                 >
-                  {language === 'hi' ? 'सभी बिल देखें &rarr;' : 'View All Bills &rarr;'}
+                  {language === 'hi' ? 'सभी बिल देखें →' : 'View All Bills →'}
                 </button>
               </div>
 
@@ -728,70 +775,83 @@ export const FintechSuperAppPage: React.FC = () => {
                   >
                     {item.icon}
                     <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#061A36' }}>{item.name}</div>
-                    <div style={{ fontSize: '0.66rem', color: '#64748B' }}>{item.desc}</div>
+                    <div style={{ fontSize: '0.66rem', color: '#475569' }}>{item.desc}</div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Wealth & Lending (PhonePe Style 24K Gold & Instant Loans) */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+            {/* Wealth & Lending (24K Gold & Instant Loans -> Full Apply / AI Workflow) */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
               {/* Digital Gold Card */}
-              <div style={{
-                background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
-                borderRadius: '24px',
-                padding: '2rem',
-                border: '1.5px solid #FCD34D'
-              }}>
+              <div
+                className="glass-3d-card"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(255, 251, 235, 0.94) 0%, rgba(254, 243, 199, 0.9) 100%)',
+                  padding: '2rem',
+                  border: '1.5px solid #FCD34D'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#B45309', fontWeight: 800, fontSize: '0.78rem', marginBottom: '0.5rem' }}>
                   <Coins size={16} />
                   <span>{language === 'hi' ? '24K 99.99% शुद्ध डिजिटल गोल्ड' : '24K 99.99% PURE DIGITAL GOLD'}</span>
                 </div>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#78350F', marginBottom: '0.45rem' }}>
-                  {language === 'hi' ? '₹10 से डिजिटल गोल्ड में निवेश शुरू करें' : 'Invest in Gold Starting at ₹10'}
+                  {language === 'hi' ? '₹100 से डिजिटल गोल्ड में निवेश शुरू करें' : 'Invest in 24K Gold Starting at ₹100'}
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#92400E', lineHeight: 1.5, marginBottom: '1.25rem' }}>
-                  {language === 'hi' ? 'ब्रिंक्स वॉल्ट में 100% बीमित। जब चाहें बेचें या असली सोने के सिक्कों में बदलें।' : "Insured in world-class Brink's vaults. Instant liquidity—sell anytime or convert to physical gold coins."}
+                  {language === 'hi' ? 'ब्रिंक्स वॉल्ट में 100% बीमित। जब चाहें बेचें या असली सोने के सिक्कों में बदलें।' : "Insured in world-class Brink's vaults. Start a tracked KYC gold allocation or ask AI for live purity & GST rules."}
                 </p>
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <button
+                    type="button"
                     onClick={() => {
-                      if (walletBalance < 100) {
-                        showToast('Low Balance', 'Wallet balance below ₹100. Top up wallet first.', 'warning');
-                        return;
-                      }
-                      setWalletBalance(prev => prev - 100);
-                      showToast('Gold Purchased!', '0.0134 gm 24K Gold allocated to your vault.', 'success');
+                      const matchedGold = services.find((s) => s.id === 'srv-digital-gold') || {
+                        id: 'srv-digital-gold-24k',
+                        title: '24K 99.99% Pure Digital Gold Vault Allocation',
+                        titleHi: '24K शुद्ध डिजिटल गोल्ड निवेश एवं वॉल्ट आवंटन',
+                        category: 'finance' as const,
+                        description: 'Insured 24K digital gold vault custody starting from ₹100 with GST invoice and instant redemption.',
+                        descriptionHi: 'ब्रिंक्स वॉल्ट में बीमित 24K डिजिटल गोल्ड निवेश, जीएसटी इनवॉइस के साथ।',
+                        icon: 'Coins',
+                        basePrice: 100,
+                        govtFee: 0,
+                        professionalFee: 100,
+                        timeline: 'Instant Vault Allocation',
+                        timelineHi: 'तत्काल वॉल्ट आवंटन',
+                        requiredDocs: ['PAN Card (for KYC)', 'Aadhaar Number', 'UPI / Wallet Payment'],
+                        requiredDocsHi: ['पैन कार्ड', 'आधार कार्ड', 'यूपीआई / वॉलेट भुगतान'],
+                        badge: 'Verified' as const,
+                        slug: 'digital-gold-24k',
+                      };
+                      openApplyModal(matchedGold);
                     }}
                     className="btn-gold"
                     style={{ borderRadius: '10px', fontSize: '0.86rem' }}
                   >
-                    {language === 'hi' ? '₹100 का सोना खरीदें' : 'Buy ₹100 Gold'}
+                    {language === 'hi' ? '24K गोल्ड आवेदन खोलें →' : 'Open 24K Gold Desk →'}
                   </button>
                   <button
-                    onClick={() => {
-                      if (walletBalance < 500) {
-                        showToast('Low Balance', 'Wallet balance below ₹500. Top up wallet first.', 'warning');
-                        return;
-                      }
-                      setWalletBalance(prev => prev - 500);
-                      showToast('Gold Purchased!', '0.0671 gm 24K Gold allocated to your vault.', 'success');
-                    }}
+                    type="button"
+                    onClick={() => openQuantumAI('Explain 24K Digital Gold vault custody, 3% GST invoice, and instant sell/coin conversion steps.')}
                     className="btn-navy"
                     style={{ borderRadius: '10px', fontSize: '0.86rem' }}
                   >
-                    {language === 'hi' ? '₹500 का सोना खरीदें' : 'Buy ₹500 Gold'}
+                    <Sparkles size={15} color="#F3D477" />
+                    <span>{language === 'hi' ? 'AI गोल्ड गाइड' : 'AI Gold Guide'}</span>
                   </button>
                 </div>
               </div>
 
               {/* Instant Loan Card */}
-              <div style={{
-                background: 'linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%)',
-                borderRadius: '24px',
-                padding: '2rem',
-                border: '1.5px solid #86EFAC'
-              }}>
+              <div
+                className="glass-3d-card"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(240, 253, 244, 0.94) 0%, rgba(220, 252, 231, 0.9) 100%)',
+                  padding: '2rem',
+                  border: '1.5px solid #86EFAC'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#15803D', fontWeight: 800, fontSize: '0.78rem', marginBottom: '0.5rem' }}>
                   <ShieldCheck size={16} />
                   <span>{language === 'hi' ? 'पूर्व-स्वीकृत मुद्रा व एमएसएमई लोन' : 'PRE-APPROVED MUDRA & MSME LOANS'}</span>
@@ -800,17 +860,34 @@ export const FintechSuperAppPage: React.FC = () => {
                   {language === 'hi' ? '₹5 लाख तक त्वरित बिजनेस क्रेडिट' : 'Instant Business Credit Up to ₹5 Lakhs'}
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#166534', lineHeight: 1.5, marginBottom: '1.25rem' }}>
-                  {language === 'hi' ? 'आधार व पैन द्वारा 100% पेपरलेस सत्यापन, 0% प्रीपेमेंट पेनल्टी एवं कम ब्याज दर।' : '100% paperless Aadhaar + PAN verification with 0% foreclosure charges and low interest rates from partner banks.'}
+                  {language === 'hi' ? 'आधार व पैन द्वारा 100% पेपरलेस सत्यापन, 0% प्रीपेमेंट पेनल्टी एवं कम ब्याज दर।' : '100% paperless Aadhaar + PAN verification with 0% foreclosure charges and partner bank comparison.'}
                 </p>
-                <button
-                  onClick={() => {
-                    showToast('Loan Eligibility Check', 'Credit Score: 785 (Excellent). You are pre-approved for ₹2,50,000 Mudra Loan!', 'success');
-                  }}
-                  className="btn-primary"
-                  style={{ borderRadius: '10px', fontSize: '0.86rem', background: '#16A34A', borderColor: '#16A34A' }}
-                >
-                  {language === 'hi' ? 'त्वरित प्री-अप्रूव्ड लिमिट जांचें &rarr;' : 'Check Instant Pre-Approved Limit &rarr;'}
-                </button>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const loanSrv =
+                        services.find((s) => s.id === 'srv-biz-loan') ||
+                        services.find((s) => s.id === 'srv-personal-loan') ||
+                        services.find((s) => s.category === 'finance') ||
+                        services[0];
+                      if (loanSrv) openApplyModal(loanSrv);
+                    }}
+                    className="btn-primary"
+                    style={{ borderRadius: '10px', fontSize: '0.86rem', background: '#16A34A', borderColor: '#16A34A' }}
+                  >
+                    {language === 'hi' ? 'मुद्रा / पर्सनल लोन आवेदन →' : 'Apply for Mudra / Loan →'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openQuantumAI('Check my MSME Mudra & Personal Loan eligibility, required ITR/GST/bank documents, and monthly EMI estimate.')}
+                    className="btn-navy"
+                    style={{ borderRadius: '10px', fontSize: '0.86rem' }}
+                  >
+                    <Sparkles size={15} color="#F3D477" />
+                    <span>{language === 'hi' ? 'AI पात्रता जांच' : 'AI Eligibility Check'}</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -844,7 +921,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   <Link
                     key={cat.id}
                     to={cat.route || `/services?category=${cat.id}`}
-                    className="card adcs-card-interactive"
+                    className="glass-3d-card"
                     style={{
                       padding: '1.25rem',
                       display: 'flex',
@@ -905,7 +982,7 @@ export const FintechSuperAppPage: React.FC = () => {
 
             {/* DOCUMENT ASSISTANCE & QUANTUM AI SPLIT */}
             <div className="grid-2">
-              <div className="card" style={{ padding: '2rem', borderTop: '4px solid #075ACB' }}>
+              <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #075ACB' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#075ACB', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
                   <FileCheck2 size={18} />
                   <span>ASSISTED DOCUMENTATION & VAULT</span>
@@ -974,7 +1051,7 @@ export const FintechSuperAppPage: React.FC = () => {
 
             {/* ACADEMY LMS & VEDIC ASTROLOGY SPLIT */}
             <div className="grid-2">
-              <div className="card" style={{ padding: '2rem', borderTop: '4px solid #D6A12B' }}>
+              <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #D6A12B' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#946809', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
                   <Award size={18} color="#D6A12B" />
                   <span>ADCS ACADEMY OF EXCELLENCE</span>
@@ -995,7 +1072,7 @@ export const FintechSuperAppPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="card" style={{ padding: '2rem', borderTop: '4px solid #061A36' }}>
+              <div className="glass-3d-card" style={{ padding: '2rem', borderTop: '4px solid #061A36' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#075ACB', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.6rem' }}>
                   <Compass size={18} />
                   <span>VEDIC ASTROLOGY & CONSULTATION</span>
@@ -1023,24 +1100,23 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* TAB 2: DMT (DOMESTIC MONEY TRANSFER - IMPS / NEFT) */}
         {/* ========================================================= */}
         {activeTab === 'dmt' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 8px 30px rgba(3, 17, 38, 0.06)',
-            maxWidth: '820px',
-            margin: '0 auto'
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+              maxWidth: '820px',
+              margin: '0 auto'
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#075ACB' }}>
                 <Send size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                   Domestic Money Transfer (DMT)
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Instant 24x7 IMPS Bank Transfer to Any Account in India</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>Instant 24x7 IMPS Bank Transfer to Any Account in India</div>
               </div>
             </div>
 
@@ -1109,7 +1185,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1rem', alignItems: 'flex-end' }}>
+                <div className="responsive-grid" style={{ gridTemplateColumns: '1.2fr 0.8fr', gap: '1rem', alignItems: 'flex-end' }}>
                   <div className="form-group">
                     <label className="form-label">Transfer Amount (₹)</label>
                     <input
@@ -1134,7 +1210,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#EFF6FF', padding: '0.85rem 1.15rem', borderRadius: '12px', fontSize: '0.84rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', background: '#EFF6FF', padding: '0.85rem 1.15rem', borderRadius: '12px', fontSize: '0.84rem' }}>
                   <span style={{ color: '#1E40AF', fontWeight: 600 }}>DMT Service Fee: ₹10.00 | Total Wallet Debit: ₹{transferAmount + 10}</span>
                   <span style={{ color: '#075ACB', fontWeight: 800 }}>Available: ₹{walletBalance.toLocaleString('en-IN')}</span>
                 </div>
@@ -1161,7 +1237,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   Bank UTR: {dmtSuccessReceipt.utr}
                 </div>
 
-                <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1.25rem', margin: '1.5rem 0', textAlign: 'left', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', fontSize: '0.84rem' }}>
+                <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1.25rem', margin: '1.5rem 0', textAlign: 'left', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', fontSize: '0.84rem' }}>
                   <div><span style={{ color: '#64748B' }}>Beneficiary Name:</span> <strong style={{ color: '#061A36' }}>{dmtSuccessReceipt.beneficiaryName}</strong></div>
                   <div><span style={{ color: '#64748B' }}>Account No:</span> <strong style={{ color: '#061A36' }}>{dmtSuccessReceipt.beneficiaryAccount}</strong></div>
                   <div><span style={{ color: '#64748B' }}>IFSC Code:</span> <strong style={{ color: '#061A36' }}>{dmtSuccessReceipt.beneficiaryIfsc}</strong></div>
@@ -1170,7 +1246,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   <div><span style={{ color: '#64748B' }}>Timestamp:</span> <strong style={{ color: '#061A36' }}>{dmtSuccessReceipt.timestamp}</strong></div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <button
                     onClick={() => {
                       printBrandedADCSDocument({
@@ -1216,24 +1292,23 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* TAB 3: AEPS (AADHAAR ENABLED PAYMENT SYSTEM) */}
         {/* ========================================================= */}
         {activeTab === 'aeps' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 8px 30px rgba(3, 17, 38, 0.06)',
-            maxWidth: '820px',
-            margin: '0 auto'
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+              maxWidth: '820px',
+              margin: '0 auto'
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#16A34A' }}>
                 <Fingerprint size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                   Aadhaar ATM & AEPS Terminal
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>NPCI DigiPay Certified Biometric Cash Withdrawal & Balance Inquiry</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>NPCI DigiPay Certified Biometric Cash Withdrawal & Balance Inquiry</div>
               </div>
             </div>
 
@@ -1373,7 +1448,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   RRN: {aepsReceipt.rrn} • Auth: {aepsReceipt.authCode}
                 </div>
 
-                <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1.25rem', margin: '1.5rem 0', textAlign: 'left', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', fontSize: '0.84rem' }}>
+                <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1.25rem', margin: '1.5rem 0', textAlign: 'left', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', fontSize: '0.84rem' }}>
                   <div><span style={{ color: '#64748B' }}>Customer Aadhaar:</span> <strong style={{ color: '#061A36' }}>{aepsReceipt.aadhaarMasked}</strong></div>
                   <div><span style={{ color: '#64748B' }}>Bank:</span> <strong style={{ color: '#061A36' }}>{aepsReceipt.bank}</strong></div>
                   <div><span style={{ color: '#64748B' }}>Transacted Amount:</span> <strong style={{ color: '#061A36' }}>₹{aepsReceipt.amount}</strong></div>
@@ -1382,7 +1457,7 @@ export const FintechSuperAppPage: React.FC = () => {
                   <div><span style={{ color: '#64748B' }}>Switch Status:</span> <strong style={{ color: '#16A34A' }}>NPCI SWITCH 00 (SUCCESS)</strong></div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <button
                     onClick={() => {
                       printBrandedADCSDocument({
@@ -1427,24 +1502,23 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* TAB 4: BBPS (BHARAT BILL PAYMENT SYSTEM - FULL GRID) */}
         {/* ========================================================= */}
         {activeTab === 'bbps' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 8px 30px rgba(3, 17, 38, 0.06)',
-            maxWidth: '920px',
-            margin: '0 auto'
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+              maxWidth: '920px',
+              margin: '0 auto'
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D97706' }}>
                 <Zap size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                   Bharat Bill Payment System (BBPS)
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>NPCI Certified Utility Billing, Recharges & State Discom Settlements</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>NPCI Certified Utility Billing, Recharges & State Discom Settlements</div>
               </div>
             </div>
 
@@ -1488,13 +1562,13 @@ export const FintechSuperAppPage: React.FC = () => {
                   Explore dynamic bill fetching across all state boards with printable GST receipts.
                 </div>
               </div>
-              <a
-                href="/bills"
+              <Link
+                to="/bills"
                 className="btn-primary"
                 style={{ borderRadius: '10px' }}
               >
-                Open Full BBPS Desk &rarr;
-              </a>
+                Open Full BBPS Desk →
+              </Link>
             </div>
           </div>
         )}
@@ -1503,24 +1577,23 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* TAB 5: SOUNDBOX & UPI QR VOICE ALERTS */}
         {/* ========================================================= */}
         {activeTab === 'soundbox' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 8px 30px rgba(3, 17, 38, 0.06)',
-            maxWidth: '780px',
-            margin: '0 auto'
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+              maxWidth: '780px',
+              margin: '0 auto'
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7C3AED' }}>
                 <Volume2 size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                   Paytm / PhonePe Soundbox & Voice Alerts
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Instant Bilingual Audio Confirmation (Hindi + English) on Every UPI Payment</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>Instant Bilingual Audio Confirmation (Hindi + English) on Every UPI Payment</div>
               </div>
             </div>
 
@@ -1621,24 +1694,23 @@ export const FintechSuperAppPage: React.FC = () => {
         {/* TAB 6: API KEYS & GATEWAY CONFIGURATION PANEL */}
         {/* ========================================================= */}
         {activeTab === 'apikeys' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 8px 30px rgba(3, 17, 38, 0.06)',
-            maxWidth: '860px',
-            margin: '0 auto'
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+              maxWidth: '860px',
+              margin: '0 auto'
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#075ACB' }}>
                 <Key size={22} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--adcs-text)', margin: 0 }}>
                   Fintech API Gateway & Secret Keys Hub
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--adcs-muted)' }}>
                   Connect your live DMT, AEPS, BBPS, and UPI Gateway API credentials here
                 </div>
               </div>
@@ -1659,7 +1731,7 @@ export const FintechSuperAppPage: React.FC = () => {
 
             <form onSubmit={handleSaveApiKeys} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* Gateway Mode Switch */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F8FAFC', padding: '1rem', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', background: 'var(--adcs-surface-subtle)', padding: '1rem', borderRadius: '14px', border: '1px solid var(--adcs-border)' }}>
                 <div>
                   <div style={{ fontWeight: 800, color: '#061A36', fontSize: '0.94rem' }}>Environment Mode</div>
                   <div style={{ fontSize: '0.78rem', color: '#64748B' }}>Switch between Sandbox simulation and Production live gateways</div>

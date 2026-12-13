@@ -21,7 +21,7 @@ export const initialWhiteLabelConfig: WhiteLabelConfig = {
   accentColor: '#D6A12B',
   navyColor: '#061A36',
   customDomain: 'cloud.akuldravin.com',
-  supportPhone: '+91 98765 43210',
+  supportPhone: '+91 92882 71791',
   supportEmail: 'contact@akuldravin.com',
   registeredAddress: 'Corporate Digital Tower, Sector 62, Noida / Delhi NCR - 201309',
   invoiceHeader: 'AKUL DRAVIN DIGITAL SERVICES (AKUL DRAVIN GROUP) • GSTIN: 07AAAAA0000A1Z5',

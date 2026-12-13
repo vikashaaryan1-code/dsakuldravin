@@ -183,13 +183,10 @@ Authorized by: ADCS National Partner Growth Cell
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         
         {/* Hero Header */}
-        <div style={{
-          background: 'linear-gradient(135deg, #061A36 0%, #151D33 50%, #4338CA 100%)',
-          borderRadius: '24px',
-          padding: '2.5rem',
+        <div className="glass-3d-shell" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.25rem)',
           color: '#FFFFFF',
           marginBottom: '2rem',
-          boxShadow: '0 20px 40px rgba(10, 25, 47, 0.15)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -201,18 +198,18 @@ Authorized by: ADCS National Partner Growth Cell
               <Gift size={14} color="#F59E0B" />
               <span>OFFICIAL AFFILIATE PARTNER ACCELERATOR</span>
             </div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
-              Affiliate Growth & Referral Monetization
+            <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
+              Affiliate Growth &amp; Referral Monetization
             </h1>
             <p style={{ color: '#CBD5E1', fontSize: '0.92rem', maxWidth: '650px', margin: 0, lineHeight: 1.5 }}>
               Share your tracked referral code across social networks, digital creator channels, and local community groups. Earn flat 10% instant commissions on every citizen, legal, and business filing.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setShowPayoutModal(true)}
-              className="btn btn-gold"
+              className="glass-3d-btn-gold"
               style={{ fontWeight: 800, padding: '0.75rem 1.4rem' }}
             >
               <Wallet size={18} /> Request Payout
@@ -220,7 +217,7 @@ Authorized by: ADCS National Partner Growth Cell
             <button
               onClick={() => setShowCreativeKitModal(true)}
               className="btn"
-              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '12px', padding: '0.7rem 1.15rem' }}
             >
               <Download size={18} /> Creative Kit
             </button>
@@ -228,24 +225,20 @@ Authorized by: ADCS National Partner Growth Cell
         </div>
 
         {/* Unique Referral Link Card */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '1.75rem',
-          border: '1.5px solid #E2E8F0',
-          boxShadow: '0 6px 25px rgba(10, 25, 47, 0.05)',
+        <div className="glass-3d-card" style={{
+          padding: '1.5rem 1.75rem',
           marginBottom: '2rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '1.5rem'
+          gap: '1.25rem'
         }}>
-          <div>
+          <div style={{ minWidth: 0, flex: '1 1 240px' }}>
             <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#075ACB', textTransform: 'uppercase' }}>
               YOUR PERSONAL TRACKED REFERRAL LINK
             </div>
-            <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', marginTop: '0.2rem', fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#061A36', marginTop: '0.2rem', fontFamily: 'monospace', wordBreak: 'break-all' }}>
               {referralUrl}
             </div>
             <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '0.3rem' }}>
@@ -255,8 +248,8 @@ Authorized by: ADCS National Partner Growth Cell
 
           <button
             onClick={handleCopyLink}
-            className="btn btn-primary"
-            style={{ padding: '0.75rem 1.5rem', fontWeight: 800, gap: '0.5rem' }}
+            className="glass-3d-btn-primary"
+            style={{ padding: '0.75rem 1.4rem', fontWeight: 800, gap: '0.5rem' }}
           >
             {copiedLink ? <Check size={18} /> : <Copy size={18} />}
             <span>{copiedLink ? 'Copied to Clipboard!' : 'Copy Referral Link'}</span>
@@ -270,7 +263,7 @@ Authorized by: ADCS National Partner Growth Cell
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>TOTAL REFERRED LEADS</span>
               <Users size={18} color="#075ACB" />
@@ -283,7 +276,7 @@ Authorized by: ADCS National Partner Growth Cell
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>CONVERTED ORDER VOLUME</span>
               <TrendingUp size={18} color="#D97706" />
@@ -296,7 +289,7 @@ Authorized by: ADCS National Partner Growth Cell
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>TOTAL COMMISSION ACCRUED</span>
               <DollarSign size={18} color="#059669" />
@@ -311,11 +304,7 @@ Authorized by: ADCS National Partner Growth Cell
         </div>
 
         {/* Referrals Activity Table */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
+        <div className="glass-3d-card" style={{
           overflow: 'hidden'
         }}>
           <div style={{ padding: '1.5rem', borderBottom: '1px solid #E2E8F0' }}>
@@ -413,7 +402,7 @@ Authorized by: ADCS National Partner Growth Cell
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                   <button type="button" onClick={() => setShowPayoutModal(false)} className="btn btn-outline" style={{ flex: 1 }}>
                     Cancel
                   </button>
@@ -470,7 +459,7 @@ Authorized by: ADCS National Partner Growth Cell
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
                 {/* Asset 1: WhatsApp Flyer */}
-                <div style={{ background: '#F8FAFC', borderRadius: '14px', padding: '1rem 1.25rem', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ background: '#F8FAFC', borderRadius: '14px', padding: '1rem 1.25rem', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#16A34A' }}>
                       <Image size={22} />
@@ -489,7 +478,7 @@ Authorized by: ADCS National Partner Growth Cell
                 </div>
 
                 {/* Asset 2: Social Square */}
-                <div style={{ background: '#F8FAFC', borderRadius: '14px', padding: '1rem 1.25rem', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ background: '#F8FAFC', borderRadius: '14px', padding: '1rem 1.25rem', border: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#075ACB' }}>
                       <Image size={22} />
@@ -509,7 +498,7 @@ Authorized by: ADCS National Partner Growth Cell
 
                 {/* Asset 3: Video Reel Script */}
                 <div style={{ background: '#F8FAFC', borderRadius: '14px', padding: '1rem 1.25rem', border: '1px solid #E2E8F0' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <Video size={18} color="#7C3AED" />
                       <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#061A36' }}>Reels / Shorts Script (30 Seconds)</span>
@@ -531,7 +520,7 @@ Authorized by: ADCS National Partner Growth Cell
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                 <button
                   onClick={handleDownloadKitBundle}
                   className="btn btn-primary"

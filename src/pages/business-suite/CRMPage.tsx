@@ -151,7 +151,7 @@ export const CRMPage: React.FC = () => {
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL PIPELINE VALUE</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
               ₹{totalPipeline.toLocaleString('en-IN')}
@@ -159,7 +159,7 @@ export const CRMPage: React.FC = () => {
             <div style={{ fontSize: '0.75rem', color: '#10B981', marginTop: '4px' }}>Active leads across all stages</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>DEALS WON (CLOSED GMV)</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10B981' }}>
               ₹{wonDealsValue.toLocaleString('en-IN')}
@@ -167,7 +167,7 @@ export const CRMPage: React.FC = () => {
             <div style={{ fontSize: '0.75rem', color: '#10B981', marginTop: '4px' }}>Fulfilled & settled</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>ACTIVE LEADS</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-blue)' }}>
               {crmLeads.length} Prospects
@@ -175,7 +175,7 @@ export const CRMPage: React.FC = () => {
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>Pan-India franchise funnel</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>AI RECOMMENDATION</div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--primary-gold)', marginTop: '6px' }}>
               High Cross-Sell Opportunity
@@ -200,13 +200,10 @@ export const CRMPage: React.FC = () => {
             return (
               <div 
                 key={stage.key}
+                className="glass-3d-card"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--border-color)',
                   padding: '1.25rem',
-                  minHeight: '460px',
-                  boxShadow: 'var(--shadow-sm)'
+                  minHeight: '460px'
                 }}
               >
                 {/* Column Header */}
@@ -269,7 +266,7 @@ export const CRMPage: React.FC = () => {
                         </div>
 
                         {/* Card Footer Actions */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
                           <button
                             onClick={() => setShowQuoteModal(lead)}
                             className="btn btn-sm btn-outline"
@@ -319,7 +316,7 @@ export const CRMPage: React.FC = () => {
             zIndex: 1000,
             padding: '1rem'
           }}>
-            <div className="glass-card" style={{ maxWidth: '520px', width: '100%', padding: '2rem', background: '#fff' }}>
+            <div className="glass-3d-card" style={{ maxWidth: '520px', width: '100%', padding: '2rem', background: '#fff', maxHeight: '90vh', overflowY: 'auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0, color: 'var(--primary-navy)' }}>
                   Add New Business Inquiry / Lead
@@ -340,7 +337,7 @@ export const CRMPage: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.75rem' }}>
                   <div>
                     <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.3rem' }}>Phone *</label>
                     <input
@@ -381,7 +378,7 @@ export const CRMPage: React.FC = () => {
                   </select>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.75rem' }}>
                   <div>
                     <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.3rem' }}>Estimated Value (₹)</label>
                     <input
@@ -406,7 +403,7 @@ export const CRMPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
                   <button type="button" onClick={() => setShowAddModal(false)} className="btn btn-outline">Cancel</button>
                   <button type="submit" className="btn btn-primary">Save Lead to Pipeline</button>
                 </div>
@@ -428,7 +425,7 @@ export const CRMPage: React.FC = () => {
             zIndex: 1000,
             padding: '1rem'
           }}>
-            <div className="glass-card" style={{ maxWidth: '580px', width: '100%', padding: '2rem', background: '#fff' }}>
+            <div className="glass-3d-card" style={{ maxWidth: '580px', width: '100%', padding: '2rem', background: '#fff', maxHeight: '90vh', overflowY: 'auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <div>
                   <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>SECTION 73 UNIVERSAL QUOTE ENGINE</span>
@@ -490,7 +487,7 @@ export const CRMPage: React.FC = () => {
                   ✓ Official PDF Quote Dispatched to {showQuoteModal.phone} & {showQuoteModal.email}!
                 </div>
               ) : (
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <button onClick={() => setShowQuoteModal(null)} className="btn btn-outline">Cancel</button>
                   <button onClick={() => handleSendQuote(showQuoteModal)} className="btn btn-primary">
                     <Send size={16} /> Transmit Quote to Customer

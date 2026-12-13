@@ -20,7 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const CCTVPage: React.FC = () => {
-  const { addToCart, showToast, logAudit, submitApplication, addLead, language } = useApp();
+  const { addToCart, showToast, logAudit, submitApplication, addLead, language, services, openApplyModal, openQuantumAI } = useApp();
 
   // Configurator State
   const [cameraCount, setCameraCount] = useState<number>(4);
@@ -133,46 +133,70 @@ export const CCTVPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <ShieldCheck size={14} />
-          <span>SURVEILLANCE, IP CAMERAS & BIOMETRIC SECURITY</span>
-        </div>
+        <img
+          src="/banners/cctv-security.jpg"
+          alt="CCTV and Smart Security Systems"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <ShieldCheck size={14} />
+            <span>SURVEILLANCE, IP CAMERAS &amp; BIOMETRIC SECURITY</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'स्मार्ट सीसीटीवी एवं सुरक्षा प्रणाली' : 'CCTV & Security Marketplace'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Custom IP & HD camera setups, 24/7 night vision surveillance, NVR storage calculation, biometric attendance systems, and guaranteed annual maintenance (AMC).
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'स्मार्ट सीसीटीवी एवं सुरक्षा प्रणाली' : 'CCTV & Security Marketplace'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Custom IP &amp; HD camera setups, 24/7 night vision surveillance, NVR storage calculation, biometric attendance systems, and guaranteed annual maintenance (AMC).
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'cctv') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Apply for CCTV / Biometric Setup</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Recommend optimal camera placement, PoE switch, and HDD retention for ${cameraCount}x ${cameraType} cameras in ${siteCity}.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Security AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* DYNAMIC QUOTATION ENGINE (Section 20) */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.06)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         marginBottom: '3.5rem',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -196,7 +220,7 @@ export const CCTVPage: React.FC = () => {
             {/* 1. Camera Count */}
             <div>
               <label className="form-label">Number of Cameras Required</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.5rem' }}>
                 {[2, 4, 8, 16].map(count => (
                   <button
                     key={count}
@@ -219,8 +243,8 @@ export const CCTVPage: React.FC = () => {
 
             {/* 2. Camera Grade */}
             <div>
-              <label className="form-label">Camera Sensor & Resolution</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+              <label className="form-label">Camera Sensor &amp; Resolution</label>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
                 {[
                   { type: '2MP HD', desc: 'Standard 1080p, IR 20m Night Vision' },
                   { type: '4MP IP POE', desc: 'Crisp 2K QHD, ColorVu Night Vision' },
@@ -250,7 +274,7 @@ export const CCTVPage: React.FC = () => {
             {/* 3. Storage Days */}
             <div>
               <label className="form-label">Surveillance HDD Video Recording Retention</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.5rem' }}>
                 {[
                   { days: 15, hdd: '500GB' },
                   { days: 30, hdd: '1TB' },
@@ -282,6 +306,8 @@ export const CCTVPage: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
               padding: '0.85rem 1rem',
               borderRadius: '12px',
               background: '#F8FAFC',
@@ -339,13 +365,9 @@ export const CCTVPage: React.FC = () => {
           </div>
 
           {/* Quotation Summary Card */}
-          <div style={{
-            background: 'linear-gradient(135deg, #061A36 0%, #031126 100%)',
-            borderRadius: '20px',
-            padding: '2rem',
+          <div className="glass-3d-shell" style={{
+            padding: 'clamp(1.25rem, 2.5vw, 2rem)',
             color: '#FFFFFF',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
-            boxShadow: '0 12px 40px rgba(10, 25, 47, 0.25)',
           }}>
             <div style={{ fontSize: '0.78rem', color: '#F59E0B', fontWeight: 700, textTransform: 'uppercase' }}>
               ITEMIZED DYNAMIC QUOTE:

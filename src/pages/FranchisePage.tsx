@@ -19,7 +19,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const FranchisePage: React.FC = () => {
-  const { showToast, logAudit, submitApplication, addLead, language } = useApp();
+  const { showToast, logAudit, submitApplication, addLead, language, services, openApplyModal, openQuantumAI } = useApp();
 
   // Calculator State
   const [dailyFootfall, setDailyFootfall] = useState<number>(50); // 50 customers/day
@@ -129,46 +129,71 @@ export const FranchisePage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '3rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Award size={14} />
-          <span>FRANCHISE PARTNERSHIP OPPORTUNITY</span>
-        </div>
+        <img
+          src="/banners/hero-ecosystem.jpg"
+          alt="Franchise Super Network"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Award size={14} />
+            <span>FRANCHISE PARTNERSHIP OPPORTUNITY</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'अकुल द्राविन डिजिटल फ्रैंचाइज़ी नेटवर्क' : 'Franchise Super Network'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Own a high-margin digital business center in your city or town. Deliver 150+ essential digital, financial, legal, courier, and technical services with proven technology.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'अकुल द्राविन डिजिटल फ्रैंचाइज़ी नेटवर्क' : 'Franchise Super Network'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Own a high-margin digital business center in your city or town. Deliver 150+ essential digital, financial, legal, courier, and technical services with proven technology.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.slug.includes('franchise') || s.category === 'business') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Quick Franchise Desk Apply</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Help me evaluate ROI, equipment checklist, and territory licensing for ${selectedTier} in ${state}.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Franchise AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* INTERACTIVE EARNINGS ESTIMATOR */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         border: '1.5px solid #FDE68A',
-        boxShadow: '0 8px 30px rgba(245, 158, 11, 0.1)',
         marginBottom: '3.5rem',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -230,12 +255,9 @@ export const FranchisePage: React.FC = () => {
             </div>
           </div>
 
-          <div style={{
-            background: 'linear-gradient(135deg, #061A36 0%, #031126 100%)',
-            borderRadius: '20px',
-            padding: '2rem',
+          <div className="glass-3d-shell" style={{
+            padding: 'clamp(1.25rem, 2.5vw, 2rem)',
             color: '#FFFFFF',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
           }}>
             <div style={{ fontSize: '0.78rem', color: '#F59E0B', fontWeight: 700, textTransform: 'uppercase' }}>
               PROJECTED MONTHLY NET PROFIT:
@@ -285,12 +307,10 @@ export const FranchisePage: React.FC = () => {
           {franchiseTiers.map((t, idx) => (
             <div
               key={idx}
+              className="glass-3d-card"
               style={{
-                background: '#FFFFFF',
-                borderRadius: '20px',
                 padding: '2rem',
-                border: t.isPopular ? '2px solid #075ACB' : '1px solid #E2E8F0',
-                boxShadow: t.isPopular ? '0 12px 30px rgba(29, 78, 216, 0.12)' : '0 4px 16px rgba(0,0,0,0.04)',
+                border: t.isPopular ? '2px solid #075ACB' : undefined,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -336,14 +356,10 @@ export const FranchisePage: React.FC = () => {
       </div>
 
       {/* FRANCHISE APPLICATION FORM */}
-      <div id="apply-form" style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
+      <div id="apply-form" className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         maxWidth: '720px',
         margin: '0 auto',
-        boxShadow: '0 8px 30px rgba(0,0,0,0.05)',
       }}>
         <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#061A36', marginBottom: '0.5rem', textAlign: 'center' }}>
           Apply for Akul Dravin Digital Branch
@@ -408,7 +424,7 @@ export const FranchisePage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div className="form-group">
                 <label className="form-label">Mobile Number (WhatsApp) *</label>
                 <input
@@ -434,7 +450,7 @@ export const FranchisePage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div className="form-group">
                 <label className="form-label">State</label>
                 <select className="form-select" value={state} onChange={(e) => setState(e.target.value)}>
@@ -476,12 +492,9 @@ export const FranchisePage: React.FC = () => {
       </div>
 
       {/* Authorized CSC / MSME / Startup India Partner Ecosystem Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

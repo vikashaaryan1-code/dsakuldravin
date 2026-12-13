@@ -46,13 +46,25 @@ export const UTRPaymentGate: React.FC<UTRPaymentGateProps> = ({
   const [transactionId, setTransactionId] = useState('');
   const [payerNote, setPayerNote] = useState('');
   const [copiedVpa, setCopiedVpa] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [showQrStandee, setShowQrStandee] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
-  const { language } = useApp();
+  const { language, qrShopConfig } = useApp();
 
-  const vpaAddress = 'vikashaaryan@ptaxis';
-  const merchantName = 'Vikash Kumar';
-  const upiIntentUrl = `upi://pay?pa=${vpaAddress}&pn=${encodeURIComponent(merchantName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(serviceTitle.slice(0, 30))}`;
+  const vpaAddress = (qrShopConfig?.upiVpa || 'vikashaaryan@ptaxis').trim();
+  const merchantName = (qrShopConfig?.upiMerchantName || 'Vikash Kumar').trim();
+  const rawPhone = (qrShopConfig?.phone || '+91 92882 71791').trim();
+  const cleanPhone = rawPhone.replace(/\D/g, '').slice(-10) || rawPhone;
+  const isMerchantHandle = /paytmqr|bharatpe|okbiz|yespay|icici|hdfc|sbin|razorpay|cashfree|pine/i.test(vpaAddress);
+  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(vpaAddress)}&pn=${encodeURIComponent(merchantName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(serviceTitle.replace(/[^a-zA-Z0-9 -]/g, '').slice(0, 28) || 'ADCS')}`;
+
+  const handleCopyPhone = () => {
+    try {
+      navigator.clipboard?.writeText(cleanPhone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 1800);
+    } catch {}
+  };
 
   const handleCopyVpa = () => {
     try {
@@ -288,25 +300,48 @@ export const UTRPaymentGate: React.FC<UTRPaymentGateProps> = ({
                 Scan with Any UPI App (Paytm, PhonePe, GPay, BHIM)
               </div>
 
-              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', justifyContent: 'center' }}>
-                <a
-                  href={upiIntentUrl}
-                  style={{
-                    background: '#00BAF2',
-                    color: '#002E6E',
-                    padding: '0.6rem 1.25rem',
-                    borderRadius: '10px',
-                    fontWeight: 900,
-                    fontSize: '0.82rem',
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                  }}
-                >
-                  <Smartphone size={16} />
-                  <span>{language === 'hi' ? 'UPI ऐप में खोलें' : 'Open in UPI App'}</span>
-                </a>
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                {isMerchantHandle ? (
+                  <a
+                    href={upiIntentUrl}
+                    style={{
+                      background: '#00BAF2',
+                      color: '#002E6E',
+                      padding: '0.6rem 1.25rem',
+                      borderRadius: '10px',
+                      fontWeight: 900,
+                      fontSize: '0.82rem',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                    }}
+                  >
+                    <Smartphone size={16} />
+                    <span>{language === 'hi' ? 'UPI ऐप में खोलें' : 'Open in UPI App'}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    style={{
+                      background: '#00BAF2',
+                      color: '#002E6E',
+                      padding: '0.6rem 1.25rem',
+                      borderRadius: '10px',
+                      fontWeight: 900,
+                      fontSize: '0.82rem',
+                      border: 'none',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                    }}
+                  >
+                    <Smartphone size={16} />
+                    <span>{copiedPhone ? 'Copied!' : `Mobile: ${cleanPhone}`}</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleCopyVpa}
@@ -338,25 +373,49 @@ export const UTRPaymentGate: React.FC<UTRPaymentGateProps> = ({
             Scan with any UPI App: <strong style={{ color: '#FFFFFF' }}>Paytm, PhonePe, Google Pay, BHIM</strong>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <a
-              href={upiIntentUrl}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: '#0284C7',
-                color: '#FFFFFF',
-                padding: '0.5rem 1.1rem',
-                borderRadius: '8px',
-                fontWeight: 800,
-                fontSize: '0.8rem',
-                textDecoration: 'none',
-                boxShadow: '0 2px 10px rgba(2, 132, 199, 0.35)',
-              }}
-            >
-              <Smartphone size={15} />
-              <span>📱 Open in UPI App (₹{amount.toLocaleString('en-IN')})</span>
-            </a>
+            {isMerchantHandle ? (
+              <a
+                href={upiIntentUrl}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  background: '#0284C7',
+                  color: '#FFFFFF',
+                  padding: '0.5rem 1.1rem',
+                  borderRadius: '8px',
+                  fontWeight: 800,
+                  fontSize: '0.8rem',
+                  textDecoration: 'none',
+                  boxShadow: '0 2px 10px rgba(2, 132, 199, 0.35)',
+                }}
+              >
+                <Smartphone size={15} />
+                <span>📱 Open in UPI App (₹{amount.toLocaleString('en-IN')})</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handleCopyPhone}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  background: '#0284C7',
+                  color: '#FFFFFF',
+                  padding: '0.5rem 1.1rem',
+                  borderRadius: '8px',
+                  fontWeight: 800,
+                  fontSize: '0.8rem',
+                  border: 'none',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 10px rgba(2, 132, 199, 0.35)',
+                }}
+              >
+                <Smartphone size={15} />
+                <span>{copiedPhone ? '✓ Mobile Copied!' : `📱 Pay by Mobile: ${cleanPhone}`}</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={handleCopyVpa}

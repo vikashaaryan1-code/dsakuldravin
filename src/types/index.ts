@@ -706,6 +706,10 @@ export interface AuthUserAccount {
   loginId: string;
   password: string;
   name: string;
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  shopName?: string;
   role: UserRole;
   panelKey: LoginPanelKey;
   digitalSevaTier: DigitalSevaTier;
@@ -789,6 +793,8 @@ export interface ServiceBannerItem {
   targetRoute: string;
   serviceId?: string;
   themeVariant: 'navy' | 'royal' | 'gold';
+  imageUrl?: string;
+  templateTags?: string[];
 }
 
 export interface PrinterProfile {

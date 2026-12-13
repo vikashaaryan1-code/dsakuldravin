@@ -75,12 +75,10 @@ export const FranchisePortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -89,23 +87,20 @@ export const FranchisePortal: React.FC = () => {
       }}>
         <div>
           <span className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>FRANCHISE MANAGEMENT CONSOLE</span>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
             Patna Central Franchise Branch #04
           </h1>
           <p style={{ fontSize: '0.92rem', color: '#CBD5E1' }}>
-            Territory: Bailey Road & Saguna More • PIN 800001 • Master Gold Franchise
+            Territory: Bailey Road &amp; Saguna More • PIN 800001 • Master Gold Franchise
           </p>
         </div>
 
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          padding: '1.25rem 1.75rem',
-          borderRadius: '16px',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
+        <div className="glass-3d-panel" style={{
+          padding: '1.15rem 1.5rem',
           textAlign: 'right',
         }}>
           <div style={{ fontSize: '0.78rem', color: '#93C5FD' }}>THIS MONTH NET COMMISSION</div>
-          <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#F59E0B' }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#F59E0B' }}>
             ₹{netCommission.toLocaleString('en-IN')}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#10B981' }}>+18.4% growth vs last month</div>
@@ -114,19 +109,19 @@ export const FranchisePortal: React.FC = () => {
 
       {/* Branch Metrics */}
       <div className="grid-4" style={{ gap: '1.25rem', marginBottom: '2.5rem' }}>
-        <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+        <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
           <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Active Customers Served</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#061A36', marginTop: '0.2rem' }}>{1240 + applications.length}</div>
           <div style={{ fontSize: '0.72rem', color: '#059669', marginTop: '0.2rem' }}>96.2% Repeat Rate</div>
         </div>
 
-        <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+        <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
           <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Total Service Orders</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#075ACB', marginTop: '0.2rem' }}>{totalOrders}</div>
           <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '0.2rem' }}>{applications.length} Live Queue Items</div>
         </div>
 
-        <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+        <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
           <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Branch Staff Deployed</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#061A36', marginTop: '0.2rem' }}>
             {employees.length} Members
@@ -134,7 +129,7 @@ export const FranchisePortal: React.FC = () => {
           <div style={{ fontSize: '0.72rem', color: '#059669', marginTop: '0.2rem' }}>All Biometrically Present</div>
         </div>
 
-        <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '18px', border: '1px solid #E2E8F0' }}>
+        <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
           <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Stationery Consumables</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#D97706', marginTop: '0.2rem' }}>
             {inventory.length} SKUs
@@ -144,14 +139,11 @@ export const FranchisePortal: React.FC = () => {
       </div>
 
       {/* Target vs Achievement Strip */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
         marginBottom: '2.5rem',
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36' }}>
               Monthly Branch Target vs Achievement
@@ -168,11 +160,8 @@ export const FranchisePortal: React.FC = () => {
       </div>
 
       {/* Live Branch Applications Feed */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
         marginBottom: '2.5rem',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -215,7 +204,7 @@ export const FranchisePortal: React.FC = () => {
                   Applicant: {app.applicantName} • {app.submittedAt}
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <span style={{ fontWeight: 800, color: '#075ACB', fontSize: '0.88rem' }}>
                   ₹{(app.feePaid || 0).toLocaleString('en-IN')}
                 </span>
@@ -227,13 +216,10 @@ export const FranchisePortal: React.FC = () => {
       </div>
 
       {/* Commission Settlement Statement */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem' }}>
           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36' }}>
             Recent Weekly Commission Settlement Dispatches
           </h3>
@@ -262,6 +248,8 @@ export const FranchisePortal: React.FC = () => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
               }}
             >
               <div>

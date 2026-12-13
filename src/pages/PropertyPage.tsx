@@ -15,12 +15,14 @@ import {
   Store,
   Layers,
   Download,
-  ExternalLink
+  ExternalLink,
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const PropertyPage: React.FC = () => {
-  const { properties, showToast, submitApplication, addLead, logAudit, language } = useApp();
+  const { properties, showToast, submitApplication, addLead, logAudit, language, services, openApplyModal, openQuantumAI } = useApp();
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'buy' | 'rent'>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -114,46 +116,70 @@ export const PropertyPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Building2 size={14} />
-          <span>VERIFIED REAL ESTATE & LAND REGISTRY MARKETPLACE</span>
-        </div>
+        <img
+          src="/banners/property-real-estate.jpg"
+          alt="Verified Real Estate and Property Marketplace"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Building2 size={14} />
+            <span>VERIFIED REAL ESTATE &amp; LAND REGISTRY MARKETPLACE</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'सत्यापित प्रॉपर्टी बाज़ार' : 'Property Super Marketplace'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Buy, sell, rent, or lease residential flats, independent villas, commercial shops, and verified gated community plots with zero broker hassle.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'सत्यापित प्रॉपर्टी बाज़ार' : 'Property Super Marketplace'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Buy, sell, rent, or lease residential flats, independent villas, commercial shops, and verified gated community plots with zero broker hassle.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'property') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Apply for Registry / Mutation</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Help me verify RERA registration, Khatiyan/Bhulekh land mutation, and stamp duty for a property purchase.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Property AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Filter Bar */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '18px',
-        padding: '1.25rem 1.75rem',
-        boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: '1.25rem 1.5rem',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -162,7 +188,7 @@ export const PropertyPage: React.FC = () => {
         marginBottom: '2.5rem',
       }}>
         {/* Purpose Filter */}
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {[
             { id: 'all', label: 'All Properties' },
             { id: 'buy', label: 'Buy' },
@@ -188,8 +214,8 @@ export const PropertyPage: React.FC = () => {
         </div>
 
         {/* Search & Type Selector */}
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ position: 'relative' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', maxWidth: '100%' }}>
+          <div style={{ position: 'relative', width: 'min(100%, 240px)' }}>
             <Search size={15} color="#64748B" style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
@@ -197,7 +223,7 @@ export const PropertyPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search city or locality..."
-              style={{ padding: '0.45rem 0.85rem 0.45rem 2.2rem', width: '220px' }}
+              style={{ padding: '0.45rem 0.85rem 0.45rem 2.2rem', width: '100%' }}
             />
           </div>
           <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>Type:</span>
@@ -205,7 +231,7 @@ export const PropertyPage: React.FC = () => {
             className="form-select"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            style={{ padding: '0.45rem 0.8rem', width: 'auto' }}
+            style={{ padding: '0.45rem 0.8rem', width: 'auto', maxWidth: '100%' }}
           >
             <option value="all">All Types (Residential, Commercial, Plot)</option>
             <option value="residential">Residential Flats & Houses</option>
@@ -264,19 +290,13 @@ export const PropertyPage: React.FC = () => {
         {filteredProps.map(prop => (
           <div
             key={prop.id}
+            className="glass-3d-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
-              border: '1px solid #E2E8F0',
               overflow: 'hidden',
-              boxShadow: '0 6px 20px rgba(10, 25, 47, 0.05)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              transition: 'all 0.2s',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
           >
             <div>
               {/* Photo Banner with Badges */}
@@ -335,7 +355,7 @@ export const PropertyPage: React.FC = () => {
 
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
                   gap: '0.5rem',
                   background: '#F8FAFC',
                   borderRadius: '10px',
@@ -459,12 +479,9 @@ export const PropertyPage: React.FC = () => {
       )}
 
       {/* Authorized Land Registry, Bhulekh & RERA Verification Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

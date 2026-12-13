@@ -52,7 +52,7 @@ export const AstroContactPage: React.FC = () => {
       </div>
 
       <div style={{ maxWidth: '1240px', margin: '30px auto 0', padding: '0 16px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '32px', alignItems: 'start', marginBottom: '40px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '32px', alignItems: 'start', marginBottom: '40px' }}>
           
           {/* Ask Astrologer / Prashna Form */}
           <div style={{
@@ -122,7 +122,7 @@ export const AstroContactPage: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', color: '#CBD5E1', marginBottom: '4px' }}>
                       व्हाट्सएप नंबर:
@@ -283,7 +283,7 @@ export const AstroContactPage: React.FC = () => {
               </p>
 
               <a
-                href="https://wa.me/919876543210?text=नमस्ते%20आचार्य%20जी,%20मुझे%20अपनी%20कुंडली%20के%20बारे%20में%20परामर्श%20चाहिए।"
+                href="https://wa.me/919288271791?text=नमस्ते%20आचार्य%20जी,%20मुझे%20अपनी%20कुंडली%20के%20बारे%20में%20परामर्श%20चाहिए।"
                 target="_blank"
                 rel="noreferrer"
                 style={{
@@ -325,7 +325,9 @@ export const AstroContactPage: React.FC = () => {
 
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <Phone size={18} color="#10B981" style={{ flexShrink: 0 }} />
-                  <div>+91 98765 43210 / +91 80000 12345</div>
+                  <div>
+                    <a href="tel:+919288271791" style={{ color: '#A7F3D0', fontWeight: 700, textDecoration: 'none' }}>+91 92882 71791</a>
+                  </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px' }}>

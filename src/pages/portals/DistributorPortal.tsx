@@ -114,13 +114,10 @@ export const DistributorPortal: React.FC = () => {
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         
         {/* Header Strip */}
-        <div style={{
-          background: 'linear-gradient(135deg, #061A36 0%, #0F2A4A 60%, #075ACB 100%)',
-          borderRadius: '24px',
-          padding: '2.5rem',
+        <div className="glass-3d-shell" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.25rem)',
           color: '#FFFFFF',
           marginBottom: '2rem',
-          boxShadow: '0 20px 40px rgba(10, 25, 47, 0.15)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -132,7 +129,7 @@ export const DistributorPortal: React.FC = () => {
               <Network size={14} />
               <span>TERRITORY DISTRIBUTOR COMMAND HUB • DOWNLINE OVERRIDES</span>
             </div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
+            <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
               Master Regional Distributor Operations
             </h1>
             <p style={{ color: '#CBD5E1', fontSize: '0.92rem', maxWidth: '650px', margin: 0, lineHeight: 1.5 }}>
@@ -140,10 +137,10 @@ export const DistributorPortal: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setShowAddModal(true)}
-              className="btn btn-gold"
+              className="glass-3d-btn-gold"
               style={{ fontWeight: 800, padding: '0.75rem 1.4rem' }}
             >
               <PlusCircle size={18} /> Onboard New Franchise
@@ -151,7 +148,7 @@ export const DistributorPortal: React.FC = () => {
             <button
               onClick={handleExportPayoutLedger}
               className="btn"
-              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '12px', padding: '0.7rem 1.15rem' }}
             >
               <Download size={18} /> Payout Ledger
             </button>
@@ -165,7 +162,7 @@ export const DistributorPortal: React.FC = () => {
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>ACTIVE DOWNLINE FRANCHISES</span>
               <Building2 size={18} color="#075ACB" />
@@ -178,7 +175,7 @@ export const DistributorPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>ACTIVE VLE NETWORK REACH</span>
               <Users size={18} color="#D97706" />
@@ -191,7 +188,7 @@ export const DistributorPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>MONTHLY NETWORK GTV</span>
               <TrendingUp size={18} color="#059669" />
@@ -204,7 +201,7 @@ export const DistributorPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>TOTAL OVERRIDE COMMISSION</span>
               <DollarSign size={18} color="#F59E0B" />
@@ -219,11 +216,7 @@ export const DistributorPortal: React.FC = () => {
         </div>
 
         {/* Downline Franchise Table */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px rgba(10, 25, 47, 0.05)',
+        <div className="glass-3d-card" style={{
           overflow: 'hidden'
         }}>
           <div style={{ padding: '1.5rem', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
@@ -236,7 +229,7 @@ export const DistributorPortal: React.FC = () => {
               </p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '0.4rem 0.8rem', gap: '0.5rem', width: '320px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '0.4rem 0.8rem', gap: '0.5rem', width: 'min(100%, 320px)' }}>
               <Search size={16} color="#64748B" />
               <input
                 type="text"
@@ -346,7 +339,7 @@ export const DistributorPortal: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Initial VLE Count</label>
                     <input
@@ -373,7 +366,7 @@ export const DistributorPortal: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                   <button type="button" onClick={() => setShowAddModal(false)} className="btn btn-outline" style={{ flex: 1 }}>
                     Cancel
                   </button>
@@ -431,7 +424,7 @@ export const DistributorPortal: React.FC = () => {
               </div>
 
               {/* Status & Key Metrics Grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div style={{ background: '#F8FAFC', padding: '1rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>MONTHLY GTV</div>
                   <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#061A36', marginTop: '0.25rem' }}>
@@ -460,7 +453,7 @@ export const DistributorPortal: React.FC = () => {
                 <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#061A36', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Compliance & Regulatory Status
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.82rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem', fontSize: '0.82rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#15803D' }}>
                     <CheckCircle2 size={16} /> <span>UIDAI L1 Biometric Auth: <strong>Compliant</strong></span>
                   </div>
@@ -486,7 +479,7 @@ export const DistributorPortal: React.FC = () => {
               </div>
 
               {/* Modal Actions */}
-              <div style={{ display: 'flex', gap: '0.85rem' }}>
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => setSelectedAuditFranchise(null)}

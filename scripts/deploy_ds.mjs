@@ -15,6 +15,7 @@ console.log('=====================================================');
 console.log('  AKUL DRAVIN DIGITAL SERVICES - DEPLOY DS.AKULDRAVIN.COM');
 console.log('=====================================================');
 
+run('node scripts/sync_banners.mjs');
 run('node scripts/update_seo_aeo.mjs');
 run('npm run build');
 run('git add .');

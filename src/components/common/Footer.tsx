@@ -98,7 +98,12 @@ export const Footer: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.48rem', fontSize: '0.8rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Phone size={14} color="#F3D477" />
-                <span>Helpline: {whiteLabelConfig.supportPhone || ADCS_BRAND_IDENTITY.supportPhone}</span>
+                <a
+                  href={`tel:${(whiteLabelConfig.supportPhone || ADCS_BRAND_IDENTITY.supportPhone).replace(/[^\d+]/g, '')}`}
+                  style={{ color: '#F8FAFC', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  Helpline: {whiteLabelConfig.supportPhone || ADCS_BRAND_IDENTITY.supportPhone}
+                </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mail size={14} color="#0878F9" />

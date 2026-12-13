@@ -424,6 +424,8 @@ export const UnifiedCartModal: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem',
                     padding: '0.85rem 1rem',
                     borderRadius: '12px',
                     border: '1px solid #E2E8F0',
@@ -587,7 +589,7 @@ export const UnifiedCartModal: React.FC = () => {
                 <label className="form-label" style={{ marginBottom: '0.5rem' }}>
                   Select Payment Gateway:
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: '0.5rem', marginBottom: '0.75rem' }}>
                   {[
                     { id: 'upi', label: 'UPI / QR', icon: <QrCode size={16} /> },
                     { id: 'card', label: 'Cards', icon: <CreditCard size={16} /> },

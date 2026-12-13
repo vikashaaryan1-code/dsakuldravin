@@ -133,6 +133,7 @@ export const AstroCertificatePage: React.FC = () => {
           {/* Search Certificate Form */}
           <form onSubmit={handleSearch} style={{
             display: 'flex',
+            flexWrap: 'wrap',
             maxWidth: '560px',
             margin: '0 auto 20px',
             background: '#1E293B',
@@ -147,7 +148,8 @@ export const AstroCertificatePage: React.FC = () => {
               onChange={(e) => setSearchCode(e.target.value)}
               placeholder="प्रमाण-पत्र संख्या दर्ज करें (उदा. KUNDLI-2026-SHREE-8429)"
               style={{
-                flex: 1,
+                flex: '1 1 200px',
+                minWidth: 0,
                 background: 'transparent',
                 border: 'none',
                 padding: '14px 18px',
@@ -163,13 +165,15 @@ export const AstroCertificatePage: React.FC = () => {
                 background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
                 color: '#000000',
                 border: 'none',
-                padding: '0 24px',
+                padding: '12px 24px',
                 fontWeight: 800,
                 fontSize: '14px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px'
+                justifyContent: 'center',
+                gap: '8px',
+                flex: '0 1 auto'
               }}
             >
               <Search size={16} /> सत्यापित करें
@@ -177,7 +181,7 @@ export const AstroCertificatePage: React.FC = () => {
           </form>
 
           {/* Certificate Type Switcher */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <button
               onClick={() => setActiveCertType('kundli')}
               style={{
@@ -230,7 +234,7 @@ export const AstroCertificatePage: React.FC = () => {
           सरकारी एवं वैदिक प्रामाणिकता सत्यापित (Digitally Verified & Sealed)
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button
             onClick={handlePrint}
             style={{
@@ -294,16 +298,17 @@ export const AstroCertificatePage: React.FC = () => {
           background: '#FFFDF9',
           color: '#1E293B',
           borderRadius: '16px',
-          padding: '40px',
+          padding: 'clamp(16px, 4vw, 40px)',
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)',
-          border: '16px solid #8B2500',
+          border: '10px solid #8B2500',
           outline: '3px solid #D97706',
-          outlineOffset: '-10px',
+          outlineOffset: '-7px',
           position: 'relative',
-          fontFamily: 'serif'
+          fontFamily: 'serif',
+          overflow: 'hidden'
         }}>
           {/* Top Sacred Invocation + Official ADCS Logo */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', borderBottom: '2px solid #8B2500', paddingBottom: '16px', marginBottom: '24px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', borderBottom: '2px solid #8B2500', paddingBottom: '16px', marginBottom: '24px' }}>
             <ADCSLogo variant="certificate" height={64} />
             <div style={{ textAlign: 'center', flex: 1 }}>
               <div style={{ fontSize: '20px', color: '#8B2500', fontWeight: 900, letterSpacing: '1.5px' }}>
@@ -337,6 +342,8 @@ export const AstroCertificatePage: React.FC = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
             fontSize: '12px',
             color: '#78350F',
             fontWeight: 700,
@@ -368,7 +375,7 @@ export const AstroCertificatePage: React.FC = () => {
                 <div><strong>पिता का नाम:</strong> {sampleKundliData.fatherName}</div>
                 <div><strong>जन्म तिथि:</strong> {sampleKundliData.dob}</div>
                 <div><strong>जन्म समय:</strong> {sampleKundliData.tob}</div>
-                <div style={{ gridColumn: 'span 2' }}><strong>जन्म स्थान:</strong> {sampleKundliData.pob}</div>
+                <div style={{ gridColumn: '1 / -1' }}><strong>जन्म स्थान:</strong> {sampleKundliData.pob}</div>
               </div>
 
               {/* Astrological Parameters */}
@@ -388,8 +395,8 @@ export const AstroCertificatePage: React.FC = () => {
                 <div><strong>वर्ण / वश्य:</strong> {sampleKundliData.varna} / {sampleKundliData.vashya}</div>
                 <div><strong>योनि / गण:</strong> {sampleKundliData.yoni} / {sampleKundliData.gana}</div>
                 <div><strong>नाड़ी:</strong> {sampleKundliData.nadi}</div>
-                <div style={{ gridColumn: 'span 2' }}><strong>सक्रिय विंशोत्तरी दशा:</strong> {sampleKundliData.activeDasha}</div>
-                <div style={{ gridColumn: 'span 2' }}><strong>कुंडली में उपस्थित योग:</strong> {sampleKundliData.rajYogas}</div>
+                <div style={{ gridColumn: '1 / -1' }}><strong>सक्रिय विंशोत्तरी दशा:</strong> {sampleKundliData.activeDasha}</div>
+                <div style={{ gridColumn: '1 / -1' }}><strong>कुंडली में उपस्थित योग:</strong> {sampleKundliData.rajYogas}</div>
               </div>
 
               {/* Kundli SVG Chart Representation */}
@@ -454,6 +461,8 @@ export const AstroCertificatePage: React.FC = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: '16px',
             borderTop: '2px solid #8B2500',
             paddingTop: '24px',
             marginTop: '20px'

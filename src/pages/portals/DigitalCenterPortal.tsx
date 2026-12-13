@@ -171,12 +171,10 @@ export const DigitalCenterPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* VLE Center Header Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -201,7 +199,7 @@ export const DigitalCenterPortal: React.FC = () => {
             <span>VLE OPERATING CONSOLE • BRANCH CODE: AD-PAT-04</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.4rem', color: '#FFFFFF' }}>
             Digital Seva Center Counter POS
           </h1>
           <p style={{ fontSize: '0.92rem', color: '#CBD5E1' }}>
@@ -210,16 +208,12 @@ export const DigitalCenterPortal: React.FC = () => {
         </div>
 
         {/* Wallet Balance Card */}
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          backdropFilter: 'blur(12px)',
-          borderRadius: '18px',
+        <div className="glass-3d-panel" style={{
           padding: '1.25rem 1.75rem',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
           textAlign: 'right',
         }}>
           <div style={{ fontSize: '0.78rem', color: '#93C5FD', fontWeight: 600 }}>VLE WALLET BALANCE</div>
-          <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#F59E0B' }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#F59E0B' }}>
             ₹{walletBalance.toLocaleString('en-IN')}
           </div>
           <button
@@ -248,8 +242,8 @@ export const DigitalCenterPortal: React.FC = () => {
               logAudit('VLE Wallet Recharged', '₹1,000 settled via UPI & posted to Double-Entry Ledger', 'Success');
               showToast('Wallet Recharged', '₹1,000 added to VLE working balance via UPI & recorded in Ledger.', 'success');
             }}
-            className="btn-gold btn-sm"
-            style={{ marginTop: '0.5rem' }}
+            className="glass-3d-btn-gold"
+            style={{ marginTop: '0.5rem', minHeight: '36px', padding: '0.4rem 0.9rem', fontSize: '0.8rem' }}
           >
             + Top-up Balance
           </button>
@@ -260,15 +254,11 @@ export const DigitalCenterPortal: React.FC = () => {
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1.2fr 0.8fr',
-        gap: '2.5rem',
+        gap: '2rem',
       }} className="hero-grid">
         {/* Left: Walk-In POS Form */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '2rem',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
+        <div className="glass-3d-card" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
             <UserPlus size={20} color="#075ACB" />
@@ -278,7 +268,7 @@ export const DigitalCenterPortal: React.FC = () => {
           </div>
 
           <form onSubmit={handleWalkInSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Customer Name *</label>
                 <input
@@ -326,7 +316,7 @@ export const DigitalCenterPortal: React.FC = () => {
               </select>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Cash Collected from Customer (₹)</label>
                 <input
@@ -404,11 +394,8 @@ export const DigitalCenterPortal: React.FC = () => {
 
         {/* Right: Today's Center Tally */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
+          <div className="glass-3d-card" style={{
             padding: '1.75rem',
-            border: '1px solid #E2E8F0',
           }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#061A36', marginBottom: '1rem' }}>
               Today's Branch Performance

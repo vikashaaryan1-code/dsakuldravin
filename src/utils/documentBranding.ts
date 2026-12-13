@@ -146,7 +146,7 @@ export function printBrandedADCSDocument(opts: PrintableSlipOptions): boolean {
       </div>
       <div style="text-align:right;">
         <div style="font-weight:800;color:#061A36;">Authorized ADCS Digital Desk</div>
-        <div>contact@akuldravin.com • +91 98765 43210</div>
+        <div>contact@akuldravin.com • +91 92882 71791</div>
       </div>
     </div>
   </div>

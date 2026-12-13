@@ -127,13 +127,10 @@ export const FinancePortal: React.FC = () => {
       <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
         
         {/* Header */}
-        <div style={{
-          background: 'linear-gradient(135deg, #061A36 0%, #0F2A4A 60%, #059669 100%)',
-          borderRadius: '24px',
-          padding: '2.5rem',
+        <div className="glass-3d-shell" style={{
+          padding: 'clamp(1.25rem, 3vw, 2.25rem)',
           color: '#FFFFFF',
           marginBottom: '2rem',
-          boxShadow: '0 20px 40px rgba(10, 25, 47, 0.15)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -145,18 +142,18 @@ export const FinancePortal: React.FC = () => {
               <Scale size={14} />
               <span>DOUBLE-ENTRY GENERAL LEDGER • STATUTORY COMPLIANCE</span>
             </div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
-              FinTech Sovereign Accounting & Ledger
+            <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, margin: '0 0 0.5rem', color: '#FFFFFF' }}>
+              FinTech Sovereign Accounting &amp; Ledger
             </h1>
             <p style={{ color: '#E2E8F0', fontSize: '0.92rem', maxWidth: '680px', margin: 0, lineHeight: 1.5 }}>
               Enterprise cryptographic double-entry journal, real-time GST tax reconciliation, bank clearing switch settlement, and unalterable financial audit trails.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setShowNewEntryModal(true)}
-              className="btn btn-gold"
+              className="glass-3d-btn-gold"
               style={{ fontWeight: 800, padding: '0.75rem 1.4rem' }}
             >
               <PlusCircle size={18} /> Post Journal Entry
@@ -164,7 +161,7 @@ export const FinancePortal: React.FC = () => {
             <button
               onClick={handleExportAuditPack}
               className="btn"
-              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '12px', padding: '0.7rem 1.15rem' }}
             >
               <Download size={18} /> Trial Balance CSV
             </button>
@@ -178,7 +175,7 @@ export const FinancePortal: React.FC = () => {
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>LEDGER EQUALITY EQUILIBRIUM</span>
               <Scale size={18} color="#059669" />
@@ -191,7 +188,7 @@ export const FinancePortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>GATEWAY CLEARING TRANSIT</span>
               <DollarSign size={18} color="#075ACB" />
@@ -204,7 +201,7 @@ export const FinancePortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>OUTPUT GST RESERVE (18%)</span>
               <Landmark size={18} color="#D97706" />
@@ -217,7 +214,7 @@ export const FinancePortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>PARTNER WALLET FLOAT</span>
               <ShieldCheck size={18} color="#7C3AED" />
@@ -232,7 +229,7 @@ export const FinancePortal: React.FC = () => {
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid #CBD5E1', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid #CBD5E1', marginBottom: '1.5rem', overflowX: 'auto', paddingBottom: '0.25rem' }}>
           {[
             { id: 'journals', label: 'General Journal Entries' },
             { id: 'coa', label: 'Chart of Accounts (COA)' },
@@ -249,7 +246,8 @@ export const FinancePortal: React.FC = () => {
                 fontWeight: activeTab === tab.id ? 800 : 600,
                 fontSize: '0.9rem',
                 background: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                whiteSpace: 'nowrap'
               }}
             >
               {tab.label}
@@ -263,11 +261,8 @@ export const FinancePortal: React.FC = () => {
             {doubleEntryJournals.map((journal) => (
               <div
                 key={journal.id}
+                className="glass-3d-card"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1px solid #E2E8F0',
-                  boxShadow: '0 4px 15px rgba(10, 25, 47, 0.04)',
                   overflow: 'hidden'
                 }}
               >
@@ -297,35 +292,37 @@ export const FinancePortal: React.FC = () => {
                     {journal.description}
                   </p>
 
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
-                    <thead>
-                      <tr style={{ color: '#64748B', borderBottom: '1px solid #F1F5F9', textAlign: 'left' }}>
-                        <th style={{ padding: '0.4rem 0' }}>Account Code</th>
-                        <th style={{ padding: '0.4rem 0' }}>Account Title</th>
-                        <th style={{ padding: '0.4rem 0', textAlign: 'right' }}>Debit (₹)</th>
-                        <th style={{ padding: '0.4rem 0', textAlign: 'right' }}>Credit (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {journal.lines.map((line, idx) => (
-                        <tr key={idx} style={{ borderBottom: '1px solid #F8FAFC' }}>
-                          <td style={{ padding: '0.5rem 0', fontFamily: 'monospace', color: '#075ACB', fontWeight: 700 }}>{line.accountCode}</td>
-                          <td style={{ padding: '0.5rem 0', color: '#0F172A' }}>{line.accountName}</td>
-                          <td style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: line.debit > 0 ? 800 : 400 }}>
-                            {line.debit > 0 ? `₹${line.debit.toLocaleString('en-IN')}` : '-'}
-                          </td>
-                          <td style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: line.credit > 0 ? 800 : 400 }}>
-                            {line.credit > 0 ? `₹${line.credit.toLocaleString('en-IN')}` : '-'}
-                          </td>
+                  <div style={{ overflowX: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                      <thead>
+                        <tr style={{ color: '#64748B', borderBottom: '1px solid #F1F5F9', textAlign: 'left' }}>
+                          <th style={{ padding: '0.4rem 0.5rem 0.4rem 0' }}>Account Code</th>
+                          <th style={{ padding: '0.4rem 0.5rem' }}>Account Title</th>
+                          <th style={{ padding: '0.4rem 0.5rem', textAlign: 'right' }}>Debit (₹)</th>
+                          <th style={{ padding: '0.4rem 0 0.4rem 0.5rem', textAlign: 'right' }}>Credit (₹)</th>
                         </tr>
-                      ))}
-                      <tr style={{ borderTop: '2px solid #E2E8F0', fontWeight: 800 }}>
-                        <td colSpan={2} style={{ padding: '0.6rem 0' }}>Journal Equilibrium Verification:</td>
-                        <td style={{ padding: '0.6rem 0', textAlign: 'right', color: '#059669' }}>₹{journal.totalDebit.toLocaleString('en-IN')}</td>
-                        <td style={{ padding: '0.6rem 0', textAlign: 'right', color: '#059669' }}>₹{journal.totalCredit.toLocaleString('en-IN')}</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {journal.lines.map((line, idx) => (
+                          <tr key={idx} style={{ borderBottom: '1px solid #F8FAFC' }}>
+                            <td style={{ padding: '0.5rem 0.5rem 0.5rem 0', fontFamily: 'monospace', color: '#075ACB', fontWeight: 700 }}>{line.accountCode}</td>
+                            <td style={{ padding: '0.5rem 0.5rem', color: '#0F172A' }}>{line.accountName}</td>
+                            <td style={{ padding: '0.5rem 0.5rem', textAlign: 'right', fontWeight: line.debit > 0 ? 800 : 400 }}>
+                              {line.debit > 0 ? `₹${line.debit.toLocaleString('en-IN')}` : '-'}
+                            </td>
+                            <td style={{ padding: '0.5rem 0 0.5rem 0.5rem', textAlign: 'right', fontWeight: line.credit > 0 ? 800 : 400 }}>
+                              {line.credit > 0 ? `₹${line.credit.toLocaleString('en-IN')}` : '-'}
+                            </td>
+                          </tr>
+                        ))}
+                        <tr style={{ borderTop: '2px solid #E2E8F0', fontWeight: 800 }}>
+                          <td colSpan={2} style={{ padding: '0.6rem 0.5rem 0.6rem 0' }}>Journal Equilibrium Verification:</td>
+                          <td style={{ padding: '0.6rem 0.5rem', textAlign: 'right', color: '#059669' }}>₹{journal.totalDebit.toLocaleString('en-IN')}</td>
+                          <td style={{ padding: '0.6rem 0 0.6rem 0.5rem', textAlign: 'right', color: '#059669' }}>₹{journal.totalCredit.toLocaleString('en-IN')}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             ))}
@@ -334,53 +331,49 @@ export const FinancePortal: React.FC = () => {
 
         {/* TAB 2: CHART OF ACCOUNTS */}
         {activeTab === 'coa' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '16px',
-            border: '1px solid #E2E8F0',
+          <div className="glass-3d-card" style={{
             overflow: 'hidden'
           }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
-              <thead>
-                <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#475569', fontWeight: 700, fontSize: '0.78rem', textTransform: 'uppercase' }}>
-                  <th style={{ padding: '1rem 1.25rem' }}>Code</th>
-                  <th style={{ padding: '1rem 1.25rem' }}>Account Title</th>
-                  <th style={{ padding: '1rem 1.25rem' }}>Class</th>
-                  <th style={{ padding: '1rem 1.25rem' }}>Type</th>
-                  <th style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>Current Balance</th>
-                </tr>
-              </thead>
-              <tbody>
-                {chartOfAccounts.map((acc) => (
-                  <tr key={acc.code} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                    <td style={{ padding: '1rem 1.25rem', fontFamily: 'monospace', fontWeight: 800, color: '#075ACB' }}>{acc.code}</td>
-                    <td style={{ padding: '1rem 1.25rem', fontWeight: 700, color: '#061A36' }}>{acc.name}</td>
-                    <td style={{ padding: '1rem 1.25rem' }}>
-                      <span className={`badge ${acc.category === 'Assets' ? 'badge-blue' : acc.category === 'Liabilities' ? 'badge-red' : acc.category === 'Revenue' ? 'badge-green' : 'badge-gold'}`}>
-                        {acc.category}
-                      </span>
-                    </td>
-                    <td style={{ padding: '1rem 1.25rem', color: '#64748B' }}>{acc.type}</td>
-                    <td style={{ padding: '1rem 1.25rem', textAlign: 'right', fontWeight: 800, color: '#061A36' }}>{acc.balance}</td>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+                <thead>
+                  <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#475569', fontWeight: 700, fontSize: '0.78rem', textTransform: 'uppercase' }}>
+                    <th style={{ padding: '1rem 1.25rem' }}>Code</th>
+                    <th style={{ padding: '1rem 1.25rem' }}>Account Title</th>
+                    <th style={{ padding: '1rem 1.25rem' }}>Class</th>
+                    <th style={{ padding: '1rem 1.25rem' }}>Type</th>
+                    <th style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>Current Balance</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {chartOfAccounts.map((acc) => (
+                    <tr key={acc.code} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <td style={{ padding: '1rem 1.25rem', fontFamily: 'monospace', fontWeight: 800, color: '#075ACB' }}>{acc.code}</td>
+                      <td style={{ padding: '1rem 1.25rem', fontWeight: 700, color: '#061A36' }}>{acc.name}</td>
+                      <td style={{ padding: '1rem 1.25rem' }}>
+                        <span className={`badge ${acc.category === 'Assets' ? 'badge-blue' : acc.category === 'Liabilities' ? 'badge-red' : acc.category === 'Revenue' ? 'badge-green' : 'badge-gold'}`}>
+                          {acc.category}
+                        </span>
+                      </td>
+                      <td style={{ padding: '1rem 1.25rem', color: '#64748B' }}>{acc.type}</td>
+                      <td style={{ padding: '1rem 1.25rem', textAlign: 'right', fontWeight: 800, color: '#061A36' }}>{acc.balance}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
         {/* TAB 3: RECONCILIATION */}
         {activeTab === 'reconciliation' && (
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '16px',
-            padding: '2rem',
-            border: '1px solid #E2E8F0'
+          <div className="glass-3d-card" style={{
+            padding: 'clamp(1.25rem, 3vw, 2rem)',
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
-                  Automated Bank & Payment Gateway Reconciliation Switch
+                  Automated Bank &amp; Payment Gateway Reconciliation Switch
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '4px 0 0' }}>
                   Daily match between Gateway Settlement MT940 / CSV statements and General Ledger journals.
@@ -390,7 +383,7 @@ export const FinancePortal: React.FC = () => {
               <button
                 onClick={handleRunReconciliation}
                 disabled={isReconciling}
-                className="btn btn-primary"
+                className="glass-3d-btn-primary"
                 style={{ gap: '0.5rem', opacity: isReconciling ? 0.7 : 1 }}
               >
                 <RefreshCw size={16} className={isReconciling ? 'animate-spin' : ''} />
@@ -398,7 +391,7 @@ export const FinancePortal: React.FC = () => {
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
               <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', padding: '1.25rem', borderRadius: '12px' }}>
                 <div style={{ color: '#166534', fontWeight: 700, fontSize: '0.85rem' }}>RECONCILED TRANSACTIONS</div>
                 <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#15803D', marginTop: '0.2rem' }}>{140 + doubleEntryJournals.length} / {140 + doubleEntryJournals.length}</div>
@@ -422,7 +415,7 @@ export const FinancePortal: React.FC = () => {
 
         {/* TAB 4: GST REPORTS */}
         {activeTab === 'gst' && (
-          <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '2rem', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '0.35rem' }}>
@@ -443,7 +436,7 @@ export const FinancePortal: React.FC = () => {
               </a>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
               <div style={{ border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.5rem' }}>
                 <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#061A36' }}>GSTR-1 Monthly Return Table</div>
                 <div style={{ fontSize: '0.82rem', color: '#64748B', margin: '0.25rem 0 1rem' }}>Taxable citizen and business services outward supply invoices</div>
@@ -507,7 +500,7 @@ export const FinancePortal: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Debit Account (Dr) *</label>
                     <select
@@ -602,7 +595,7 @@ export const FinancePortal: React.FC = () => {
                 </button>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div style={{ background: '#F0FDF4', padding: '1rem', borderRadius: '12px', border: '1px solid #BBF7D0', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.72rem', color: '#166534', fontWeight: 700 }}>RECONCILED</div>
                   <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#15803D', marginTop: '0.2rem' }}>142 / 142</div>
@@ -630,7 +623,7 @@ export const FinancePortal: React.FC = () => {
                 <div>[08:00:04] Ledger Hash: SHA256-RECON-77F8-ADCS-CERTIFIED-100</div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.85rem' }}>
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => setShowReconModal(false)}

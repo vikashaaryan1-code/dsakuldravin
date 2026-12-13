@@ -3,7 +3,7 @@
  * Network-first for HTML/navigation to guarantee immediate delivery of new releases.
  */
 
-const CACHE_NAME = 'adcs-cache-v2026-12-09-hp-epson-v5';
+const CACHE_NAME = 'adcs-cache-v2026-12-13-redesign-v13';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json'

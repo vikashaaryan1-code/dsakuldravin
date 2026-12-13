@@ -147,7 +147,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button 
               onClick={() => { setShowLeaveModal(true); setLeaveConfirmed(null); }}
               className="btn btn-outline"
@@ -170,7 +170,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL ROSTER HEADCOUNT</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
               {employees.length} Personnel
@@ -178,7 +178,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>Across 5 active departments</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>PRESENT TODAY</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10B981' }}>
               {presentCount} / {employees.length}
@@ -186,7 +186,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             <div style={{ fontSize: '0.75rem', color: '#10B981', marginTop: '4px' }}>{attendanceRate}% Daily compliance</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL MONTHLY PAYROLL</div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-blue)' }}>
               ₹{totalPayroll.toLocaleString('en-IN')}
@@ -194,7 +194,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>PF & ESIC compliant</div>
           </div>
 
-          <div className="glass-card" style={{ padding: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.25rem' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>BIOMETRIC STATUS</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#10B981', marginTop: '6px' }}>
               Real-Time Geofence Sync
@@ -204,7 +204,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', marginBottom: '1.5rem', overflowX: 'auto', whiteSpace: 'nowrap' }}>
           {[
             { id: 'employees', label: 'Employee Directory', icon: Users },
             { id: 'attendance', label: 'Live Daily Attendance Punch', icon: Clock },
@@ -239,7 +239,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
 
         {/* TAB 1: EMPLOYEE DIRECTORY */}
         {activeTab === 'employees' && (
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>Registered Workforce Roster</h3>
               <span className="badge badge-navy">{employees.length} Active Records</span>
@@ -292,7 +292,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
 
         {/* TAB 2: ATTENDANCE PUNCH */}
         {activeTab === 'attendance' && (
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
             <div style={{ marginBottom: '1.5rem' }}>
               <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: '0 0 0.4rem' }}>
                 Daily Geofenced Biometric & Manual Punch Terminal
@@ -302,7 +302,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
               {employees.map(emp => {
                 const isPresent = emp.attendanceStatus === 'Present';
                 return (
@@ -348,8 +348,8 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
 
         {/* TAB 3: PAYROLL SLIPS */}
         {activeTab === 'payroll' && (
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>Monthly Statutory Payroll Register</h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0' }}>
@@ -421,7 +421,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             zIndex: 1000,
             padding: '1rem'
           }}>
-            <div className="glass-card" style={{
+            <div className="glass-3d-card" style={{
               background: '#FFFFFF',
               maxWidth: '520px',
               width: '100%',
@@ -475,7 +475,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
                       </select>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                       <div className="form-group" style={{ marginBottom: 0 }}>
                         <label className="form-label" style={{ fontSize: '0.8rem' }}>Start Date *</label>
                         <input
@@ -510,7 +510,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
                       />
                     </div>
 
-                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                       <button type="button" onClick={() => setShowLeaveModal(false)} className="btn btn-outline" style={{ flex: 1 }}>
                         Cancel
                       </button>
@@ -565,16 +565,18 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
             zIndex: 1000,
             padding: '1rem'
           }}>
-            <div className="glass-card" style={{
+            <div className="glass-3d-card" style={{
               background: '#FFFFFF',
               maxWidth: '520px',
               width: '100%',
               padding: '2rem',
               borderRadius: 'var(--radius-lg)',
               boxShadow: 'var(--shadow-xl)',
+              maxHeight: '90vh',
+              overflowY: 'auto',
               animation: 'fadeIn 0.2s ease-out'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid var(--primary-navy)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', borderBottom: '2px solid var(--primary-navy)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--primary-navy)' }}>AKUL DRAVIN DIGITAL SERVICES</div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Official Monthly Payslip • Form 16 Annexure</div>
@@ -582,7 +584,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
                 <span className="badge badge-navy">CONFIDENTIAL</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
                 <div><span style={{ color: 'var(--text-muted)' }}>Employee Name:</span> <strong>{selectedPayslipEmp.name}</strong></div>
                 <div><span style={{ color: 'var(--text-muted)' }}>Employee ID:</span> <strong>{selectedPayslipEmp.id}</strong></div>
                 <div><span style={{ color: 'var(--text-muted)' }}>Department:</span> <strong>{selectedPayslipEmp.department}</strong></div>
@@ -614,7 +616,7 @@ Statutory Note: Generated under Section 192 of the Income Tax Act, 1961.
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button onClick={() => setSelectedPayslipEmp(null)} className="btn btn-outline">Close</button>
                 <button 
                   onClick={() => handleDownloadPayslip(selectedPayslipEmp)} 

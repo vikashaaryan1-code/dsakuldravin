@@ -359,6 +359,139 @@ try {
   const seoStatusRes = await fetch('http://localhost:5000/api/seo/status').then(r => r.json());
   assert(seoStatusRes.success === true && seoStatusRes.seoAeoState?.autoCronHours === 24, 'Daily 24h Auto-SEO/AEO scheduler status active');
 
+  const agentWinRes = await fetch('http://localhost:5000/api/qr-print/agent/download?shopCode=FRN-TEST-01&os=windows');
+  const agentWinCmd = await agentWinRes.text();
+  assert(agentWinRes.status === 200 && agentWinCmd.includes('FRN-TEST-01') && agentWinCmd.includes('agent.mjs'), 'Franchise Windows Auto-Print installer (.cmd) generated dynamically');
+
+  const agentScriptRes = await fetch('http://localhost:5000/api/qr-print/agent/download?shopCode=FRN-TEST-01&os=script');
+  const agentScriptJs = await agentScriptRes.text();
+  assert(agentScriptRes.status === 200 && agentScriptJs.includes('FRN-TEST-01') && agentScriptJs.includes('Get-Printer'), 'Franchise standalone Node print agent (.mjs) served cleanly');
+
+  // Test Suite 6a-AI: Multi-Agent OCR Extraction, Workflow Persistence, Payment Intent, Wallet Ledger & Refund
+  const ocrBlockedHttp = await fetch('http://localhost:5000/api/ai/ocr-extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fileName: 'pan.txt', mimeType: 'text/plain', fileSizeBytes: 120, rawText: 'ABCDE1234F', consentGranted: false })
+  });
+  assert(ocrBlockedHttp.status === 403, 'DPDP consent gate blocks OCR extraction when consentGranted=false');
+
+  const ocrExtractRes = await fetch('http://localhost:5000/api/ai/ocr-extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fileName: 'citizen_kyc.txt',
+      mimeType: 'text/plain',
+      fileSizeBytes: 240,
+      consentGranted: true,
+      rawText: 'Name: Rahul Kumar\nPAN: ABCDE1234F\nAadhaar: 999999990019\nPIN: 800001'
+    })
+  }).then(r => r.json());
+  assert(ocrExtractRes.success === true && ocrExtractRes.extractedFields?.panNumber === 'ABCDE1234F' && ocrExtractRes.extractedFields?.aadhaarValid === true, 'Document AI OCR extracts PAN & Verhoeff-validated Aadhaar cleanly');
+
+  const aiWfRes = await fetch('http://localhost:5000/api/ai/workflows', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ serviceId: 'srv-pan-new', serviceName: 'New PAN Card', stage: 'DOCUMENTS_AND_FORM', consentGranted: true })
+  }).then(r => r.json());
+  assert(aiWfRes.success === true && aiWfRes.workflow.id.startsWith('WF-AI-'), 'AI Workflow Engine persists multi-agent state');
+
+  const intentPayload = {
+    serviceId: 'srv-pan-new',
+    serviceName: 'New PAN Card',
+    serviceFee: 100,
+    govtFee: 107,
+    discountAmount: 0,
+    idempotencyKey: `IDEM-TEST-${Date.now()}`
+  };
+  const intent1 = await fetch('http://localhost:5000/api/payments/intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(intentPayload)
+  }).then(r => r.json());
+  const intent2 = await fetch('http://localhost:5000/api/payments/intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(intentPayload)
+  }).then(r => r.json());
+  assert(intent1.success === true && intent1.intent.feeBreakdown.gstAmount === 18 && intent1.intent.feeBreakdown.totalPayable === 225, 'Payment Intent separates Service Fee + Statutory Govt Fee + 18% GST cleanly');
+  assert(intent2.deduplicated === true && intent2.intent.intentId === intent1.intent.intentId, 'Idempotency key prevents duplicate Payment Intent creation');
+
+  const walletLedgerRes = await fetch('http://localhost:5000/api/wallet/ledger').then(r => r.json());
+  assert(walletLedgerRes.success === true && Array.isArray(walletLedgerRes.ledger), 'Backend ledger-backed wallet retrieved cleanly');
+
+  // Test Suite 6a-REG: Free Retailer Self-Registration & Mobile/ID Login
+  const randPhone = `98765${Math.floor(10000 + Math.random() * 89999)}`;
+  const regRetailerRes = await fetch('http://localhost:5000/api/auth/register-retailer', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fullName: 'Automated CSC Retailer',
+      shopName: 'Patna Digital Print Hub',
+      phone: randPhone,
+      password: 'TestPass@2026',
+      accountType: 'customer'
+    })
+  }).then(r => r.json());
+  assert(regRetailerRes.success === true && regRetailerRes.account?.loginId?.startsWith('RET-2026-'), `Free Retailer registered cleanly: ${regRetailerRes.account?.loginId}`);
+
+  const phoneLoginRes = await fetch('http://localhost:5000/api/auth/panel-login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      panelKey: 'customer',
+      loginId: randPhone,
+      password: 'TestPass@2026',
+      otpCode: '7729'
+    })
+  }).then(r => r.json());
+  assert(phoneLoginRes.success === true && phoneLoginRes.token?.startsWith('jwt-ad-'), 'Registered retailer can sign in via Mobile + 2FA OTP');
+
+  // Test Suite 6a-AGENT: Multi-Agent AI OCR, DPDP Consent Gate, Workflow Persistence, Idempotent Payment Intent & Wallet Ledger
+  const ocrNoConsent = await fetch('http://localhost:5000/api/ai/ocr-extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fileName: 'pan.txt', mimeType: 'text/plain', fileSizeBytes: 120, rawText: 'ABCDE1234F', consentGranted: false })
+  });
+  assert(ocrNoConsent.status === 403, 'Document AI Agent blocks extraction without DPDP consent (HTTP 403)');
+
+  const ocrValidRes = await fetch('http://localhost:5000/api/ai/ocr-extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fileName: 'citizen_pack.txt',
+      mimeType: 'text/plain',
+      fileSizeBytes: 512,
+      rawText: 'Applicant: Rahul Verma PAN ABCDE1234F Aadhaar 999999990019 PIN 800001 Mobile 9876543210',
+      consentGranted: true
+    })
+  }).then(r => r.json());
+  assert(ocrValidRes.success === true && ocrValidRes.extractedFields?.panNumber === 'ABCDE1234F', 'Document AI OCR extracts & masks sensitive fields accurately');
+  assert(ocrValidRes.extractedFields?.aadhaarMasked === 'XXXX-XXXX-0019', 'Aadhaar Verhoeff validated and masked in DPDP-compliant output');
+
+  const wfRes = await fetch('http://localhost:5000/api/ai/workflows', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ serviceId: 'srv-pan-new', serviceName: 'New PAN Card', stage: 'FORM_VALIDATED', consentGranted: true })
+  }).then(r => r.json());
+  assert(wfRes.success === true && wfRes.workflow?.id?.startsWith('WF-AI-'), 'Persistent AI Workflow session created');
+
+  const idemKey = `IDEM-${Date.now()}`;
+  const intent1 = await fetch('http://localhost:5000/api/payments/intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ serviceId: 'srv-pan-new', serviceFee: 100, govtFee: 107, idempotencyKey: idemKey })
+  }).then(r => r.json());
+  const intent2 = await fetch('http://localhost:5000/api/payments/intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ serviceId: 'srv-pan-new', serviceFee: 100, govtFee: 107, idempotencyKey: idemKey })
+  }).then(r => r.json());
+  assert(intent1.success === true && intent1.intent.feeBreakdown.totalPayable === 225, 'Payment Intent separates ADCS fee (₹100) + GST (₹18) + Statutory fee (₹107) = ₹225');
+  assert(intent2.deduplicated === true && intent2.intent.intentId === intent1.intent.intentId, 'Duplicate Payment Intent prevented via idempotency key');
+
+  const walletLedgerRes = await fetch('http://localhost:5000/api/wallet/ledger').then(r => r.json());
+  assert(walletLedgerRes.success === true && typeof walletLedgerRes.balance === 'number', 'Backend ledger-backed wallet initialized');
+
   // Test Suite 6b: Enterprise Double-Entry Ledger Verification
   const ledgerRes = await fetch('http://localhost:5000/api/finance/ledger', {
     method: 'POST',

@@ -131,21 +131,18 @@ export const AdvocatePortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Header Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #1E1B4B 60%, #312E81 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '1.5rem',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
             <span style={{ background: '#F59E0B', color: '#000000', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 800 }}>
               ADCS LEGAL DESK
             </span>
@@ -153,7 +150,7 @@ export const AdvocatePortal: React.FC = () => {
               <ShieldCheck size={13} /> {advocateProfile.status} ADVOCATE
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
             {advocateProfile.name}
           </h1>
           <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
@@ -163,11 +160,11 @@ export const AdvocatePortal: React.FC = () => {
 
         {/* Quick Stats */}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.06)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Today's Consultations</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#38BDF8' }}>3 Scheduled</div>
           </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.06)', padding: '1rem 1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <div className="glass-3d-panel" style={{ padding: '1rem 1.25rem' }}>
             <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Active Matters</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#10B981' }}>18 Active</div>
           </div>
@@ -195,14 +192,10 @@ export const AdvocatePortal: React.FC = () => {
 
       {/* Active WebRTC Video Consultation Room (When Active) */}
       {activeCallCaseId && (
-        <div style={{
-          background: '#0F172A',
-          borderRadius: '20px',
-          border: '2px solid #38BDF8',
-          padding: '2rem',
+        <div className="glass-3d-shell" style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
           color: '#FFFFFF',
           marginBottom: '2.5rem',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.5)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -217,9 +210,9 @@ export const AdvocatePortal: React.FC = () => {
           </div>
 
           {/* Video Frames Simulation */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
             {/* Advocate Camera */}
-            <div style={{ background: '#1E293B', height: '260px', borderRadius: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px solid #334155', position: 'relative' }}>
+            <div className="glass-3d-panel" style={{ height: '240px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
               <Scale size={48} color="#94A3B8" />
               <div style={{ marginTop: '0.75rem', fontWeight: 700, color: '#E2E8F0', fontSize: '0.9rem' }}>
                 {advocateProfile.name} (You)
@@ -230,7 +223,7 @@ export const AdvocatePortal: React.FC = () => {
             </div>
 
             {/* Client Camera */}
-            <div style={{ background: '#1E293B', height: '260px', borderRadius: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px solid #334155', position: 'relative' }}>
+            <div className="glass-3d-panel" style={{ height: '240px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
               <User size={48} color="#38BDF8" />
               <div style={{ marginTop: '0.75rem', fontWeight: 700, color: '#E2E8F0', fontSize: '0.9rem' }}>
                 Citizen Client • In Session
@@ -323,7 +316,7 @@ export const AdvocatePortal: React.FC = () => {
       )}
 
       {/* Case In-Take & Scheduled Consultations */}
-      <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid #E2E8F0', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+      <div className="glass-3d-card" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
@@ -354,7 +347,7 @@ export const AdvocatePortal: React.FC = () => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
                     <span style={{ fontWeight: 800, color: '#0F172A', fontSize: '1.05rem' }}>
                       {apt.clientName}
                     </span>
@@ -415,7 +408,7 @@ export const AdvocatePortal: React.FC = () => {
                     </button>
                   )}
                   {apt.status === 'COMPLETED' && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#059669', fontWeight: 700, fontSize: '0.82rem' }}>
                         <CheckCircle2 size={16} /> Completed
                       </span>

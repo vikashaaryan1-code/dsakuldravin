@@ -275,17 +275,36 @@ export const AstrologyHubPage: React.FC = () => {
               <span>पूर्णतया गोपनीय एवं सुरक्षित सत्र</span>
             </div>
           </div>
+
+          {/* Hero Visual Banner Showcase */}
+          <div className="glass-3d-panel" style={{
+            maxWidth: '920px',
+            margin: '32px auto 0',
+            padding: '10px',
+            borderRadius: '22px',
+            border: '1px solid rgba(245, 158, 11, 0.35)',
+            overflow: 'hidden'
+          }}>
+            <img
+              src="/banners/astrology-kundli.jpg"
+              alt="ADCS Vedic Astrology & Janam Kundli Suite"
+              style={{
+                width: '100%',
+                maxHeight: '260px',
+                objectFit: 'cover',
+                borderRadius: '14px',
+                display: 'block'
+              }}
+            />
+          </div>
         </div>
       </section>
 
       {/* 2. Today's Panchang Live Strip */}
       <section style={{ maxWidth: '1240px', margin: '-30px auto 40px', padding: '0 16px', position: 'relative', zIndex: 10 }}>
-        <div style={{
-          background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
-          borderRadius: '20px',
+        <div className="glass-3d-panel" style={{
           padding: '20px 24px',
           border: '1px solid rgba(245, 158, 11, 0.35)',
-          boxShadow: '0 15px 35px rgba(0, 0, 0, 0.6)',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
           gap: '16px',
@@ -392,12 +411,9 @@ export const AstrologyHubPage: React.FC = () => {
         </div>
 
         {/* Active Sign Horoscope Card */}
-        <div style={{
-          background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
-          borderRadius: '20px',
+        <div className="glass-3d-panel" style={{
           padding: '24px',
-          border: '1px solid rgba(245, 158, 11, 0.3)',
-          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)'
+          border: '1px solid rgba(245, 158, 11, 0.3)'
         }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -490,7 +506,7 @@ export const AstrologyHubPage: React.FC = () => {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
           gap: '20px'
         }}>
           {[
@@ -667,7 +683,7 @@ export const AstrologyHubPage: React.FC = () => {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
             gap: '20px'
           }}>
             {VERIFIED_ASTROLOGERS.slice(0, 3).map((astro) => (
@@ -916,7 +932,7 @@ export const AstrologyHubPage: React.FC = () => {
           </Link>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '20px' }}>
           {ASTRO_BLOG_POSTS.map((post) => (
             <Link
               key={post.id}
@@ -965,13 +981,11 @@ export const AstrologyHubPage: React.FC = () => {
 
       {/* 8. FAQs & WhatsApp Direct Support Strip */}
       <section style={{ maxWidth: '1240px', margin: '0 auto 80px', padding: '0 16px' }}>
-        <div style={{
-          background: 'radial-gradient(ellipse at center, #1E1B4B 0%, #0F172A 100%)',
-          borderRadius: '24px',
-          padding: '36px',
+        <div className="glass-3d-panel" style={{
+          padding: 'clamp(20px, 4vw, 36px)',
           border: '1px solid rgba(245, 158, 11, 0.3)',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
           gap: '32px',
           alignItems: 'center'
         }}>

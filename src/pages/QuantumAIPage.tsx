@@ -130,7 +130,9 @@ export const QuantumAIPage: React.FC = () => {
         // 2. Intelligent local heuristic fallback
         const q = query.toLowerCase();
         if (q.includes('pending') || q.includes('status') || q.includes('आवेदन')) {
-          const pendingCount = applications.filter(a => a.status !== 'Completed').length;
+          const pendingCount = applications.filter(
+            a => !['Completed', 'DELIVERED', 'ISSUED', 'CLOSED', 'APPROVED_CERTIFICATE_ISSUED', 'Rejected', 'REJECTED'].includes(a.status)
+          ).length;
           reply = {
             id: 'ai-' + Date.now(),
             sender: 'quantum_ai',
@@ -294,18 +296,20 @@ export const QuantumAIPage: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 5rem' }}>
       {/* Header */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
-        color: '#FFFFFF',
-        marginBottom: '2.5rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '1.5rem',
-      }}>
+      <div
+        className="glass-3d-shell"
+        style={{
+          borderRadius: '24px',
+          padding: '3rem 2.5rem',
+          color: '#FFFFFF',
+          marginBottom: '2.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+        }}
+      >
         <div>
           <div style={{
             display: 'inline-flex',
@@ -334,25 +338,27 @@ export const QuantumAIPage: React.FC = () => {
 
         {/* Live System Metrics */}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{
-            background: 'rgba(255, 255, 255, 0.1)',
-            padding: '1rem 1.5rem',
-            borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            textAlign: 'center',
-          }}>
+          <div
+            className="glass-3d-panel"
+            style={{
+              padding: '1rem 1.5rem',
+              borderRadius: '16px',
+              textAlign: 'center',
+            }}
+          >
             <div style={{ fontSize: '0.75rem', color: '#93C5FD' }}>ACTIVE AGENTS</div>
             <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#F59E0B' }}>4 Live</div>
             <div style={{ fontSize: '0.7rem', color: '#10B981' }}>● Zero Latency</div>
           </div>
 
-          <div style={{
-            background: 'rgba(255, 255, 255, 0.1)',
-            padding: '1rem 1.5rem',
-            borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            textAlign: 'center',
-          }}>
+          <div
+            className="glass-3d-panel"
+            style={{
+              padding: '1rem 1.5rem',
+              borderRadius: '16px',
+              textAlign: 'center',
+            }}
+          >
             <div style={{ fontSize: '0.75rem', color: '#93C5FD' }}>GOVERNANCE LEVEL</div>
             <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#38BDF8' }}>Tier-1</div>
             <div style={{ fontSize: '0.7rem', color: '#CBD5E1' }}>Audited & Tracked</div>
@@ -363,21 +369,20 @@ export const QuantumAIPage: React.FC = () => {
       {/* Main Grid: Left Chat Terminal (65%), Right Governance Ledger (35%) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '2rem' }} className="responsive-grid">
         {/* Chat Console */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 8px 30px rgba(10, 25, 47, 0.05)',
-          display: 'flex',
-          flexDirection: 'column',
-          height: '700px',
-          overflow: 'hidden',
-        }}>
+        <div
+          className="glass-3d-card"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            height: '700px',
+            overflow: 'hidden',
+          }}
+        >
           {/* Agent Switcher Tabs */}
           <div style={{
             padding: '1rem 1.25rem',
-            background: '#F8FAFC',
-            borderBottom: '1px solid #E2E8F0',
+            background: 'var(--adcs-surface-subtle)',
+            borderBottom: '1px solid var(--adcs-border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -560,15 +565,15 @@ export const QuantumAIPage: React.FC = () => {
           </div>
 
           {/* Prompt Suggestion Chips */}
-          <div style={{
-            padding: '0.6rem 1.25rem',
-            background: '#FFFFFF',
-            borderTop: '1px solid #F1F5F9',
-            display: 'flex',
-            gap: '0.5rem',
-            overflowX: 'auto',
-            whiteSpace: 'nowrap',
-          }}>
+          <div
+            className="adcs-scroll-tabs"
+            style={{
+              padding: '0.6rem 1.25rem',
+              background: 'var(--adcs-surface)',
+              borderTop: '1px solid var(--adcs-border)',
+              whiteSpace: 'nowrap',
+            }}
+          >
             {promptSuggestions.map((item, idx) => (
               <button
                 key={idx}
@@ -593,20 +598,22 @@ export const QuantumAIPage: React.FC = () => {
           {/* Input Box */}
           <div style={{
             padding: '1rem 1.25rem',
-            background: '#FFFFFF',
-            borderTop: '1px solid #E2E8F0',
+            background: 'var(--adcs-surface)',
+            borderTop: '1px solid var(--adcs-border)',
           }}>
-            <form onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }} style={{ display: 'flex', gap: '0.75rem' }}>
+            <form onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <input
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={language === 'hi' ? 'यहाँ अपना प्रश्न लिखें...' : 'Ask Quantum AI (e.g. GST status, CCTV quote, Loan calculation)...'}
                 style={{
-                  flex: 1,
+                  flex: '1 1 220px',
                   padding: '0.85rem 1.2rem',
                   borderRadius: '12px',
-                  border: '1.5px solid #CBD5E1',
+                  border: '1.5px solid var(--adcs-border-strong)',
+                  background: 'var(--adcs-background)',
+                  color: 'var(--adcs-text)',
                   outline: 'none',
                   fontSize: '0.92rem',
                 }}
@@ -626,21 +633,15 @@ export const QuantumAIPage: React.FC = () => {
         {/* Right Column: AI Governance Ledger & Security Protocol */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Governance Rules Alert */}
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
-            padding: '1.75rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
-          }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
               <ShieldCheck size={20} color="#10B981" />
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--adcs-text)', margin: 0 }}>
                 Autonomous AI Governance
               </h3>
             </div>
 
-            <p style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--adcs-muted)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
               Every agent execution adheres strictly to verified statutory constraints. High-privilege tasks enforce Human-in-the-Loop verification.
             </p>
 
@@ -665,18 +666,11 @@ export const QuantumAIPage: React.FC = () => {
           </div>
 
           {/* Immutable AI Audit Ledger */}
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
-            padding: '1.75rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
-            flex: 1,
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+          <div className="glass-3d-card" style={{ padding: '1.75rem', flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Lock size={18} color="#D97706" />
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--adcs-text)', margin: 0 }}>
                   Live Audit Ledger
                 </h3>
               </div>

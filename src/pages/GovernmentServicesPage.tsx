@@ -172,16 +172,19 @@ export const GovernmentServicesPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
-        position: 'relative',
-        overflow: 'hidden',
       }}>
+        <img
+          src="/banners/gov-egovernance.jpg"
+          alt="Government and Citizen Services"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
         <div style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -199,7 +202,7 @@ export const GovernmentServicesPage: React.FC = () => {
           <span>{language === 'hi' ? 'अधिकृत सहायक एवं नागरिक सहायता केंद्र' : 'AUTHORIZED FACILITATOR & CITIZEN ASSISTANCE'}</span>
         </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+        <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
           {language === 'hi' ? 'सरकारी एवं नागरिक सहायता सेवाएँ' : 'Government & Citizen Services'}
         </h1>
         <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '680px', lineHeight: 1.6, marginBottom: '1.5rem' }}>
@@ -239,25 +242,13 @@ export const GovernmentServicesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openQuantumAI("Help me determine which government citizen services, certificates, and welfare schemes I am eligible for.")}
-              style={{
-                background: '#F59E0B',
-                color: '#061A36',
-                fontWeight: 800,
-                fontSize: '0.85rem',
-                padding: '0.55rem 1.15rem',
-                borderRadius: '10px',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                boxShadow: '0 4px 12px rgba(245, 158, 11, 0.35)',
-              }}
+              className="glass-3d-btn-gold"
             >
               <Sparkles size={16} />
               <span>{language === 'hi' ? 'नागरिक AI सहायक से पूछें' : 'Ask Citizen AI Copilot'}</span>
             </button>
           </div>
+        </div>
         </div>
       </div>
 
@@ -488,17 +479,14 @@ export const GovernmentServicesPage: React.FC = () => {
 
         <Link
           to="/documents"
+          className="glass-3d-card"
           style={{
-            background: '#FFFFFF',
             color: '#061A36',
-            border: '1.5px solid #CBD5E1',
             padding: '0.85rem 1rem',
-            borderRadius: '14px',
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
             gap: '0.75rem',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
           }}
         >
           <div style={{ background: '#EFF6FF', color: '#075ACB', padding: '0.5rem', borderRadius: '10px', display: 'flex' }}>
@@ -512,17 +500,14 @@ export const GovernmentServicesPage: React.FC = () => {
 
         <Link
           to="/track"
+          className="glass-3d-card"
           style={{
-            background: '#FFFFFF',
             color: '#061A36',
-            border: '1.5px solid #CBD5E1',
             padding: '0.85rem 1rem',
-            borderRadius: '14px',
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
             gap: '0.75rem',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
           }}
         >
           <div style={{ background: '#FEF3C7', color: '#D97706', padding: '0.5rem', borderRadius: '10px', display: 'flex' }}>
@@ -582,7 +567,7 @@ export const GovernmentServicesPage: React.FC = () => {
           padding: '0.5rem 0.95rem',
           borderRadius: '10px',
           border: '1px solid #CBD5E1',
-          width: '280px',
+          width: 'min(100%, 280px)',
         }}>
           <Search size={16} color="#64748B" />
           <input
@@ -794,13 +779,9 @@ export const GovernmentServicesPage: React.FC = () => {
       )}
 
       {/* Authorized Official Government Portals & State e-District Directory */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 2.5vw, 2rem)',
         marginBottom: '2.5rem',
-        boxShadow: '0 4px 16px rgba(10, 25, 47, 0.04)',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div>
@@ -889,11 +870,8 @@ export const GovernmentServicesPage: React.FC = () => {
       </div>
 
       {/* SLA & Process Explanation Strip */}
-      <div style={{
-        background: '#F8FAFC',
-        borderRadius: '20px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 2.5vw, 2.5rem)',
       }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#061A36', marginBottom: '1.5rem', textAlign: 'center' }}>
           Standard Citizen Assistance Lifecycle
@@ -909,7 +887,7 @@ export const GovernmentServicesPage: React.FC = () => {
             { step: '03', title: 'Appointment & Biometrics', desc: 'Guidance and slot booking for physical biometric capture where required.' },
             { step: '04', title: 'Delivery & Archival', desc: 'Issued certificates delivered digitally to your encrypted Customer Vault.' },
           ].map((item, idx) => (
-            <div key={idx} style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+            <div key={idx} className="glass-3d-card" style={{ padding: '1.25rem' }}>
               <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#F59E0B', marginBottom: '0.4rem' }}>{item.step}</div>
               <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#061A36', marginBottom: '0.25rem' }}>{item.title}</div>
               <p style={{ fontSize: '0.82rem', color: '#64748B', lineHeight: 1.45 }}>{item.desc}</p>

@@ -20,7 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 
 export const CourierPage: React.FC = () => {
-  const { shipments, bookShipment, recordJournalEntry, showToast, setActiveTrackerQuery, setIsTrackerOpen, language } = useApp();
+  const { shipments, bookShipment, recordJournalEntry, showToast, setActiveTrackerQuery, setIsTrackerOpen, language, services, openApplyModal, openQuantumAI } = useApp();
 
   // Booking State
   const [senderName, setSenderName] = useState('Vikram Malhotra');
@@ -131,46 +131,70 @@ export const CourierPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '2.5rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Truck size={14} />
-          <span>DOMESTIC & AIR EXPRESS PARCEL LOGISTICS</span>
-        </div>
+        <img
+          src="/banners/hero-ecosystem.jpg"
+          alt="Courier and Logistics Hub"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Truck size={14} />
+            <span>DOMESTIC &amp; AIR EXPRESS PARCEL LOGISTICS</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'कूरियर एवं पार्सल लॉजिस्टिक्स' : 'Courier & Logistics Hub'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          Doorstep parcel pickup, express air cargo, surface freight, volumetric weight calculation, and real-time visual milestone AWB tracking.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'कूरियर एवं पार्सल लॉजिस्टिक्स' : 'Courier & Logistics Hub'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            Doorstep parcel pickup, express air cargo, surface freight, volumetric weight calculation, and real-time visual milestone AWB tracking.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const svc = services.find((s) => s.category === 'courier') || services[0];
+                if (svc) openApplyModal(svc);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <Package size={16} />
+              <span>Assisted Bulk Cargo / E-Waybill</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI(`Help me compare Express Air vs Surface Cargo rates and packaging rules for shipping ${chargeableWeight} kg from ${senderCity} to ${receiverCity}.`)}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={16} />
+              <span>Ask Logistics AI</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Booking Form & Volumetric Calculator */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        padding: '2.5rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.06)',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.5rem)',
         marginBottom: '3.5rem',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -191,7 +215,7 @@ export const CourierPage: React.FC = () => {
           {/* Form */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {/* Sender & Receiver Names */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Sender Full Name *</label>
                 <input
@@ -215,16 +239,17 @@ export const CourierPage: React.FC = () => {
             </div>
 
             {/* Sender & Receiver Pincodes */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
-                <label className="form-label">Pickup City & PIN *</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <label className="form-label">Pickup City &amp; PIN *</label>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <input
                     type="text"
                     className="form-input"
                     value={senderCity}
                     onChange={(e) => setSenderCity(e.target.value)}
                     placeholder="City"
+                    style={{ flex: '1 1 120px' }}
                   />
                   <input
                     type="text"
@@ -232,20 +257,21 @@ export const CourierPage: React.FC = () => {
                     value={senderPincode}
                     onChange={(e) => setSenderPincode(e.target.value)}
                     placeholder="PIN"
-                    style={{ width: '100px' }}
+                    style={{ width: 'min(110px, 100%)', flex: '0 1 110px' }}
                   />
                 </div>
               </div>
 
               <div className="form-group" style={{ marginBottom: 0 }}>
-                <label className="form-label">Delivery City & PIN *</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <label className="form-label">Delivery City &amp; PIN *</label>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <input
                     type="text"
                     className="form-input"
                     value={receiverCity}
                     onChange={(e) => setReceiverCity(e.target.value)}
                     placeholder="City"
+                    style={{ flex: '1 1 120px' }}
                   />
                   <input
                     type="text"
@@ -253,7 +279,7 @@ export const CourierPage: React.FC = () => {
                     value={receiverPincode}
                     onChange={(e) => setReceiverPincode(e.target.value)}
                     placeholder="PIN"
-                    style={{ width: '100px' }}
+                    style={{ width: 'min(110px, 100%)', flex: '0 1 110px' }}
                   />
                 </div>
               </div>
@@ -262,7 +288,7 @@ export const CourierPage: React.FC = () => {
             {/* Dimensions: Length, Width, Height */}
             <div>
               <label className="form-label">Package Dimensions (cm) for Volumetric Weight</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '0.75rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Length (L)</span>
                   <input
@@ -297,7 +323,7 @@ export const CourierPage: React.FC = () => {
             </div>
 
             {/* Actual Weight vs Volumetric Weight */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Actual Scale Weight (kg)</label>
                 <input
@@ -332,7 +358,7 @@ export const CourierPage: React.FC = () => {
             {/* Service Mode Selector */}
             <div>
               <label className="form-label">Shipping Mode</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem' }}>
                 {[
                   { mode: 'Express Air', speed: '24 - 48 Hours', rate: '₹140/kg' },
                   { mode: 'Surface Cargo', speed: '4 - 6 Days', rate: '₹65/kg' },
@@ -360,15 +386,12 @@ export const CourierPage: React.FC = () => {
           </div>
 
           {/* Pricing & Booking Action */}
-          <div style={{
-            background: 'linear-gradient(135deg, #061A36 0%, #031126 100%)',
-            borderRadius: '20px',
-            padding: '2rem',
+          <div className="glass-3d-shell" style={{
+            padding: 'clamp(1.25rem, 2.5vw, 2rem)',
             color: '#FFFFFF',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
           }}>
             <div>
               <div style={{ fontSize: '0.78rem', color: '#F59E0B', fontWeight: 700, textTransform: 'uppercase' }}>
@@ -417,7 +440,7 @@ export const CourierPage: React.FC = () => {
               }}>
                 <div style={{ fontSize: '0.75rem', color: '#F59E0B', fontWeight: 700 }}>BOOKING CONFIRMED • LEDGER POSTED</div>
                 <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#FFFFFF' }}>{generatedAwb}</div>
-                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
                   <button
                     onClick={() => {
                       setActiveTrackerQuery(generatedAwb);
@@ -463,11 +486,9 @@ export const CourierPage: React.FC = () => {
           {shipments.map(shp => (
             <div
               key={shp.id}
+              className="glass-3d-card"
               style={{
-                background: '#FFFFFF',
-                borderRadius: '16px',
                 padding: '1.5rem',
-                border: '1px solid #E2E8F0',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -476,7 +497,7 @@ export const CourierPage: React.FC = () => {
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
                   <span style={{ fontWeight: 800, fontSize: '1.1rem', color: '#061A36' }}>{shp.awb}</span>
                   <span className="badge badge-gold">{shp.status}</span>
                 </div>
@@ -488,7 +509,7 @@ export const CourierPage: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'right', fontSize: '0.8rem', color: '#64748B' }}>
                   Expected: <strong>{shp.expectedDelivery}</strong>
                 </div>
@@ -508,12 +529,9 @@ export const CourierPage: React.FC = () => {
       </div>
 
       {/* Authorized National Logistics & Statutory Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

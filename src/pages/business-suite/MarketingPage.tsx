@@ -115,7 +115,7 @@ export const MarketingPage: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setShowCreateModal(true)}
               className="btn btn-gold"
@@ -140,7 +140,7 @@ export const MarketingPage: React.FC = () => {
           gap: '1.25rem',
           marginBottom: '2rem'
         }}>
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>ACTIVE CAMPAIGNS</span>
               <Play size={18} color="#075ACB" />
@@ -153,7 +153,7 @@ export const MarketingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>BROADCAST DELIVERIES</span>
               <Send size={18} color="#059669" />
@@ -166,7 +166,7 @@ export const MarketingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>CITIZEN CONVERSIONS</span>
               <TrendingUp size={18} color="#D97706" />
@@ -179,7 +179,7 @@ export const MarketingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: '1.5rem', borderRadius: '16px', background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+          <div className="glass-3d-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>CONSENT & DND COMPLIANCE</span>
               <ShieldCheck size={18} color="#7C3AED" />
@@ -195,7 +195,7 @@ export const MarketingPage: React.FC = () => {
 
         {/* Campaign Filter Bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             {(['All', 'Active', 'Scheduled', 'Completed'] as const).map(tab => (
               <button
                 key={tab}
@@ -218,7 +218,7 @@ export const MarketingPage: React.FC = () => {
         </div>
 
         {/* Campaign Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.5rem' }}>
           {filteredCampaigns.map(camp => {
             const getChannelIcon = (ch: MarketingCampaign['channel']) => {
               if (ch === 'WhatsApp Business') return <MessageSquare size={18} color="#059669" />;
@@ -230,12 +230,9 @@ export const MarketingPage: React.FC = () => {
             return (
               <div
                 key={camp.id}
+                className="glass-3d-card"
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: '20px',
-                  border: '1px solid #E2E8F0',
                   padding: '1.5rem',
-                  boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -349,7 +346,7 @@ export const MarketingPage: React.FC = () => {
               </div>
 
               {/* Top Stats */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem', marginBottom: '1.25rem' }}>
                 <div style={{ background: '#F8FAFC', padding: '0.85rem', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Total Active Consents</div>
                   <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#075ACB' }}>1,84,210</div>
@@ -367,7 +364,7 @@ export const MarketingPage: React.FC = () => {
               {/* Number Checker */}
               <div style={{ marginBottom: '1.25rem' }}>
                 <label className="form-label" style={{ fontSize: '0.8rem' }}>Check Mobile Number Consent & DND Status</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <input
                     type="text"
                     className="form-input"
@@ -415,10 +412,28 @@ export const MarketingPage: React.FC = () => {
                 </div>
               )}
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => {
+                    const csvRows = [
+                      ['Mobile_Number', 'DND_Category', 'Consent_Status', 'Last_Verified_IST', 'Audit_Hash'],
+                      [consentQueryPhone || '+91 98350 12345', 'Transactional & Statutory', 'EXPLICIT_OPT_IN', new Date().toISOString(), 'SHA256:77f19024a'],
+                      ['+91 98000 11223', 'Promotional_Suppressed', 'DND_BLOCKED', '2026-08-14T10:22:04Z', 'SHA256:91bc4402f'],
+                      ['+91 94310 55442', 'Promotional_Suppressed', 'DND_BLOCKED', '2026-08-15T11:05:19Z', 'SHA256:44ae8821c'],
+                      ['+91 97714 22019', 'Opted_Out_SMS', 'SUPPRESSED', '2026-08-18T14:40:00Z', 'SHA256:20dd7190e'],
+                    ];
+                    const csvContent = csvRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'TRAI_DND_Suppression_List_2026.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    logAudit('EXPORT_DND_LIST', 'Exported TRAI DND & DPDP suppression CSV registry', 'Success');
                     showToast('Registry Exported', 'TRAI_DND_Suppression_List_2026.csv downloaded.', 'success');
                   }}
                   className="btn btn-outline"
@@ -494,7 +509,7 @@ export const MarketingPage: React.FC = () => {
               </div>
 
               {/* ROI Metric */}
-              <div style={{ background: '#EFF6FF', borderRadius: '12px', padding: '1rem', border: '1px solid #BFDBFE', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+              <div style={{ background: '#EFF6FF', borderRadius: '12px', padding: '1rem', border: '1px solid #BFDBFE', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
                 <div>
                   <div style={{ fontSize: '0.78rem', color: '#1E40AF', fontWeight: 600 }}>ATTRIBUTED GMV REVENUE</div>
                   <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#075ACB' }}>₹78,400.00</div>
@@ -505,10 +520,30 @@ export const MarketingPage: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => {
+                    const baseDelivered = selectedAnalyticsCamp.deliveredCount || 5000;
+                    const csvRows = [
+                      ['Campaign_ID', 'Campaign_Name', 'Channel', 'Audience_Segment', 'Funnel_Stage', 'Count', 'Conversion_Pct'],
+                      [selectedAnalyticsCamp.id, selectedAnalyticsCamp.name, selectedAnalyticsCamp.channel, selectedAnalyticsCamp.audienceSegment, '1. Dispatched Messages', String(baseDelivered), '100%'],
+                      [selectedAnalyticsCamp.id, selectedAnalyticsCamp.name, selectedAnalyticsCamp.channel, selectedAnalyticsCamp.audienceSegment, '2. Successfully Delivered', String(Math.round(baseDelivered * 0.994)), '99.4%'],
+                      [selectedAnalyticsCamp.id, selectedAnalyticsCamp.name, selectedAnalyticsCamp.channel, selectedAnalyticsCamp.audienceSegment, '3. Read / Opened', String(Math.round(baseDelivered * 0.882)), '88.2%'],
+                      [selectedAnalyticsCamp.id, selectedAnalyticsCamp.name, selectedAnalyticsCamp.channel, selectedAnalyticsCamp.audienceSegment, '4. Action Links Clicked (CTR)', String(Math.round(baseDelivered * 0.416)), '41.6%'],
+                      [selectedAnalyticsCamp.id, selectedAnalyticsCamp.name, selectedAnalyticsCamp.channel, selectedAnalyticsCamp.audienceSegment, '5. Completed Filings / Purchases', String(Math.round(baseDelivered * 0.184)), '18.4%'],
+                    ];
+                    const csvContent = csvRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Campaign_Analytics_${selectedAnalyticsCamp.id}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    logAudit('EXPORT_FUNNEL_CSV', `Exported funnel analytics CSV for ${selectedAnalyticsCamp.id}`, 'Success');
                     showToast('Report Downloaded', `Campaign_Analytics_${selectedAnalyticsCamp.id}.csv downloaded.`, 'success');
                   }}
                   className="btn btn-outline"
@@ -556,7 +591,7 @@ export const MarketingPage: React.FC = () => {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Channel</label>
                     <select className="form-select" value={channel} onChange={(e) => setChannel(e.target.value as any)}>

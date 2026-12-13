@@ -31,35 +31,38 @@ export const ServicesMarketplacePage: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
-        color: '#FFFFFF',
-        marginBottom: '2.5rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '1.5rem',
-      }}>
+      <div
+        className="glass-3d-shell"
+        style={{
+          borderRadius: '24px',
+          padding: '3rem 2.5rem',
+          color: '#FFFFFF',
+          marginBottom: '2.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+        }}
+      >
         <div>
-          <span className="badge badge-gold" style={{ marginBottom: '0.75rem' }}>UNLIMITED SERVICE CATALOG</span>
+          <span className="badge-gold" style={{ marginBottom: '0.75rem' }}>VERIFIED SERVICE CATALOG • {serviceCategories.length} SECTORS</span>
           <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
             {language === 'hi' ? 'संपूर्ण डिजिटल सेवा बाज़ार' : 'Complete Service Marketplace'}
           </h1>
           <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-            Browse hundreds of citizen, legal, financial, infrastructure, and cyber café services. Continuously expandable via Super Admin zero-code engine.
+            Explore {services.length} verified citizen, legal, financial, infrastructure, and cyber café services with transparent fee breakdown and QUANTUM AI guided intake.
           </p>
         </div>
 
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          padding: '1rem 1.5rem',
-          borderRadius: '16px',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
-          textAlign: 'center',
-        }}>
+        <div
+          className="glass-3d-panel"
+          style={{
+            padding: '1rem 1.5rem',
+            borderRadius: '16px',
+            textAlign: 'center',
+          }}
+        >
           <div style={{ fontSize: '2rem', fontWeight: 900, color: '#F59E0B' }}>{services.length}</div>
           <div style={{ fontSize: '0.75rem', color: '#93C5FD' }}>Active Services Live</div>
         </div>
@@ -95,23 +98,24 @@ export const ServicesMarketplacePage: React.FC = () => {
         </div>
 
         {/* Search */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          background: '#FFFFFF',
-          padding: '0.55rem 1rem',
-          borderRadius: '10px',
-          border: '1px solid #CBD5E1',
-          width: '320px',
-        }}>
-          <Search size={16} color="#64748B" />
+        <div
+          className="glass-3d-card"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.55rem 1rem',
+            borderRadius: '12px',
+            width: 'min(100%, 340px)',
+          }}
+        >
+          <Search size={16} color="var(--adcs-muted)" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search service catalog..."
-            style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.85rem' }}
+            style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.85rem', color: 'var(--adcs-text)' }}
           />
         </div>
       </div>

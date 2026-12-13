@@ -146,18 +146,20 @@ export const TrackPage: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 5rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
-        color: '#FFFFFF',
-        marginBottom: '2.5rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '1.5rem',
-      }}>
+      <div
+        className="glass-3d-shell"
+        style={{
+          borderRadius: '24px',
+          padding: '3rem 2.5rem',
+          color: '#FFFFFF',
+          marginBottom: '2.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+        }}
+      >
         <div>
           <div style={{
             display: 'inline-flex',
@@ -184,13 +186,14 @@ export const TrackPage: React.FC = () => {
           </p>
         </div>
 
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          padding: '1.25rem 1.75rem',
-          borderRadius: '16px',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
-          textAlign: 'center',
-        }}>
+        <div
+          className="glass-3d-panel"
+          style={{
+            padding: '1.25rem 1.75rem',
+            borderRadius: '16px',
+            textAlign: 'center',
+          }}
+        >
           <div style={{ fontSize: '0.8rem', color: '#93C5FD' }}>AVERAGE DISPATCH SLA</div>
           <div style={{ fontSize: '2rem', fontWeight: 900, color: '#F59E0B' }}>48 Hours</div>
           <div style={{ fontSize: '0.75rem', color: '#10B981' }}>99.8% On-Time Completion</div>
@@ -198,20 +201,19 @@ export const TrackPage: React.FC = () => {
       </div>
 
       {/* Interactive Search Console */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 8px 30px rgba(10, 25, 47, 0.05)',
-        marginBottom: '2.5rem',
-      }}>
+      <div
+        className="glass-3d-card"
+        style={{
+          padding: '2rem',
+          marginBottom: '2.5rem',
+        }}
+      >
         <form onSubmit={(e) => { e.preventDefault(); handleSearch(searchQuery); }} style={{
           display: 'flex',
           gap: '1rem',
           flexWrap: 'wrap',
         }}>
-          <div style={{ flex: 1, minWidth: '280px', position: 'relative' }}>
+          <div style={{ flex: 1, minWidth: 'min(100%, 260px)', position: 'relative' }}>
             <Search size={20} color="#64748B" style={{ position: 'absolute', left: '1.2rem', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
@@ -283,19 +285,18 @@ export const TrackPage: React.FC = () => {
           /* Application Timeline & Details */
           <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 0.9fr', gap: '2rem' }} className="responsive-grid">
             {/* Left: Interactive Stepper Timeline */}
-            <div style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
-              padding: '2rem',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
-            }}>
+            <div
+              className="glass-3d-card"
+              style={{
+                padding: '2rem',
+              }}
+            >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
                   <span className="badge badge-navy" style={{ marginBottom: '0.4rem' }}>
                     {(searchedEntity.data?.category || 'SERVICE').toUpperCase()} WORKFLOW
                   </span>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#061A36', margin: 0 }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--adcs-text)', margin: 0 }}>
                     {searchedEntity.data?.serviceName || 'Digital Service Application'}
                   </h2>
                 </div>
@@ -400,14 +401,13 @@ export const TrackPage: React.FC = () => {
 
             {/* Right: Application Metadata & Documents Card */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{
-                background: '#FFFFFF',
-                borderRadius: '20px',
-                padding: '2rem',
-                border: '1px solid #E2E8F0',
-                boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
-              }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#061A36', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div
+                className="glass-3d-card"
+                style={{
+                  padding: '2rem',
+                }}
+              >
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--adcs-text)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <FileText size={18} color="#075ACB" />
                   <span>Dossier Overview</span>
                 </h3>
@@ -592,18 +592,17 @@ export const TrackPage: React.FC = () => {
           </div>
         ) : (
           /* Courier Shipment Timeline */
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: '20px',
-            padding: '2.5rem',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 4px 20px rgba(10, 25, 47, 0.04)',
-          }}>
+          <div
+            className="glass-3d-card"
+            style={{
+              padding: '2.25rem',
+            }}
+          >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                   <Truck size={22} color="#075ACB" />
-                  <span style={{ fontSize: '1.3rem', fontWeight: 800, color: '#061A36' }}>
+                  <span style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--adcs-text)' }}>
                     Airway Bill #{searchedEntity.data.awb}
                   </span>
                 </div>
@@ -698,21 +697,21 @@ export const TrackPage: React.FC = () => {
         )
       ) : (
         /* Not Found Screen */
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '4rem 2rem',
-          textAlign: 'center',
-          border: '1px solid #E2E8F0',
-        }}>
+        <div
+          className="glass-3d-card"
+          style={{
+            padding: '4rem 2rem',
+            textAlign: 'center',
+          }}
+        >
           <AlertCircle size={48} color="#D97706" style={{ margin: '0 auto 1rem' }} />
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#061A36', marginBottom: '0.5rem' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--adcs-text)', marginBottom: '0.5rem' }}>
             No Record Found Matching "{searchQuery}"
           </h2>
-          <p style={{ color: '#64748B', maxWidth: '480px', margin: '0 auto 2rem', fontSize: '0.9rem' }}>
+          <p style={{ color: 'var(--adcs-muted)', maxWidth: '480px', margin: '0 auto 2rem', fontSize: '0.9rem' }}>
             Please check the application identifier or phone number. If you applied via an offline franchise branch, the record may take up to 2 hours to synchronize.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => { setSearchQuery('AD-APP-9102'); handleSearch('AD-APP-9102'); }} className="btn-primary">
               Load Sample Record
             </button>

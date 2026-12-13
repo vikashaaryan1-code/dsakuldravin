@@ -196,7 +196,7 @@ export const ServiceApplicationModal: React.FC = () => {
     const profile = savedApplicants.find(p => p.id === profileId);
     if (profile) {
       setApplicantName(profile.fullName);
-      setApplicantPhone(profile.phone);
+      setApplicantPhone(profile.phone || profile.mobile || '');
       if (profile.email) setApplicantEmail(profile.email);
       if (profile.state) setState(profile.state);
       if (profile.city) setCity(profile.city);
@@ -1277,7 +1277,7 @@ export const ServiceApplicationModal: React.FC = () => {
                         <option value="">Choose Saved Profile (परिवार सदस्य)</option>
                         {savedApplicants.map(p => (
                           <option key={p.id} value={p.id}>
-                            {p.fullName} ({p.relationship})
+                            {p.fullName} ({p.relationship || p.relation || 'Family'})
                           </option>
                         ))}
                       </select>
@@ -2285,7 +2285,7 @@ export const ServiceApplicationModal: React.FC = () => {
                     border: '1px solid #E2E8F0', 
                     marginBottom: '1rem', 
                     display: 'grid', 
-                    gridTemplateColumns: 'repeat(2, 1fr)', 
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', 
                     gap: '0.65rem', 
                     fontSize: '0.8rem' 
                   }}>

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "node scripts/start_local.mjs",
     "start": "node server/server.mjs",
     "server": "node server/server.mjs",
     "test": "node scripts/run_tests.mjs",
@@ -19,6 +20,7 @@
     "test-csc": "node scripts/test_csc_workflow.mjs",
     "test-launch-gates": "node scripts/verify_15_launch_gates.mjs",
     "audit:all": "node scripts/master_audit.mjs",
+    "prebuild": "node scripts/sync_banners.mjs",
     "build": "tsc && vite build",
     "deploy:ds": "node scripts/deploy_ds.mjs",
     "print-bridge": "node scripts/local_print_bridge.mjs",

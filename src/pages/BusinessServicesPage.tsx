@@ -4,24 +4,24 @@ import { ServiceCard } from '../components/cards/ServiceCard';
 import { 
   Briefcase, 
   CheckCircle2, 
-  ShieldCheck, 
   ArrowRight, 
-  Building, 
-  Receipt, 
-  Award, 
-  Key, 
-  Scale, 
-  TrendingUp, 
   Sparkles,
-  FileCheck2,
   ExternalLink
 } from 'lucide-react';
 
 export const BusinessServicesPage: React.FC = () => {
-  const { services, openApplyModal, language } = useApp();
-  const [activeTab, setActiveTab] = useState<'incorporation' | 'tax' | 'intellectual' | 'compliance'>('incorporation');
+  const { services, openApplyModal, openQuantumAI, language } = useApp();
+  const [activeTab, setActiveTab] = useState<'all' | 'incorporation' | 'tax' | 'intellectual' | 'compliance'>('all');
 
   const businessServices = services.filter(s => s.category === 'business');
+  const filteredBusinessServices = businessServices.filter((s) => {
+    if (activeTab === 'all') return true;
+    const text = `${s.slug} ${s.title} ${s.description}`.toLowerCase();
+    if (activeTab === 'incorporation') return /pvt|llp|opc|udyam|msme|incorporation|company|startup/.test(text);
+    if (activeTab === 'tax') return /gst|itr|tax|tds|accounting|audit/.test(text);
+    if (activeTab === 'intellectual') return /trademark|copyright|patent|iso|dsc/.test(text);
+    return /fssai|license|roc|compliance|shop|import|iec/.test(text);
+  });
 
   const comparisonTiers = [
     {
@@ -61,37 +61,65 @@ export const BusinessServicesPage: React.FC = () => {
 
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
-      {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '3rem 2.5rem',
+      {/* 3D Glass Hero Banner */}
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)',
         color: '#FFFFFF',
         marginBottom: '3rem',
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          background: 'rgba(245, 158, 11, 0.2)',
-          border: '1px solid #F59E0B',
-          borderRadius: '9999px',
-          padding: '0.3rem 0.75rem',
-          fontSize: '0.78rem',
-          fontWeight: 700,
-          color: '#F59E0B',
-          marginBottom: '1rem',
-        }}>
-          <Briefcase size={14} />
-          <span>CORPORATE COMPLIANCE & LEGAL ACCELERATION</span>
-        </div>
+        <img
+          src="/banners/business-gst.jpg"
+          alt="Business Setup and Corporate Compliance"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none' }}
+        />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1px solid #F59E0B',
+            borderRadius: '9999px',
+            padding: '0.3rem 0.75rem',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            color: '#F59E0B',
+            marginBottom: '1rem',
+          }}>
+            <Briefcase size={14} />
+            <span>CORPORATE COMPLIANCE &amp; LEGAL ACCELERATION</span>
+          </div>
 
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
-          {language === 'hi' ? 'कंपनी रजिस्ट्रेशन एवं बिज़नेस समाधान' : 'Business Setup & Compliance'}
-        </h1>
-        <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6 }}>
-          End-to-end corporate registration (Pvt Ltd, LLP, OPC), GST registration & monthly filings, MSME Udyam, Class 3 DSC, Trademark protection, and full-stack accounting.
-        </p>
+          <h1 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', fontWeight: 900, marginBottom: '0.75rem', color: '#FFFFFF' }}>
+            {language === 'hi' ? 'कंपनी रजिस्ट्रेशन एवं बिज़नेस समाधान' : 'Business Setup & Compliance'}
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#CBD5E1', maxWidth: '640px', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            End-to-end corporate registration (Pvt Ltd, LLP, OPC), GST registration &amp; monthly filings, MSME Udyam, Class 3 DSC, Trademark protection, and full-stack accounting.
+          </p>
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const srv = businessServices[0] || services[0];
+                if (srv) openApplyModal(srv);
+              }}
+              className="glass-3d-btn-gold"
+            >
+              <span>Start Business Registration</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuantumAI('Recommend the right entity type (Proprietorship, LLP, OPC, or Pvt Ltd), GST, and MSME registrations for my business.')}
+              className="glass-3d-btn-primary"
+            >
+              <Sparkles size={15} />
+              <span>Ask Business AI Advisor</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* COMPARISON TIERS (Section 12) */}
@@ -110,12 +138,10 @@ export const BusinessServicesPage: React.FC = () => {
           {comparisonTiers.map((tier, idx) => (
             <div
               key={idx}
+              className="glass-3d-card"
               style={{
-                background: '#FFFFFF',
-                borderRadius: '18px',
                 padding: '1.75rem',
-                border: tier.isPopular ? '2px solid #075ACB' : '1px solid #E2E8F0',
-                boxShadow: tier.isPopular ? '0 12px 30px rgba(29, 78, 216, 0.12)' : '0 4px 16px rgba(0,0,0,0.04)',
+                border: tier.isPopular ? '2px solid #075ACB' : undefined,
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
@@ -173,29 +199,53 @@ export const BusinessServicesPage: React.FC = () => {
 
       {/* ALL BUSINESS SERVICES CATALOG */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
           <div>
             <span className="badge badge-blue">ALL BUSINESS VERTICALS</span>
             <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#061A36', marginTop: '0.25rem' }}>
-              Full-Stack Business Setup & Filings
+              Full-Stack Business Setup &amp; Filings
             </h2>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {[
+              { id: 'all', label: 'All Services' },
+              { id: 'incorporation', label: 'Incorporation & MSME' },
+              { id: 'tax', label: 'GST & Tax' },
+              { id: 'intellectual', label: 'Trademark & IP' },
+              { id: 'compliance', label: 'Licenses & ROC' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as any)}
+                style={{
+                  padding: '0.45rem 0.9rem',
+                  borderRadius: '10px',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  background: activeTab === tab.id ? '#075ACB' : '#FFFFFF',
+                  color: activeTab === tab.id ? '#FFFFFF' : '#475569',
+                  border: activeTab === tab.id ? '1px solid #075ACB' : '1px solid #CBD5E1',
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="grid-3" style={{ gap: '1.5rem' }}>
-          {businessServices.map(service => (
+          {(filteredBusinessServices.length > 0 ? filteredBusinessServices : businessServices).map(service => (
             <ServiceCard key={service.id} service={service} />
           ))}
         </div>
       </div>
 
       {/* Authorized Statutory Corporate & Tax Registration Portals */}
-      <div style={{
+      <div className="glass-3d-card" style={{
         marginTop: '3rem',
-        background: '#F8FAFC',
-        borderRadius: '18px',
         padding: '1.5rem 2rem',
-        border: '1px solid #E2E8F0',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../store/AppContext';
 import { ScannableQRImage } from '../common/ScannableQRImage';
+import { SafeUpiPayBox } from '../common/SafeUpiPayBox';
 import {
   calculateQRPrintQuote,
   dispatchToLocalOrBrowserPrinter,
@@ -73,9 +74,6 @@ export const LandingQRPrintWidget: React.FC = () => {
 
   const shopOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ds.akuldravin.com';
   const counterScanUrl = `${shopOrigin}/qr-print?mode=customer&shop=${encodeURIComponent(qrShopConfig.shopCode)}`;
-  const upiIntent = `upi://pay?pa=${encodeURIComponent(qrShopConfig.upiVpa)}&pn=${encodeURIComponent(
-    qrShopConfig.upiMerchantName
-  )}&am=${quote.totalAmount}&cu=INR&tn=${encodeURIComponent(`QRsePRINT-${colorMode.toUpperCase()}`)}`;
 
   const handleSelectFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
@@ -208,7 +206,7 @@ export const LandingQRPrintWidget: React.FC = () => {
             </p>
 
             {/* Two-Printer Hardware Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.65rem' }}>
               <div
                 onClick={() => setColorMode('bw')}
                 style={{
@@ -240,25 +238,34 @@ export const LandingQRPrintWidget: React.FC = () => {
               </div>
             </div>
 
-            {/* Dual QR Row: Scan to Open Mobile Upload OR Pay UPI */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', background: 'rgba(255,255,255,0.06)', padding: '0.9rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.14)' }}>
-              <ScannableQRImage
-                value={files.length > 0 ? upiIntent : counterScanUrl}
-                size={128}
-                caption={files.length > 0 ? `Pay ₹${quote.totalAmount} UPI QR` : 'Scan with Phone to Print'}
+            {/* Dual QR Row: Scan Counter QR to Print OR Pay Safely via Standee / Mobile */}
+            {files.length > 0 ? (
+              <SafeUpiPayBox
+                amount={quote.totalAmount}
+                note={`QRPrint ${qrShopConfig.shopCode}`}
+                compact
+                darkSurface
               />
-              <div style={{ flex: 1, minWidth: '160px', fontSize: '0.8rem', color: '#E2E8F0', lineHeight: 1.55 }}>
-                <div style={{ fontWeight: 800, color: '#F3D477', marginBottom: '0.25rem' }}>
-                  {files.length > 0 ? `Dynamic UPI QR: ₹${quote.totalAmount}` : `Shop Counter QR (${qrShopConfig.shopCode})`}
+            ) : (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', background: 'rgba(255,255,255,0.06)', padding: '0.9rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.14)' }}>
+                <ScannableQRImage
+                  value={counterScanUrl}
+                  size={128}
+                  caption="Scan with Phone to Print"
+                />
+                <div style={{ flex: 1, minWidth: '160px', fontSize: '0.8rem', color: '#E2E8F0', lineHeight: 1.55 }}>
+                  <div style={{ fontWeight: 800, color: '#F3D477', marginBottom: '0.25rem' }}>
+                    {`Shop Counter QR (${qrShopConfig.shopCode})`}
+                  </div>
+                  <div>UPI VPA: <strong style={{ color: '#FFFFFF' }}>{qrShopConfig.upiVpa}</strong></div>
+                  <div>Active Target: <strong style={{ color: '#38BDF8' }}>{quote.assignedPrinter}</strong></div>
+                  <Link to="/qr-print?mode=customer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#F3D477', fontWeight: 800, marginTop: '0.45rem', textDecoration: 'none' }}>
+                    <span>Open Full QR Print Studio</span>
+                    <ArrowRight size={14} />
+                  </Link>
                 </div>
-                <div>UPI VPA: <strong style={{ color: '#FFFFFF' }}>{qrShopConfig.upiVpa}</strong></div>
-                <div>Active Target: <strong style={{ color: '#38BDF8' }}>{quote.assignedPrinter}</strong></div>
-                <Link to="/qr-print?mode=customer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#F3D477', fontWeight: 800, marginTop: '0.45rem', textDecoration: 'none' }}>
-                  <span>Open Full QR Print Studio</span>
-                  <ArrowRight size={14} />
-                </Link>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right: Live Upload, Customize, Pay & Auto-Print Console */}

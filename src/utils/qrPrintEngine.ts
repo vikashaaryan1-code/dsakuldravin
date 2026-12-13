@@ -207,8 +207,10 @@ export interface AutoDispatchPrintResult {
  */
 export async function checkLocalPrintBridgeStatus(): Promise<{
   connected: boolean;
+  shopCode?: string;
   hpPrinter?: string;
   epsonPrinter?: string;
+  installedPrinters?: string[];
 }> {
   if (typeof fetch === 'undefined') return { connected: false };
   try {
@@ -220,12 +222,43 @@ export async function checkLocalPrintBridgeStatus(): Promise<{
     const data = await res.json();
     return {
       connected: Boolean(data?.ok),
+      shopCode: data?.shopCode,
       hpPrinter: data?.detectedPrinters?.hp,
       epsonPrinter: data?.detectedPrinters?.epson,
+      installedPrinters: Array.isArray(data?.installedPrinters) ? data.installedPrinters : [],
     };
   } catch {
     return { connected: false };
   }
+}
+
+/**
+ * Triggers 1-click download of the All-India Franchise Auto-Print Agent Installer
+ * configured for the active Shop / Franchise Code and Cloud Origin.
+ */
+export function triggerFranchiseAgentDownload(
+  shop: QRPrintShopConfig,
+  cloudOrigin: string,
+  osType: 'windows' | 'mac' | 'script' = 'windows'
+): void {
+  if (typeof window === 'undefined') return;
+  const bwPrinter = shop.printers.find((p) => p.role === 'bw')?.name || 'HP';
+  const colorPrinter = shop.printers.find((p) => p.role === 'color')?.name || 'Epson';
+  const url = `${cloudOrigin.replace(/\/+$/, '')}/api/qr-print/agent/download?shopCode=${encodeURIComponent(
+    shop.shopCode
+  )}&os=${encodeURIComponent(osType)}&bwPrinter=${encodeURIComponent(bwPrinter)}&colorPrinter=${encodeURIComponent(colorPrinter)}`;
+
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download =
+    osType === 'windows'
+      ? `ADCS-AutoPrint-Installer-${shop.shopCode}.cmd`
+      : osType === 'mac'
+      ? `ADCS-AutoPrint-${shop.shopCode}.sh`
+      : `adcs-print-agent-${shop.shopCode}.mjs`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
 }
 
 /**

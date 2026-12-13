@@ -117,12 +117,10 @@ export const PartnerPortal: React.FC = () => {
   return (
     <div className="container-wide" style={{ padding: '2.5rem 1.5rem 4rem' }}>
       {/* Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #061A36 0%, #031126 60%, #075ACB 100%)',
-        borderRadius: '24px',
-        padding: '2.5rem',
+      <div className="glass-3d-shell" style={{
+        padding: 'clamp(1.25rem, 3vw, 2.25rem)',
         color: '#FFFFFF',
-        marginBottom: '2.5rem',
+        marginBottom: '2rem',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -130,23 +128,20 @@ export const PartnerPortal: React.FC = () => {
         gap: '1.5rem',
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
             <span className="badge badge-gold">VERIFIED SERVICE PARTNER</span>
             <span className="badge badge-green">KYC Cleared</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
-            Santosh Kumar (Certified CCTV & Telecom Engineer)
+          <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 900, marginBottom: '0.3rem', color: '#FFFFFF' }}>
+            Santosh Kumar (Certified CCTV &amp; Telecom Engineer)
           </h1>
           <p style={{ fontSize: '0.92rem', color: '#CBD5E1' }}>
-            Partner ID: AD-PTR-5520 • Field Coverage: Patna & Ranchi Metro
+            Partner ID: AD-PTR-5520 • Field Coverage: Patna &amp; Ranchi Metro
           </p>
         </div>
 
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.1)',
+        <div className="glass-3d-panel" style={{
           padding: '1rem 1.5rem',
-          borderRadius: '16px',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
           textAlign: 'right',
         }}>
           <div style={{ fontSize: '0.78rem', color: '#93C5FD' }}>WALLET PAYOUT BALANCE</div>
@@ -155,8 +150,8 @@ export const PartnerPortal: React.FC = () => {
           </div>
           <button
             onClick={handleWithdrawToBank}
-            className="btn-gold btn-sm"
-            style={{ marginTop: '0.4rem' }}
+            className="glass-3d-btn-gold"
+            style={{ marginTop: '0.45rem', minHeight: '36px', padding: '0.4rem 0.9rem', fontSize: '0.8rem' }}
           >
             Withdraw to Bank
           </button>
@@ -196,11 +191,8 @@ export const PartnerPortal: React.FC = () => {
       )}
 
       {/* Leads Table */}
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '20px',
-        padding: '2rem',
-        border: '1px solid #E2E8F0',
+      <div className="glass-3d-card" style={{
+        padding: 'clamp(1.25rem, 3vw, 2rem)',
       }}>
         <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#061A36', marginBottom: '1.25rem' }}>
           Assigned Service Work Orders & Leads
@@ -235,7 +227,7 @@ export const PartnerPortal: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Partner Fee Payout</div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#059669' }}>
